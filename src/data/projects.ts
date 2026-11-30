@@ -229,3 +229,17 @@ export const getProjectsByCategory = (category: ProjectCategory): ProjectType[] 
 
 export const getProjectBySlug = (slug: string): ProjectType | undefined =>
   PROJECTS.find((project) => project.slug === slug);
+
+/**
+ * The case study after `slug` in render order, wrapping to the first. Only
+ * projects with a `caseStudySlug` are candidates — a "next" link to an entry
+ * the cards never offer a case study for would surface it by the back door.
+ * Undefined when there is no *other* case study to go to.
+ */
+export const getNextCaseStudy = (slug: string): ProjectType | undefined => {
+  const caseStudies = PROJECTS.filter((project) => project.caseStudySlug);
+  const index = caseStudies.findIndex((project) => project.slug === slug);
+  if (caseStudies.length < 2 || index === -1) return undefined;
+
+  return caseStudies[(index + 1) % caseStudies.length];
+};

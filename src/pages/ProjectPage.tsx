@@ -1,9 +1,11 @@
 import type { ReactElement } from 'react';
 import { useParams } from 'react-router-dom';
 
+import { ProjectBackLink } from '@/components/sections/ProjectBackLink';
 import { ProjectCaseStudy } from '@/components/sections/ProjectCaseStudy';
 import { ProjectHero } from '@/components/sections/ProjectHero';
 import { ProjectLinks } from '@/components/sections/ProjectLinks';
+import { ProjectNextSteps } from '@/components/sections/ProjectNextSteps';
 import { Container } from '@/components/ui/Container';
 import { buildProjectMetadata, NOT_FOUND_METADATA } from '@/data/metadata';
 import { getProjectBySlug } from '@/data/projects';
@@ -36,9 +38,14 @@ export const ProjectPage = (): ReactElement => {
 
   return (
     <Container as="article" className="space-y-12 py-16 md:py-20">
-      <ProjectHero project={project} />
+      {/* Grouped so the back link sits close to the h1 instead of 48px away. */}
+      <div className="space-y-6">
+        <ProjectBackLink />
+        <ProjectHero project={project} />
+      </div>
       <ProjectCaseStudy project={project} />
       <ProjectLinks project={project} />
+      <ProjectNextSteps project={project} />
     </Container>
   );
 };

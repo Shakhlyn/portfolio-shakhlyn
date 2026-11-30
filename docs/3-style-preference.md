@@ -796,6 +796,12 @@ that introduces nothing is worse than an outline that varies: the visitor pays a
 to it and gets nothing back. Architecture §8's heading plan lists the maximum set of
 project-page headings, not a guarantee that all five appear on every project.
 
+**The page has a way in and a way out.** A muted "All projects" link to `/#projects` sits
+above the `h1` — a visitor from a shared link has no history to go back to. After Links, a
+`nav` (not a section, so it adds no heading to the outline) offers the next case study in
+render order, wrapping, and a secondary "Let's Talk" to `#contact`. Without it the page
+ended at Outcome, the moment the reader is most convinced, with nowhere to go.
+
 ### 6.11 Social Rail
 
 Fixed to the left viewport edge, vertically centred, `sm` and up only. A vertical

@@ -20,6 +20,14 @@ export const RESUME_ROUTE = '/resume';
 export const CONTACT_SECTION_ID = 'contact';
 export const CONTACT_ANCHOR = `/#${CONTACT_SECTION_ID}`;
 export const PROJECTS_SECTION_ID = 'projects';
+export const PROJECTS_ANCHOR = `/#${PROJECTS_SECTION_ID}`;
+
+/** Copy for the way out of a case study (docs/3-style-preference.md §6.10). */
+export const CASE_STUDY_NAV = {
+  back: 'All projects',
+  next: 'Next case study',
+  contactPrompt: 'Want to talk through this work?',
+} as const;
 
 /**
  * `ProjectsSection` does not render when both categories are empty
