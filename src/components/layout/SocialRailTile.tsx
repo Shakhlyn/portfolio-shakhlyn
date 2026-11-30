@@ -52,8 +52,14 @@ export const SocialRailTile = ({ channel }: SocialRailTileProps): ReactElement =
         'border-border bg-surface text-fg-muted shadow-sm',
         // Expanded colours. box-shadow deliberately changes without a
         // transition — 3-style §8 lists it as never-animate.
-        'hover:border-accent hover:bg-accent hover:text-on-accent hover:shadow-lg',
-        'focus-visible:border-accent focus-visible:bg-accent focus-visible:text-on-accent focus-visible:shadow-lg',
+        //
+        // accent-fill, not accent: on-accent is defined as the text colour for
+        // an accent *fill*, and only that pairing is contrast-verified in both
+        // themes (3-style §2.4). Over plain --accent the pair is 2.72:1 in dark.
+        // The border stays --accent — it is what carries the 3:1 non-text
+        // boundary against the page, which the fill alone does not.
+        'hover:border-accent hover:bg-accent-fill hover:text-on-accent hover:shadow-lg',
+        'focus-visible:border-accent focus-visible:bg-accent-fill focus-visible:text-on-accent focus-visible:shadow-lg',
         'transition-colors duration-150',
         // Inset ring rather than the shared offset ring: an offset ring on an
         // element flush against x=0 is clipped by the viewport (§6.11 requires

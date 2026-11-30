@@ -108,10 +108,10 @@ The dark theme is **dark navy** — not neutral zinc, and not pure black.
 | `fg-subtle`         | `#8c96ad` | Metadata, captions, timestamps                 |
 | `accent`            | `#a78bfa` | Links, focus ring, eyebrows — never under text |
 | `accent-strong`     | `#c4b5fd` | Accent hover / pressed                         |
-| `accent-fill`       | `#a78bfa` | Fill behind `on-accent` text (primary button)  |
-| `accent-fill-hover` | `#c4b5fd` | That fill, hovered / pressed                   |
+| `accent-fill`       | `#583caa` | Fill behind `on-accent` text (primary button)  |
+| `accent-fill-hover` | `#4e3597` | That fill, hovered / pressed                   |
 | `accent-soft`       | `#1c1b38` | Badge and eyebrow background tint              |
-| `on-accent`         | `#0a0e1a` | Text/icons on an accent fill                   |
+| `on-accent`         | `#ffffff` | Text/icons on an accent fill                   |
 | `danger`            | `#f87171` | Form validation errors                         |
 | `success`           | `#4ade80` | Form submission success                        |
 
@@ -144,8 +144,8 @@ target the 3:1 non-text requirement.
 | `fg-muted` on `surface`                   | 7.41  | 8.03  | 4.5         | AAA    |
 | `fg-subtle` on `bg`                       | 4.83  | 6.49  | 4.5         | AA     |
 | `accent` on `bg`                          | 5.70  | 7.08  | 4.5         | AA     |
-| `on-accent` on `accent-fill`              | 5.06  | 7.08  | 4.5         | AA     |
-| `on-accent` on `accent-fill-hover`        | 6.18  | 10.43 | 4.5         | AA     |
+| `on-accent` on `accent-fill`              | 5.06  | 7.95  | 4.5         | AA     |
+| `on-accent` on `accent-fill-hover`        | 6.18  | 9.21  | 4.5         | AA     |
 | `accent-strong` on `accent-soft`          | 6.48  | 9.00  | 4.5         | AA     |
 | `danger` on `bg`                          | 6.47  | 6.96  | 4.5         | AA     |
 | `success` on `bg`                         | 5.02  | 11.05 | 4.5         | AA     |
@@ -157,15 +157,29 @@ over. Every pair still passes, and most improved slightly: `fg-subtle` went 5.79
 and `border-strong` went 3.10 → 3.65, the latter being the tightest pair in the system
 and the one that had the least headroom before.
 
-**`accent-fill` exists because one hue cannot do both jobs in light mode.** `accent`
-sits _on_ the page background as link text, focus rings, and eyebrows, where 5.70:1
-is comfortable. The primary button puts white text _on top of_ that same hue, and
-5.70:1 there reads thin at a 15px label — legal, but not what a hiring manager should
-have to squint at. The light fill is a lighter, more vivid
-violet chosen by eye — `#874ae6`, white on it 5.06:1. It was selected as the closest
-passing shade to a requested `rgb(148 94 233)`, which measures **4.17:1 and fails AA**;
-same hue and saturation, four points of lightness darker. Dark mode needed no correction
-and the two tokens alias its existing values, so a single Button rule serves both themes.
+**`accent-fill` exists because one hue cannot do both jobs.** `accent` sits _on_ the
+page background as link text, focus rings, and eyebrows, where 5.70:1 is comfortable.
+The primary button puts white text _on top of_ that same hue, and 5.70:1 there reads
+thin at a 15px label — legal, but not what a hiring manager should have to squint at.
+The light fill is a lighter, more vivid violet chosen by eye — `#874ae6`, white on it
+5.06:1. It was selected as the closest passing shade to a requested `rgb(148 94 233)`,
+which measures **4.17:1 and fails AA**; same hue and saturation, four points of
+lightness darker.
+
+**Dark carries its own fill, and `on-accent` is white in both themes.** An earlier
+version aliased dark's fill to `accent` (`#a78bfa`) and set `on-accent` to `#0a0e1a`,
+which passed at 7.08:1 but inverted the button's label between themes — white in light,
+near-black in dark — so the same component read as two different components. Dark now
+uses a deep violet `#583caa` under the same white label, at 7.95:1. One Button rule
+still serves both themes; what changed is that both themes now agree on the label.
+
+**Hover darkens in both themes**, keeping hue and saturation and dropping 5% lightness:
+`#874ae6` → `#7834e3` in light, `#583caa` → `#4e3597` in dark. In dark this direction is
+load-bearing rather than cosmetic. Lightening on hover is the intuitive move against a
+dark page, but the obvious lighter target — `#a78bfa`, the old fill — puts white at
+**2.72:1 and fails AA**, which would leave the button passing at rest and failing the
+moment a cursor lands on it. Any lighter hover must stay at or below `#6a3fc9` (6.63:1)
+to keep the white label legal.
 
 **Any future change to this fill is a contrast change.** The label is `body`/500 at
 16–17px, which is normal text under WCAG and needs 4.5 — the large-text allowance of 3.0
@@ -787,8 +801,13 @@ attached to the screen edge.
 - Collapsed: 48px wide, 20px icon centred, `bg-surface`, `border border-border`
   (no left border), `text-fg-muted`.
 - Expanded on hover **or focus**: grows rightward to **a single fixed width shared by
-  every tile** (128px — an 80px label well plus the 48px icon square), `bg-accent`,
-  `text-on-accent`. One tile at a time; the stack never shifts vertically.
+  every tile** (128px — an 80px label well plus the 48px icon square), `bg-accent-fill`,
+  `text-on-accent`, `border-accent`. One tile at a time; the stack never shifts vertically.
+
+  The fill is `accent-fill`, not `accent`: `on-accent` is contrast-verified against the
+  fill in §2.4 and nowhere else, and over plain `accent` the pair measures 2.72:1 in dark.
+  The border stays `accent` because it is what carries the 3:1 non-text boundary against
+  the page — the fill alone does not clear it.
 
   The width is uniform rather than shrink-wrapped to each label. Sized to its own text,
   "X" settled some 60px narrower than "LinkedIn", and because only one tile is ever open

@@ -76,14 +76,20 @@
   --accent: 167 139 250; /* #a78bfa */
   --accent-strong: 196 181 253; /* #c4b5fd */
   /*
-   * Dark needs no correction: on-accent (#0a0e1a) on --accent is already
-   * 7.08:1. The tokens exist so one Button rule serves both themes, and here
-   * they alias the values the fill already used.
+   * Dark carries its own fill rather than aliasing --accent. An earlier version
+   * used --accent (#a78bfa) here under near-black text; the fill is now a deep
+   * violet under white, so the button reads as one component across both themes
+   * instead of inverting its label between them.
+   *
+   * Hover follows the same rule as light: keep the hue and saturation, drop 5%
+   * lightness, so pressing darkens rather than shifting colour. That direction
+   * is load-bearing, not cosmetic — lightening toward #a78bfa drops white to
+   * 2.72:1 and fails AA on hover alone (docs/3-style-preference.md §2.4).
    */
-  --accent-fill: 167 139 250; /* #a78bfa */
-  --accent-fill-hover: 196 181 253; /* #c4b5fd */
+  --accent-fill: 88 60 170; /* #583caa — white text 7.95:1 */
+  --accent-fill-hover: 78 53 151; /* #4e3597 — white text 9.21:1 */
   --accent-soft: 28 27 56; /* #1c1b38 */
-  --on-accent: 10 14 26; /* #0a0e1a */
+  --on-accent: 255 255 255;
   --danger: 248 113 113; /* #f87171 */
   --success: 74 222 128; /* #4ade80 */
 

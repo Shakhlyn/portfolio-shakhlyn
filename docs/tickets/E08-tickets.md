@@ -201,7 +201,10 @@ rewritten.
   a keyboard user must see the same label a mouse user sees" (§7).
 - Grows **rightward** to fit its `body-sm` label. The label sits **left of the icon** and
   fades in as the icon settles at the trailing edge (§7).
-- Expanded colours: `bg-accent`, `text-on-accent`; `shadow-lg` (`3-style` §6.11).
+- Expanded colours: `bg-accent-fill`, `text-on-accent`, `border-accent`; `shadow-lg`
+  (`3-style` §6.11). The fill is `accent-fill` rather than `accent` — `on-accent` is only
+  contrast-verified against the fill (`3-style` §2.4), and over plain `accent` it is
+  2.72:1 in dark. The border keeps `accent`, which carries the 3:1 non-text boundary.
 - **100ms `ease-out`** per Decision 3 (§7 as amended by T01).
 - Growth is horizontal only, so "the stack never shifts vertically" and "the others never
   shift" (§7, §6.11) fall out of the layout rather than needing to be enforced.
@@ -223,7 +226,7 @@ rewritten.
       compare screenshots of the two states.
 - [ ] Expanding one tile leaves the other tiles' bounding boxes unchanged, verified by
       reading `getBoundingClientRect()` before and after.
-- [ ] Expanded tile computes `bg-accent` / `text-on-accent`; collapsed computes
+- [ ] Expanded tile computes `bg-accent-fill` / `text-on-accent`; collapsed computes
       `bg-surface` / `text-fg-muted`.
 - [ ] `Escape` on a focused tile collapses it.
 - [ ] With OS reduced-motion on, the expanded state appears with no transition —
