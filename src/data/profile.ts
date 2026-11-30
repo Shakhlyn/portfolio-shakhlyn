@@ -23,8 +23,14 @@ export const PROFILE: ProfileType = {
   name: 'Shaokh Al Mahmud Shakhlyn',
   wordmark: 'Shakhlyn',
   // Technologies are CV-true; only the framing is broadened from the bare title.
-  roleFraming: 'Full-stack Engineer — TypeScript, React, Python, FastAPI, PostgreSQL, MongoDB',
-  eyebrow: 'Dhaka, Bangladesh',
+  roleFraming:
+    'Full-stack Engineer — TypeScript, React, Python, FastAPI, PostgreSQL, MongoDB',
+  /*
+   * Availability leads: "is this person looking?" is the first thing a
+   * recruiter needs, and until now it was only answered inside the Currently
+   * panel one screen down. Restates `CURRENT_ROLE.availability` — no new claim.
+   */
+  eyebrow: 'Open to full-stack roles · Dhaka, Bangladesh',
   /*
    * One sentence, and deliberately about *how* rather than *where*: the
    * Currently panel one screen below carries the employer, the placement, the

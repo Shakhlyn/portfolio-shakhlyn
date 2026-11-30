@@ -73,8 +73,13 @@ export const HeroSection = (): ReactElement => {
         {PROFILE.valueProposition}
       </p>
 
-      {/* Wraps rather than shrinking: both stay ≥44px tall at 320px (§11). */}
-      <div className="mt-32 flex flex-wrap items-center gap-3">
+      {/* Wraps rather than shrinking: both stay ≥44px tall at 320px (§11).
+
+          The 128px read/act gap (3-style §6.2) applies from `lg`, where the
+          copy sits beside the portrait. Below `lg` the portrait stacks on top,
+          and 128px pushed both CTAs past the fold of a 390×844 phone. mt-12 is
+          still 3× the copy rhythm, so the row keeps reading as separate. */}
+      <div className="mt-12 flex flex-wrap items-center gap-3 lg:mt-32">
         <Button href={RESUME_ROUTE} size="lg">
           {PROFILE.heroCtas.resume}
         </Button>

@@ -493,6 +493,11 @@ makes the CTAs read as the paragraph's last line. The value was `mt-8` when it s
 against a four-line stack; RV-T02 removed one of those lines and RV-T06 re-set it against
 the stack that actually ships. It is not a stray value to be tidied back to `mt-8`.
 
+**The 128px applies from `lg` only.** Below `lg` the portrait stacks above the copy, and
+128px pushed both CTAs below the fold of a 390×844 phone — the one place a recruiter is
+most likely to open a shared link. Below `lg` the row takes `mt-12` (48px), still three
+times the copy rhythm, so it keeps reading as a separate kind of thing.
+
 **The `h1` uses `display-name`, not `display`** (RV-T03). It is fluid —
 `clamp(1.125rem, 5.6vw, 2.4rem)` — and carries no `md:` step, because its job is a
 constraint rather than a size: the full name stays on one line from 320px to 1920px. Its
