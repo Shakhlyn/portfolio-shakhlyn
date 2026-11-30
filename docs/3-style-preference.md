@@ -15,6 +15,42 @@ decoration for its own sake.
 
 ---
 
+## Redesign RD-01 (Nov 2026) — supersedes parts of §3, §5, and §6
+
+Where this block and a later section disagree, **this block wins**. The later sections
+are kept as the record of what shipped before.
+
+- **Typeface.** Schibsted Grotesk (OFL-1.1), one self-hosted variable file
+  (`src/assets/fonts/`, Latin, weights 400–900, 47 KB, `font-display: swap`), for display
+  and text. System stack is the fallback only. Supersedes §3's system-font decision.
+- **One oversized element.** The `statement` token — `clamp(1.75rem, 1.15rem + 2.6vw,
+3.25rem)`, weight 500, measure `max-w-statement` (22em) — is used for the hero's value
+  proposition and a case study's summary, nowhere else. `display-name` and `eyebrow` are
+  removed.
+- **Hero (§6.2).** A byline — 56–64px round portrait, the name as a `text-h3` `h1`, role,
+  availability in accent — then the statement, then the two CTAs and a plain-text stack
+  line. The large 3:4 portrait column, the mono eyebrow, and the `mt-32` CTA gap are gone.
+  CTA labels are sentence case.
+- **Section grid (§5.4).** Every home section and every case-study section: a rule above,
+  heading in column 1 of 4 from `lg` (sticky on the home page), content in columns 2–4.
+  Stacked below `lg`. Sections are not boxed; `Card` is removed.
+- **Currently (§6.3).** No card. Role and employer as the `h3`, placement below, each
+  date range right-aligned in tabular figures beside its own organisation. Project names
+  are text links in a sentence. Availability moves to Contact.
+- **Projects (§6.4).** Rows in a divided list, not carousels. Summary (`fg-muted`), outcome
+  (`fg`), and tags (plain text) all print in full — nothing is clamped. Groups are
+  "Professional work" and "Personal projects".
+- **Skills (§6.6).** A `dl`: capability left, skills as comma-separated text right. No
+  badges, no stagger.
+- **Contact (§6.8).** One column: availability sentence, "email is fastest", the address
+  at `h3` size, social links, then the form under "Or send a message here".
+- **Case study (§6.10).** Title in accent at `h3` size above the summary at `statement`
+  size. The stack badge row under the summary is removed (Stack has its own section).
+  Outcome is set in `fg` at `body-lg`.
+- **No template chrome.** No mono uppercase labels anywhere; labels are sentence case.
+
+---
+
 ## 1. Design Direction
 
 ### Decision: Technical Minimal, Violet Accent

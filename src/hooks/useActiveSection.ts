@@ -115,7 +115,7 @@ export const useActiveSection = (
     };
 
     // rAF-throttled: scroll fires far more often than a frame can paint, and
-    // this reads layout. Same pattern as useCarousel's position tracking.
+    // this reads layout.
     const schedule = (): void => {
       if (!frame) frame = requestAnimationFrame(measure);
     };

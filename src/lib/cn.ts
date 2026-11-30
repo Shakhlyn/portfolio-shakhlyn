@@ -17,7 +17,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
 const FONT_SIZE_TOKENS = [
   'display',
   'display-md',
-  'display-name',
+  'statement',
   'h1',
   'h1-md',
   'h2',
@@ -32,7 +32,6 @@ const FONT_SIZE_TOKENS = [
   'body-lg-md',
   'code',
   'code-md',
-  'eyebrow',
 ];
 
 const twMerge = extendTailwindMerge({

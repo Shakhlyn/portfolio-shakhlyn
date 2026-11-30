@@ -56,8 +56,14 @@ export interface ProfileType {
   wordmark: string;
   /** Target role framing, e.g. "Full-stack & AI Engineer". */
   roleFraming: string;
-  /** Mono eyebrow above the h1 — availability or location. */
-  eyebrow: string;
+  /** Short availability line under the name in the hero byline. */
+  availability: string;
+  /**
+   * The stack named in the hero, in the order a recruiter should read it. Kept
+   * apart from `roleFraming` so the role reads as a role and the keywords as a
+   * list, rather than one long line joined by a dash.
+   */
+  stack: readonly string[];
   /**
    * Value proposition — **one sentence**, and about how the author works rather
    * than where.

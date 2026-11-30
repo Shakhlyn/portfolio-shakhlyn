@@ -30,9 +30,10 @@ interface ContactCopy {
    */
   invalidOne: string;
   invalidMany: string;
-  /** Heading for the direct-contact column beside the form. */
-  directHeading: string;
+  /** Line under the availability sentence, above the email address. */
   directDescription: string;
+  /** Heading above the form, which follows the direct links. */
+  formHeading: string;
 }
 
 /**
@@ -81,6 +82,6 @@ export const CONTACT: ContactCopy = {
   errorMessage: 'That did not send.',
   invalidOne: 'One field needs attention.',
   invalidMany: '{count} fields need attention.',
-  directHeading: 'Or reach me directly',
   directDescription: 'Email is the fastest way to get a reply.',
+  formHeading: 'Or send a message here',
 };

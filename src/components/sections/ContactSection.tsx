@@ -5,22 +5,24 @@ import { SocialLinks } from '@/components/layout/SocialLinks';
 import { ContactForm } from '@/components/sections/ContactForm';
 import { Section } from '@/components/ui/Section';
 import { VIEWPORT_ONCE } from '@/constants/motion';
+import { FOCUS_RING, TEXT_LINK } from '@/constants/styles';
 import { CONTACT } from '@/data/contact';
+import { CURRENT_ROLE } from '@/data/currentRole';
 import { CONTACT_EMAIL } from '@/data/profile';
 import { useMotionVariants } from '@/hooks/useMotionVariants';
+import { cn } from '@/lib/cn';
 
 /**
- * Contact (docs/3-style-preference.md §6.8, docs/4-interaction-design.md §5.7).
+ * Contact (docs/3-style-preference.md §6.8).
  *
- * Two columns at `lg` — form 60%, direct links 40% — stacked below with the
- * form first.
+ * **Direct first, form second.** The copy already says email is the fastest
+ * way to get a reply, so the address leads at a size that reads as the
+ * section's action, and the form follows for anyone who prefers it.
  *
- * Animation 2 and nothing more: one reveal for the whole block. The fields are
- * not named in the §8 inventory, so they take the closed-list default and get
- * no child orchestration (docs/4-interaction-design.md §8).
+ * The availability sentence opens the section: it is the one line that tells
+ * a recruiter what to write about, placed where they decide to write.
  *
- * `Section` already owns the anchor, `scroll-mt-20`, the `h2`, and the
- * `Container`; nothing here wraps the children in a second one.
+ * One reveal for the whole block.
  */
 export const ContactSection = (): ReactElement => {
   const { fadeUp } = useMotionVariants();
@@ -32,31 +34,38 @@ export const ContactSection = (): ReactElement => {
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT_ONCE}
-        className="grid gap-10 lg:grid-cols-5 lg:gap-12"
+        className="max-w-content"
       >
-        <div className="lg:col-span-3">
+        <p className="text-body-lg text-fg md:text-body-lg-md">
+          {CURRENT_ROLE.availability}
+        </p>
+
+        <p className="mt-3 text-body text-fg-muted md:text-body-md">
+          {CONTACT.directDescription}
+        </p>
+
+        {/*
+          The address as real, selectable characters — not an icon, not a label
+          reading "Email me". A recruiter must be able to drag-select and copy
+          it; the anchor is a convenience on top (5-epic-list.md E13).
+        */}
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className={cn(
+            'mt-4 inline-block text-h3 break-all md:text-h3-md',
+            TEXT_LINK,
+            FOCUS_RING,
+          )}
+        >
+          {CONTACT_EMAIL}
+        </a>
+
+        <SocialLinks className="mt-5" />
+
+        <h3 className="mt-14 text-h3 text-fg md:text-h3-md">{CONTACT.formHeading}</h3>
+
+        <div className="mt-6">
           <ContactForm />
-        </div>
-
-        <div className="lg:col-span-2">
-          <h3 className="text-h3 font-semibold text-fg">{CONTACT.directHeading}</h3>
-
-          <p className="mt-3 text-body-sm text-fg-muted">{CONTACT.directDescription}</p>
-
-          {/*
-            The address as real, selectable characters — not an icon, not a
-            label reading "Email me", not assembled at runtime. A recruiter must
-            be able to drag-select and copy it. The anchor is a convenience on
-            top of that; the text is the requirement (5-epic-list.md E13).
-          */}
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-4 inline-block text-body break-all text-accent underline decoration-accent/40 underline-offset-4 transition-colors duration-150 hover:decoration-accent focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg focus-visible:outline-none"
-          >
-            {CONTACT_EMAIL}
-          </a>
-
-          <SocialLinks className="mt-6" />
         </div>
       </m.div>
     </Section>

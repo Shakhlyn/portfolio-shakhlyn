@@ -35,7 +35,7 @@ export const ProjectNextSteps = ({ project }: ProjectNextStepsProps): ReactEleme
           to={`/projects/${next.slug}`}
           className={cn('group flex flex-col gap-1 rounded-md', FOCUS_RING)}
         >
-          <span className="font-mono text-eyebrow text-fg-subtle uppercase">
+          <span className="text-body-sm text-fg-subtle md:text-body-sm-md">
             {CASE_STUDY_NAV.next}
           </span>
           <span className="inline-flex items-center gap-1 text-h3 text-fg transition-colors duration-150 group-hover:text-accent md:text-h3-md">

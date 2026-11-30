@@ -4,6 +4,20 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
+ * Schibsted Grotesk (OFL-1.1), self-hosted as one variable file, Latin subset,
+ * weights 400–900 in 47 KB. One family for display and text: its compact,
+ * slightly condensed forms hold up at the hero statement's size and stay plain
+ * at 15px. `swap` so text paints in the fallback rather than waiting.
+ */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('../assets/fonts/schibsted-grotesk-latin-wght.woff2') format('woff2');
+}
+
+/*
  * Semantic design tokens — docs/3-style-preference.md §2.2 (light) / §2.3 (dark).
  *
  * Stored as space-separated RGB channels, wrapped in rgb() only inside @theme.
@@ -25,7 +39,7 @@
    * The fill behind on-accent text, kept separate from --accent because the two
    * roles need different luminance in this theme. White on --accent is 5.70:1 —
    * AA, but thin for a 15px label on a saturated field, while --accent stays put
-   * for links, rings, and eyebrows, where it sits on the page background rather
+   * for links and focus rings, where it sits on the page background rather
    * than under text.
    *
    * The fill is a lighter, more vivid violet chosen by eye: white on it is
@@ -122,7 +136,8 @@
   --color-success: rgb(var(--success));
 
   --font-sans:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
@@ -141,37 +156,14 @@
   --text-display-md--font-weight: 600;
 
   /*
-   * The hero h1 only (RV-T03, retuned by RV-T04). Fluid rather than a two-step
-   * scale, because its job is a constraint, not a size: keep a 25-character name
-   * on one line from 320px to 1920px. `display` stays fixed for the 404 glyph,
-   * which has no such constraint.
-   *
-   * The narrowest box it must fit is **not** the smallest viewport — it is the
-   * `split` layout's text column at `lg`, where a 280px portrait and a 32px gap
-   * leave 624px of a 936px container. That dip is why the ceiling is reached
-   * well before the largest screens, and why it sits below `display-md`.
-   *
-   * **The name is ~15em wide**, not the ~12.6em first assumed. RV-T03 shipped
-   * the smaller figure and the name wrapped at `lg` on a real screen: a 46px cap
-   * inside 624px proves the width exceeds 13.6em. `--font-sans` resolves to a
-   * different face per platform, and the Linux end of that stack (DejaVu Sans,
-   * Cantarell) is materially wider than the macOS and Windows faces the first
-   * estimate was based on. **15em is deliberately tuned for the widest face** —
-   * on a narrower one the name simply sits smaller than it strictly needs to,
-   * which is the failure worth having.
-   *
-   * 5.6vw tracks the container's growth from 320px to 768px, where the padding
-   * is a near-constant 40–80px. Every stop clears its box by 4–8%.
-   *
-   * If the name changes length, this is the one number to retune: divide the
-   * narrowest available width by the name's em-width. Overshooting wraps the
-   * line — it does not overflow the viewport, so the failure stays ugly rather
-   * than broken. There is no `white-space: nowrap` for exactly that reason.
+   * The hero statement — the one oversized element on the page. Fluid because
+   * it is a paragraph, not a label: it should fill the column at every width
+   * without a breakpoint jump, from ~28px on a phone to 52px on a desktop.
    */
-  --text-display-name: clamp(1.125rem, 5.6vw, 2.4rem);
-  --text-display-name--line-height: 1.05;
-  --text-display-name--letter-spacing: -0.02em;
-  --text-display-name--font-weight: 600;
+  --text-statement: clamp(1.75rem, 1.15rem + 2.6vw, 3.25rem);
+  --text-statement--line-height: 1.12;
+  --text-statement--letter-spacing: -0.025em;
+  --text-statement--font-weight: 500;
 
   --text-h1: 1.875rem;
   --text-h1--line-height: 1.1;
@@ -215,11 +207,6 @@
   --text-body-sm-md: 0.9375rem;
   --text-body-sm-md--line-height: 1.6;
 
-  --text-eyebrow: 0.75rem;
-  --text-eyebrow--line-height: 1.2;
-  --text-eyebrow--letter-spacing: 0.08em;
-  --text-eyebrow--font-weight: 500;
-
   --text-code: 0.875rem;
   --text-code--line-height: 1.5;
   --text-code-md: 0.9375rem;
@@ -229,6 +216,8 @@
   --container-container: 1120px;
   --container-container-wide: 1280px;
   --container-content: 768px;
+  /* The hero statement's measure. In em so it tracks the fluid font size. */
+  --container-statement: 22em;
 
   /* Radii — §4.3. Nothing above 10px on a rectangular surface. */
   --radius-sm: 4px;
@@ -239,20 +228,6 @@
   --shadow-lg:
     0 10px 15px -3px rgb(0 0 0 / var(--shadow-alpha-2)),
     0 4px 6px -4px rgb(0 0 0 / var(--shadow-alpha-3));
-}
-
-/*
- * The project carousel's scrollbar is hidden visually; scrolling itself is never
- * disabled (docs/4-interaction-design.md §6). A visible horizontal scrollbar
- * under a row of cards reads as an overflow bug rather than as an invitation —
- * the partially visible next card is the affordance that replaces it.
- */
-@utility scrollbar-none {
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 @layer base {

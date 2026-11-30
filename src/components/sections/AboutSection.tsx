@@ -23,9 +23,6 @@ import { useMotionVariants } from '@/hooks/useMotionVariants';
  * are not orchestrated — §8 is a closed list, and an element it does not name
  * animates with its parent (docs/4-interaction-design.md §8).
  *
- * No eyebrow. `Section`'s eyebrow is an opt-in for repeated scannable sets, and
- * §6.5 does not ask for one.
- *
  * Full container width, not `max-w-content`. Every other prose block on the site
  * caps its measure at 768px, but this section is the one place where the cap
  * left an obviously empty right half with nothing to balance it — and there is

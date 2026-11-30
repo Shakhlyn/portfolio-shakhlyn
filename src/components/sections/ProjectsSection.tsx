@@ -1,8 +1,11 @@
+import { m } from 'motion/react';
 import type { ReactElement } from 'react';
 
-import { ProjectCarousel } from '@/components/sections/ProjectCarousel';
+import { ProjectRow } from '@/components/sections/ProjectRow';
 import { Section } from '@/components/ui/Section';
+import { STAGGER_CARDS, STAGGER_MAX_TOTAL, VIEWPORT_ONCE } from '@/constants/motion';
 import { getProjectsByCategory } from '@/data/projects';
+import { useMotionVariants } from '@/hooks/useMotionVariants';
 import type { ProjectCategory } from '@/types/project.types';
 
 interface ProjectGroup {
@@ -12,27 +15,25 @@ interface ProjectGroup {
 
 /** Professional first, then Personal (docs/4-interaction-design.md §5.3). */
 const GROUPS: readonly ProjectGroup[] = [
-  { category: 'professional', title: 'Professional' },
-  { category: 'personal', title: 'Personal' },
+  { category: 'professional', title: 'Professional work' },
+  { category: 'personal', title: 'Personal projects' },
 ];
 
 /**
- * One `h2`, two `h3` subsections (docs/2-architecture.md §8,
- * docs/4-interaction-design.md §5.3).
+ * One `h2`, one `h3` per group, one `h4` per project.
  *
- * This is **grouping, not filtering** — one data file, one type, split by the
- * `category` discriminator, with no filter controls anywhere
- * (docs/2-architecture.md §12).
+ * **A list, not carousels.** The carousels showed three cards at a time and
+ * put the rest behind arrow buttons; a scanning recruiter does not press them,
+ * so most of the work went unseen. Five projects fit on a page as rows, every
+ * outcome visible, and the order in `projects.ts` reads top to bottom.
  *
- * Both groups are computed during render. Two `filter` passes over a
- * single-digit array is not a reason to reach for `useMemo`; wrapping it would
- * be the reflexive memoisation `AGENTS.md` §5 warns about.
- *
- * An empty category renders nothing at all — no heading, no empty track. Both
- * empty and the section itself does not render, which is also what removes its
- * nav item (`src/data/navigation.ts`).
+ * Grouping, not filtering: one data file split by `category`, no controls.
+ * An empty group renders nothing; both empty and the section renders `null`,
+ * which is also what removes its nav item (`src/data/navigation.ts`).
  */
 export const ProjectsSection = (): ReactElement | null => {
+  const { fadeUp, staggerContainer } = useMotionVariants();
+
   const groups = GROUPS.map((group) => ({
     ...group,
     projects: getProjectsByCategory(group.category),
@@ -41,15 +42,32 @@ export const ProjectsSection = (): ReactElement | null => {
   if (groups.length === 0) return null;
 
   return (
-    <Section id="projects" title="Projects" eyebrow="Work">
-      {groups.map((group, index) => (
-        <ProjectCarousel
-          key={group.category}
-          title={group.title}
-          projects={group.projects}
-          className={index > 0 ? 'mt-12' : undefined}
-        />
-      ))}
+    <Section id="projects" title="Projects">
+      <div className="space-y-14">
+        {groups.map((group) => (
+          <div key={group.category}>
+            <h3 className="text-body-sm font-semibold text-fg-subtle md:text-body-sm-md">
+              {group.title}
+            </h3>
+
+            <m.ul
+              variants={staggerContainer(
+                Math.min(STAGGER_CARDS, STAGGER_MAX_TOTAL / group.projects.length),
+              )}
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT_ONCE}
+              className="mt-4 divide-y divide-border border-t border-border"
+            >
+              {group.projects.map((project) => (
+                <m.li key={project.id} variants={fadeUp} className="py-7">
+                  <ProjectRow project={project} />
+                </m.li>
+              ))}
+            </m.ul>
+          </div>
+        ))}
+      </div>
     </Section>
   );
 };

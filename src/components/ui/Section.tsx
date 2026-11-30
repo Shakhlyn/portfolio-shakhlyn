@@ -8,8 +8,6 @@ interface SectionProps {
   id: string;
   title: string;
   children: ReactNode;
-  /** Optional mono uppercase label above the title. */
-  eyebrow?: string;
   description?: string;
   className?: string;
 }
@@ -18,8 +16,16 @@ interface SectionProps {
  * Owns section vertical rhythm, the anchor id, and the h2
  * (docs/3-style-preference.md §5.4).
  *
- * `scroll-mt-20` (80px) keeps an anchored jump clear of the fixed h-16 header —
- * without it every nav click lands on a heading hidden behind the header.
+ * **One layout for every section.** From `lg` the heading takes the first of
+ * four columns and the content the other three, so headings line up down the
+ * page and the content column keeps a readable measure without a `max-w` on
+ * every paragraph. Below `lg` it stacks. The rule above each section is the
+ * only separator — sections are not boxed.
+ *
+ * The heading is sticky inside its column on `lg`, so on a long section (the
+ * project list) the reader keeps the label in view while scanning rows.
+ *
+ * `scroll-mt-20` (80px) keeps an anchored jump clear of the fixed h-16 header.
  *
  * Section renders its own Container; callers must not wrap children in a second
  * one.
@@ -28,36 +34,39 @@ export const Section = ({
   id,
   title,
   children,
-  eyebrow,
   description,
   className,
 }: SectionProps): ReactElement => (
   <section
     id={id}
     aria-labelledby={`${id}-heading`}
-    className={cn('scroll-mt-20 py-16 md:py-20 lg:py-24', className)}
+    className={cn('scroll-mt-20 py-10 md:py-14', className)}
   >
     <Container>
-      {eyebrow ? (
-        <p className="mb-3 font-mono text-eyebrow text-accent uppercase">{eyebrow}</p>
-      ) : null}
+      {/* The rule lives here, not on Container: Container's box includes its
+          gutters, so a border on it would overhang the content edges. */}
+      <div className="border-t border-border pt-8 md:pt-10 lg:grid lg:grid-cols-4 lg:gap-12">
+        <div>
+          <div className="lg:sticky lg:top-24">
+            {/* tabIndex -1 so anchor navigation can move focus here without adding a tab stop. */}
+            <h2
+              id={`${id}-heading`}
+              tabIndex={-1}
+              className="text-h2 text-fg focus-visible:outline-none md:text-h2-md"
+            >
+              {title}
+            </h2>
 
-      {/* tabIndex -1 so anchor navigation can move focus here without adding a tab stop. */}
-      <h2
-        id={`${id}-heading`}
-        tabIndex={-1}
-        className="text-h2 text-fg focus-visible:outline-none md:text-h2-md"
-      >
-        {title}
-      </h2>
+            {description ? (
+              <p className="mt-3 text-body-sm text-fg-muted md:text-body-sm-md">
+                {description}
+              </p>
+            ) : null}
+          </div>
+        </div>
 
-      {description ? (
-        <p className="mt-3 max-w-content text-body text-fg-muted md:text-body-md">
-          {description}
-        </p>
-      ) : null}
-
-      <div className="mt-8 md:mt-12">{children}</div>
+        <div className="mt-8 lg:col-span-3 lg:mt-1">{children}</div>
+      </div>
     </Container>
   </section>
 );

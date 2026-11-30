@@ -22,15 +22,15 @@ import type { ProfileType } from '@/types/profile.types';
 export const PROFILE: ProfileType = {
   name: 'Shaokh Al Mahmud Shakhlyn',
   wordmark: 'Shakhlyn',
-  // Technologies are CV-true; only the framing is broadened from the bare title.
-  roleFraming:
-    'Full-stack Engineer — TypeScript, React, Python, FastAPI, PostgreSQL, MongoDB',
+  roleFraming: 'Full-stack engineer in Dhaka, Bangladesh',
   /*
-   * Availability leads: "is this person looking?" is the first thing a
-   * recruiter needs, and until now it was only answered inside the Currently
-   * panel one screen down. Restates `CURRENT_ROLE.availability` — no new claim.
+   * Availability sits in the hero byline: "is this person looking?" is the
+   * first thing a recruiter needs. Restates `CURRENT_ROLE.availability` — no new
+   * claim.
    */
-  eyebrow: 'Open to full-stack roles · Dhaka, Bangladesh',
+  availability: 'Open to full-stack roles',
+  // CV-true. Order is the order a recruiter scans for.
+  stack: ['TypeScript', 'React', 'Python', 'FastAPI', 'PostgreSQL', 'MongoDB'],
   /*
    * One sentence, and deliberately about *how* rather than *where*: the
    * Currently panel one screen below carries the employer, the placement, the
@@ -46,10 +46,10 @@ export const PROFILE: ProfileType = {
    */
   valueProposition:
     'I own features end to end — from clarifying what a requirement actually asks for, through shipping it, to supporting it in production.',
-  // Label text from docs/3-style-preference.md §6.2 item 6.
+  // Sentence case, and named for what happens on click.
   heroCtas: {
-    resume: 'View Resume',
-    contact: "Let's Talk",
+    resume: 'View resume',
+    contact: "Let's talk",
   },
   layout: 'split',
   /**

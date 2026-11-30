@@ -1,54 +1,40 @@
 import { m } from 'motion/react';
-import type { ReactElement } from 'react';
+import { Fragment, type ReactElement } from 'react';
+import { Link } from 'react-router-dom';
 
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
 import { Section } from '@/components/ui/Section';
 import { VIEWPORT_ONCE } from '@/constants/motion';
+import { FOCUS_RING, TEXT_LINK } from '@/constants/styles';
 import { CURRENT_ROLE } from '@/data/currentRole';
 import { PROJECTS } from '@/data/projects';
 import { useMotionVariants } from '@/hooks/useMotionVariants';
+import { cn } from '@/lib/cn';
 
 /**
  * Resolved once at module scope: `PROJECTS` and `CURRENT_ROLE` are both module
- * constants, so this is neither state nor a per-render computation.
- *
- * Unresolvable slugs are dropped rather than rendered — a link to a
- * `/projects/:slug` with no matching project resolves to the 404, and a dead
- * internal link is what `1-prd.md` §5 forbids.
+ * constants. Unresolvable slugs are dropped rather than rendered — a link to a
+ * missing project is a dead internal link (`1-prd.md` §5).
  */
 const CURRENT_PROJECTS = CURRENT_ROLE.projectSlugs.flatMap((slug) => {
   const project = PROJECTS.find((candidate) => candidate.slug === slug);
   return project ? [project] : [];
 });
 
+/** Tabular figures so the two date ranges line up digit for digit. */
+const DATE_CLASSES =
+  'shrink-0 text-body-sm text-fg-subtle tabular-nums md:text-body-sm-md';
+
 /**
- * Currently (docs/3-style-preference.md §6.3, docs/4-interaction-design.md
- * §5.2). Sits immediately after the hero so the active role is the first thing
- * read after the positioning (docs/2-architecture.md §8).
+ * Currently (docs/3-style-preference.md §6.3). A status entry, not a card:
+ * where the author is now, set like a line in a CV, with each date range
+ * right-aligned beside the organisation it belongs to — employer on the first
+ * line, placement on the second — so neither reads as covering both.
  *
- * **This is a status panel, not a résumé entry** (RV-T01). It answers the two
- * questions nothing else on the page answers where a scanner will find them:
- * where the author is now, and whether they are available. It carries no
- * achievement claims — every one it used to carry was already made, in more
- * detail, by `projects.ts` or `about.ts`, and a claim made three times reads
- * worse than one made once.
+ * Availability is no longer repeated here. The hero byline states it and the
+ * contact section carries the full sentence, at the point the reader acts.
  *
- * The heading is "Currently" rather than "Current Role" so the section reads as
- * present state rather than history. The `id` stays `current-role`: it is a
- * public hash and `navigation.ts` names it, so renaming buys nothing.
- *
- * **No eyebrow.** `Section`'s eyebrow is optional, and an optional prop is an
- * opt-in — eyebrows are wayfinding for repeated, scannable sets, and this is one
- * block.
- *
- * The whole card is one reveal target (animation 2). Nothing inside it staggers:
- * §8's inventory is a closed list, and an element the list does not name takes
- * the default rather than inventing motion for itself.
- *
- * `Card` is not `interactive` — it contains links, and a hover treatment on the
- * surface around them is both a false affordance and invalid nesting.
+ * The project names are text links in a sentence rather than buttons: they are
+ * references inside the copy, not the section's primary action.
  */
 export const CurrentRoleSection = (): ReactElement => {
   const { fadeUp } = useMotionVariants();
@@ -61,77 +47,51 @@ export const CurrentRoleSection = (): ReactElement => {
         whileInView="visible"
         viewport={VIEWPORT_ONCE}
       >
-        <Card>
-          {/* h3 because Section renders the h2. Levels are never chosen for
-              visual size (docs/3-style-preference.md §3.3). */}
-          {/* Each date range sits beside the organisation it belongs to, so the
-              two are read as a pair rather than as one range covering both. The
-              employer's range rides in the h3 alongside the employer; the
-              placement's rides on the line below alongside the placement.
-
-              The range is a mono `body-sm` span inside the heading, not heading
-              text at heading size: it wraps under the name at 320px instead of
-              pushing the h3 to three lines, and it keeps the dates visually
-              identical across the two lines. */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h3 className="text-h3 text-fg md:text-h3-md">
-            {CURRENT_ROLE.role} ·{' '}
-            <span className="font-normal text-fg-muted">{CURRENT_ROLE.company}</span>{' '}
-            <span className="font-mono text-body-sm font-normal text-fg-subtle">
-              · {CURRENT_ROLE.companyDateRange}
-            </span>
+            {CURRENT_ROLE.role}, {CURRENT_ROLE.company}
           </h3>
+          <p className={DATE_CLASSES}>{CURRENT_ROLE.companyDateRange}</p>
+        </div>
 
-          <p className="mt-1 font-mono text-body-sm text-fg-subtle">
-            Embedded with {CURRENT_ROLE.client} · {CURRENT_ROLE.clientDateRange}
+        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <p className="text-body text-fg-muted md:text-body-md">
+            Embedded with {CURRENT_ROLE.client}
           </p>
+          <p className={DATE_CLASSES}>{CURRENT_ROLE.clientDateRange}</p>
+        </div>
 
-          <p className="mt-4 max-w-content text-body text-fg-muted md:text-body-md">
-            {CURRENT_ROLE.summary}
+        <p className="mt-5 max-w-content text-body text-fg-muted md:text-body-md">
+          {CURRENT_ROLE.summary}
+        </p>
+
+        {CURRENT_ROLE.stack.length > 0 ? (
+          <p className="mt-4 text-body-sm text-fg-subtle md:text-body-sm-md">
+            {CURRENT_ROLE.stack.join(', ')}
           </p>
+        ) : null}
 
-          {CURRENT_ROLE.stack.length > 0 ? (
-            <ul className="mt-6 flex list-none flex-wrap gap-2">
-              {CURRENT_ROLE.stack.map((item) => (
-                <li key={item}>
-                  <Badge>{item}</Badge>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-
-          <div className="mt-6 border-t border-border pt-6">
-            {/* Keeps the treatment this line had in About — `fg` against the
-                surrounding `fg-muted`, accent rule — because it is still the one
-                sentence a reader can act on. Only its location changed. */}
-            <p className="border-l-2 border-accent pl-4 text-body text-fg md:text-body-md">
-              {CURRENT_ROLE.availability}
-            </p>
-
-            {CURRENT_PROJECTS.length > 0 ? (
-              <div className="mt-6">
-                <p className="font-mono text-eyebrow text-fg-subtle uppercase">
-                  What I built here
-                </p>
-
-                {/* flex-wrap rather than a grid: at 320px the buttons stack
-                    instead of forcing the card wider than the viewport. */}
-                <ul className="mt-3 flex list-none flex-wrap gap-2">
-                  {CURRENT_PROJECTS.map((project) => (
-                    <li key={project.id}>
-                      <Button
-                        href={`/projects/${project.slug}`}
-                        variant="secondary"
-                        size="sm"
-                      >
-                        {project.title}
-                      </Button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
-        </Card>
+        {CURRENT_PROJECTS.length > 0 ? (
+          <p className="mt-5 text-body text-fg md:text-body-md">
+            What I built here:{' '}
+            {CURRENT_PROJECTS.map((project, index) => (
+              <Fragment key={project.id}>
+                {index === 0
+                  ? null
+                  : index === CURRENT_PROJECTS.length - 1
+                    ? ' and '
+                    : ', '}
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className={cn(TEXT_LINK, FOCUS_RING)}
+                >
+                  {project.title}
+                </Link>
+              </Fragment>
+            ))}
+            .
+          </p>
+        ) : null}
       </m.div>
     </Section>
   );

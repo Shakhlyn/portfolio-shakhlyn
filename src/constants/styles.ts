@@ -13,3 +13,10 @@ export const SR_ONLY = 'sr-only';
 
 /** Appended to the accessible name of any link that opens a new tab. */
 export const NEW_TAB_LABEL = '(opens in a new tab)';
+
+/**
+ * Inline text link: accent text with a quiet underline that firms up on hover.
+ * Shared so every in-copy link on the page reads as the same thing.
+ */
+export const TEXT_LINK =
+  'rounded-sm text-accent underline decoration-accent/40 underline-offset-4 transition-colors duration-150 hover:decoration-accent';
