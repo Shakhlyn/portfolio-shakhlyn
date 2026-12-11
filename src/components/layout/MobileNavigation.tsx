@@ -64,6 +64,18 @@ export const MobileNavigation = ({ items }: MobileNavigationProps): ReactElement
   const isOpen = openedOnPath === pathname && !isDesktop;
   const close = (): void => setOpenedOnPath(null);
 
+  /*
+   * Derived closed is not the same as closed. Crossing `lg` or changing route
+   * hid the sheet, but left `openedOnPath` set — so narrowing the window again,
+   * or pressing Back onto the page it was opened on, reopened it uninvited.
+   * Clearing it here, during render, is React's pattern for state that must
+   * follow a changing input: React re-renders this component immediately,
+   * before committing, so the stale value never reaches the screen.
+   */
+  if (openedOnPath !== null && !isOpen) {
+    setOpenedOnPath(null);
+  }
+
   useFocusTrap(sheetRef, isOpen);
   useScrollLock(isOpen);
 
