@@ -594,14 +594,19 @@ The implementation will target:
 
 ### SEO Strategy
 
-- Set a strong static default title and meta description in `index.html`.
-- Include Open Graph and Twitter card metadata in `index.html`.
-- Use route-level metadata updates for project and resume pages through a small internal metadata utility rather than adding a heavy dependency.
+- Every route's `<head>` is prerendered (AD-01) through Next's Metadata API: the root
+  layout sets the site defaults and `metadataBase`, and each route file exports its own
+  title, description, canonical, Open Graph, and Twitter card through
+  `buildMetadata()` in `src/lib/metadata.ts`. A shared case study or post unfurls as
+  itself, not as the home page. No metadata dependency beyond Next itself.
+- Each route's cards spread the shared image, site name, and locale explicitly: Next
+  merges metadata shallowly, so a route that set only `openGraph.title` would unfurl
+  with no image.
 - Keep project summaries, skills, about copy, and contact links rendered as real text.
-- Use human-readable project URLs with stable slugs. Slugs are lowercase-kebab and are **validated, never derived at runtime**: `assertValidProjectSlugs()` throws on a duplicate id, a duplicate slug, or a malformed slug. A bad slug otherwise produces a `/projects/:slug` that silently renders the 404.
-- Set a **canonical link per route**, written by the same metadata utility. An SPA answers every path with the same shell, so a canonical is the only signal that `/projects/x` and `/projects/x?utm_source=…` are one page. A single static canonical in `index.html` would claim every route is the home page, so there is none.
-- Ship `public/robots.txt` and `public/sitemap.xml` as **static files**. Lighthouse audits `robots.txt` validity directly. The sitemap is hand-maintained — a generator for seven URLs is infrastructure the PRD's non-goals rule out.
-- Set `noindex` on the **404 page**. Under the SPA fallback every unknown path answers `200` with the shell, so a crawler following a stale link would otherwise index "Page Not Found" as a live page; `meta[name=robots]` is the only status signal available without a server.
+- Use human-readable project URLs with stable slugs. Slugs are lowercase-kebab and are **validated, never derived at runtime**: `assertValidProjectSlugs()` throws on a duplicate id, a duplicate slug, or a malformed slug. It runs in the project route's `generateStaticParams`, so a bad slug fails `yarn build`.
+- Set a **canonical link per route**, so `/projects/x` and `/projects/x?utm_source=…` are one page. Built with `absoluteUrl()`, the same helper the sitemap uses. `noindex` routes carry no canonical.
+- Generate `robots.txt` and `sitemap.xml` at build time from `src/app/robots.ts` and `src/app/sitemap.ts`. The sitemap lists home, `/resume`, and every project with a case study, from `PROJECTS` — nothing to keep in sync by hand.
+- Set `noindex` on the **404 page** (`src/app/not-found.tsx`, exported as `404.html`). A host serves it with a real 404 status now; the tag stays as belt and braces.
 - Use the **`summary_large_image`** Twitter card. `summary` crops a 1200×630 asset to a square thumbnail, and the OG image is authored at that ratio.
 - Include `/writing` and `/writing/:slug` in v1.
 - Set `noindex` on placeholder-only writing pages and any writing route without real post content.

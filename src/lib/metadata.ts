@@ -1,6 +1,16 @@
 import type { Metadata } from 'next';
 
-import { SITE_NAME, SITE_TITLE } from '@/constants/site';
+import {
+  absoluteUrl,
+  OG_IMAGE_ALT,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_PATH,
+  OG_IMAGE_WIDTH,
+  SITE_LOCALE,
+  SITE_NAME,
+  SITE_TITLE,
+  TWITTER_HANDLE,
+} from '@/constants/site';
 import type { RouteMetadataType } from '@/types/metadata.types';
 
 /**
@@ -15,6 +25,35 @@ import type { RouteMetadataType } from '@/types/metadata.types';
 /** Home passes SITE_NAME and gets SITE_TITLE, not the name twice. */
 export const buildTitle = (title: string): string =>
   title === SITE_NAME ? SITE_TITLE : `${title} — ${SITE_NAME}`;
+
+/**
+ * The parts of the Open Graph and Twitter cards every route shares.
+ *
+ * **Spread into every route's cards, never left to inheritance.** Next merges
+ * metadata shallowly: a route that sets `openGraph` at all replaces the
+ * layout's whole `openGraph` object, image and site name included. A case
+ * study that set only its title would unfurl with no picture.
+ */
+const SHARED_OPEN_GRAPH = {
+  siteName: SITE_NAME,
+  locale: SITE_LOCALE,
+  images: [
+    {
+      url: OG_IMAGE_PATH,
+      width: OG_IMAGE_WIDTH,
+      height: OG_IMAGE_HEIGHT,
+      alt: OG_IMAGE_ALT,
+    },
+  ],
+} satisfies Metadata['openGraph'];
+
+const SHARED_TWITTER = {
+  // `summary` crops the 1200x630 asset into a square thumbnail.
+  card: 'summary_large_image',
+  site: TWITTER_HANDLE,
+  creator: TWITTER_HANDLE,
+  images: [OG_IMAGE_PATH],
+} satisfies Metadata['twitter'];
 
 export const buildMetadata = ({
   title,
@@ -38,10 +77,33 @@ export const buildMetadata = ({
     };
   }
 
+  // Through the same helper the sitemap uses, so the two agree by
+  // construction. (Next prints the root without its trailing slash; for the
+  // root the two forms are the same resource.)
+  const url = absoluteUrl(path);
+
   return {
     title: { absolute: fullTitle },
     description,
-    // Resolved against `metadataBase` in the root layout, so it is absolute.
-    alternates: { canonical: path },
+    alternates: { canonical: url },
+    openGraph: {
+      ...SHARED_OPEN_GRAPH,
+      type: 'website',
+      title: fullTitle,
+      description,
+      url,
+    },
+    twitter: { ...SHARED_TWITTER, title: fullTitle, description },
   };
+};
+
+/**
+ * The root layout's defaults: what any route that sets nothing of its own
+ * falls back to. Same shared card parts, home page's copy.
+ */
+export const SITE_DEFAULT_METADATA: Metadata = {
+  authors: [{ name: SITE_NAME }],
+  icons: { icon: '/favicon.svg' },
+  openGraph: { ...SHARED_OPEN_GRAPH, type: 'website', title: SITE_TITLE },
+  twitter: { ...SHARED_TWITTER, title: SITE_TITLE },
 };

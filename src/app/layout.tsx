@@ -3,60 +3,26 @@ import type { ReactElement, ReactNode } from 'react';
 
 import { MotionProvider } from '@/components/layout/MotionProvider';
 import { SiteShell } from '@/components/layout/SiteShell';
-import {
-  OG_IMAGE_ALT,
-  OG_IMAGE_HEIGHT,
-  OG_IMAGE_PATH,
-  OG_IMAGE_WIDTH,
-  SITE_DESCRIPTION,
-  SITE_LOCALE,
-  SITE_NAME,
-  SITE_TITLE,
-  SITE_URL,
-  TWITTER_HANDLE,
-} from '@/constants/site';
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/constants/site';
 import { THEME_STORAGE_KEY } from '@/constants/theme';
+import { SITE_DEFAULT_METADATA } from '@/lib/metadata';
 
 import '@/styles/index.css';
 
 /**
- * Site-wide defaults, prerendered into every page's <head>.
+ * Site-wide defaults, prerendered into every page's <head>. Each route
+ * overrides the title, description, canonical, and cards with its own
+ * (`src/lib/metadata.ts`).
  *
  * `metadataBase` is what makes every relative URL below absolute. Without it
  * Next resolves `og:image` against a fallback host, and an unfurler fetching a
  * localhost URL renders no card at all.
  */
 export const metadata: Metadata = {
+  ...SITE_DEFAULT_METADATA,
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
-  authors: [{ name: SITE_NAME }],
-  icons: { icon: '/favicon.svg' },
-  openGraph: {
-    type: 'website',
-    siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    url: '/',
-    locale: SITE_LOCALE,
-    images: [
-      {
-        url: OG_IMAGE_PATH,
-        width: OG_IMAGE_WIDTH,
-        height: OG_IMAGE_HEIGHT,
-        alt: OG_IMAGE_ALT,
-      },
-    ],
-  },
-  twitter: {
-    // `summary` crops the 1200x630 asset into a square thumbnail.
-    card: 'summary_large_image',
-    site: TWITTER_HANDLE,
-    creator: TWITTER_HANDLE,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [OG_IMAGE_PATH],
-  },
 };
 
 /**
