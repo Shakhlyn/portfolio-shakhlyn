@@ -113,10 +113,12 @@ Actions, middleware, ISR, `next/image` optimisation (`images.unoptimized` is set
 
 - Included in v1 and available from navigation.
 - `/writing` renders a clear placeholder-safe empty state when no posts exist.
-- `/writing/:slug` renders manually maintained post content from typed local data when matching content exists.
-- Missing writing slugs resolve to the Not Found route or a writing-specific empty state, not a broken page.
-- No MDX dependency will be added in v1.
-- Future implementation can add lazy-loaded MDX support or typed markdown ingestion in a separate follow-up architecture decision.
+- `/writing/:slug` renders a post from `content/writing/<slug>.md` (E14): Markdown with
+  validated frontmatter, converted to HTML at build time by
+  `src/services/writing.service.ts`. Only published posts are built.
+- Missing writing slugs are the host's 404 (`dynamicParams = false`).
+- **Markdown, not MDX** (E14 decision 2): posts must paste cleanly into DEV and Hashnode,
+  and nothing in a post needs a component.
 - Placeholder-only writing pages must set `noindex` metadata until real posts exist.
 
 `/*`
@@ -215,7 +217,9 @@ src/data/resume.ts        Resume file metadata and labels
 src/data/navigation.ts    Nav labels and route targets
 src/data/currentRole.ts   Current software engineering role summary
 src/data/about.ts         Bio prose paragraphs for AboutSection
-src/data/writing.ts       V1 writing metadata and manually maintained post content
+content/writing/*.md      Blog posts: Markdown + frontmatter, one file per post,
+                          filename = slug (E14). Read at build time by
+                          src/services/writing.service.ts
 ```
 
 ### Types
@@ -491,7 +495,7 @@ Writing:
 - `WritingCard`
 - `WritingEmptyState`
 - Included in v1 with placeholder-safe empty state if no posts exist.
-- No MDX dependency in v1; content is manually maintained through typed local data.
+- Posts are Markdown files in `content/writing/`, rendered at build time (E14). No MDX.
 
 ### Requirements Traceability
 
@@ -524,7 +528,8 @@ The implementation will target:
   tree as they will go, so static sections ship no JavaScript of their own.
 - Avoid adding dependencies unless the platform, Next.js, Tailwind, or Motion cannot reasonably solve the need.
 - Do not add analytics scripts in v1.
-- Do not add MDX tooling in v1.
+- Do not add MDX tooling. Blog posts are Markdown, rendered at build time (E14), so the
+  Markdown pipeline never reaches the browser.
 - Use direct browser APIs for metadata, theme persistence, and simple interactions where appropriate.
 
 ### Image Strategy
@@ -609,8 +614,11 @@ The implementation will target:
 - Set `noindex` on the **404 page** (`src/app/not-found.tsx`, exported as `404.html`). A host serves it with a real 404 status now; the tag stays as belt and braces.
 - Use the **`summary_large_image`** Twitter card. `summary` crops a 1200×630 asset to a square thumbnail, and the OG image is authored at that ratio.
 - Include `/writing` and `/writing/:slug` in v1.
-- Set `noindex` on placeholder-only writing pages and any writing route without real post content.
-- Allow indexing for writing posts only after real manually maintained content exists.
+- Set `noindex` on `/writing` while no published post exists, and on every draft.
+- Each published post is indexable and carries `og:type=article`, its publish and update
+  dates, a canonical, and a generated preview image. Posts join the sitemap and the RSS
+  feed (`/rss.xml`) once published. Cross-posted copies on DEV and Hashnode point their
+  canonical back here (`docs/6-writing-guide.md`).
 
 ### Structured Heading Plan
 

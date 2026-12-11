@@ -132,13 +132,13 @@ pending E03-T06 check — and shows why the 🔍 items above are worth actually 
 
 ## Phase 4
 
-| Epic     | Done | Needs manual check | Blocked | Not started | Total  |
-| -------- | ---- | ------------------ | ------- | ----------- | ------ |
-| E14 Blog | 0    | 0                  | 0       | 0           | `TODO` |
+| Epic                      | Done | Needs manual check | Blocked | Not started | Total |
+| ------------------------- | ---- | ------------------ | ------- | ----------- | ----- |
+| [E14 Blog](E14-status.md) | 1    | 0                  | 0       | 8           | 9     |
 
-**E14 is `TODO` — not started, deliberately deferred by the author.** It is not blocked on
-code: the posts are unwritten. `/writing` and `/writing/:slug` are still the E03 stubs, and
-the ticket file has not been written. Ticket counts land here when it is picked up.
+**E14 is in progress on top of E19.** It builds the Markdown blog and ships it empty:
+posts are the author's to write, so the empty state, `noindex`, and the hidden nav item
+are the shipped behaviour until the first one lands.
 
 **E15 shipped past it on purpose.** The graph edge from E14 to E15 existed so that writing
 pages would exist before being marked non-indexable, and a stub satisfies that condition

@@ -539,30 +539,46 @@ unwieldy.
 
 ## E14 — Writing / Blog
 
+**Goal:** A blog the author maintains by committing Markdown: write a `.md` file, push,
+and the post is live on this domain with its own URL and preview card, ready to
+cross-post to DEV and Hashnode with a canonical link back. Built on E19's static export.
+
 **Deliverables**
 
+- Posts as Markdown files in `content/writing/<slug>.md` with validated frontmatter;
+  rendered to HTML at build time, syntax-highlighted, no client JavaScript.
 - `WritingPage` at `/writing` — `WritingCard` rows separated by dividers, plus
   `WritingEmptyState`.
-- `WritingPostPage` at `/writing/:slug` rendering from typed local data.
-- **No MDX dependency in v1.**
-- `noindex` on placeholder-only writing pages until real posts exist.
+- `WritingPostPage` at `/writing/:slug`, prerendered per post.
+- Drafts: `draft: true` posts render in `yarn dev` and in preview builds, never in
+  production, and are never indexable.
+- A generated preview image per post; an RSS feed; posts in the sitemap.
+- The nav's Blog item appears on its own once a published post exists.
+- `yarn export-post <slug>` writing DEV and Hashnode copies with the canonical URL.
+- A writing guide and post template in `docs/`.
+- **No MDX.** Posts are plain Markdown so they paste cleanly into DEV and Hashnode, and
+  project case studies stay typed data in `src/data/projects.ts` (decision 2 in
+  `docs/tickets/E14-tickets.md`).
 
 **Acceptance**
 
-- Empty state is honest — no fake "coming soon" posts.
-- Unknown slug resolves to the 404 or a writing-specific empty state, never a broken
-  page.
-- Placeholder-only pages are not indexable.
+- Empty state is honest — no fake "coming soon" posts — and `/writing` stays `noindex`
+  until a published post exists.
+- A malformed frontmatter field fails `yarn build` with the file and field named.
+- Each post's HTML carries its own title, description, canonical, `og:type=article`,
+  publish date, and preview image.
+- An unknown slug is the host's 404.
+- With zero published posts the build passes, the nav shows no Blog item, and neither
+  the sitemap nor the feed lists anything from `/writing`.
 
-**Traceability:** `2-architecture.md` §3, §8 · `3-style-preference.md` §6.9
+**Traceability:** `2-architecture.md` §3, §5, §8 · `3-style-preference.md` §6.9 ·
+`docs/6-writing-guide.md`
 
 > **Known conflict, already resolved in favour of the architecture.** `1-prd.md` §3
 > Optional Blog says to include writing only with two credible posts, and §7 puts it out
 > of scope below that threshold. `2-architecture.md` §3 supersedes this: the routes ship
-> in v1 with a placeholder-safe empty state and `noindex`. That supersession is explicit
-> in the architecture doc, so no further decision is needed — but the nav's Blog item
-> should be hidden until at least one real post exists, or a recruiter clicks through to
-> an empty page.
+> in v1 with a placeholder-safe empty state and `noindex`. The nav's Blog item stays
+> hidden until at least one real post exists — enforced in code, not by hand.
 
 ---
 

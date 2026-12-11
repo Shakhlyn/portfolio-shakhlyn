@@ -29,6 +29,7 @@ this file, follow this file and flag the conflict instead of silently picking on
 | Framework         | Next.js (App Router), **static export only**                    | `output: 'export'` — every route is prerendered to HTML at build time. No server at runtime: no SSR, Server Actions, middleware, ISR, or route handlers that are not `force-static` |
 | Routing           | Next.js App Router                                              | File-based routes in `src/app/`; dynamic segments list every param in `generateStaticParams` with `dynamicParams = false`                                                           |
 | Styling           | Tailwind CSS v4 (CSS-first config)                              | No CSS-in-JS, no separate `.css` files except `index.css` for the Tailwind import, design tokens, and the `@theme` mapping. No `tailwind.config.ts`                                 |
+| Content           | Markdown files in `content/writing/` (blog posts)               | Rendered to HTML at build time; frontmatter validated, a bad field fails the build. No MDX                                                                                          |
 | Animation         | **Motion (formerly Framer Motion)** — `motion/react`            | See §6                                                                                                                                                                              |
 | Build tool        | Next.js (`next build`, Turbopack)                               | Output is the static `out/` folder; any static host serves it                                                                                                                       |
 | Package manager   | yarn                                                            | Never mix lockfiles                                                                                                                                                                 |
@@ -44,6 +45,8 @@ impossible in Motion and the user explicitly approves the addition.
 ## 3. Architecture & Folder Structure
 
 ```
+content/
+  writing/              # Blog posts: <slug>.md, Markdown + frontmatter (E14)
 src/
   app/                  # Next.js routes: layout.tsx, page.tsx, one folder per route,
                         # not-found.tsx, error.tsx, sitemap.ts, robots.ts. Route files
@@ -294,9 +297,9 @@ that would obviously pass them, and say so explicitly rather than assuming.
 
 - **Plan before large changes.** For anything touching more than 2–3 files,
   state a short plan first (files to touch, approach) before writing code.
-- **Don't invent content.** Project descriptions, work history, and bio copy
-  come from the user or `data/*.ts` — never fabricate achievements, metrics,
-  or company names.
+- **Don't invent content.** Project descriptions, work history, bio copy, and
+  blog posts come from the user, `data/*.ts`, or `content/` — never fabricate
+  achievements, metrics, company names, or posts.
 - **Prefer editing over adding.** Before creating a new component/util,
   check if an existing one can be extended.
 - **No silent scope creep.** If a task implies adding a new dependency,

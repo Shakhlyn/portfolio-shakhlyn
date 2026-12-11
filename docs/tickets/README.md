@@ -51,13 +51,13 @@ epic. Point me at those files to pick the work back up.
 
 ### Phase 4 — Content Depth
 
-| Epic     | Tickets       | Status | #   | Depends on |
-| -------- | ------------- | ------ | --- | ---------- |
-| E14 Blog | — not written | `TODO` | —   | E03        |
+| Epic     | Tickets                          | Status                         | #   | Depends on |
+| -------- | -------------------------------- | ------------------------------ | --- | ---------- |
+| E14 Blog | [E14-tickets.md](E14-tickets.md) | [E14-status.md](E14-status.md) | 9   | E19        |
 
-**E14 is deferred by the author**, not blocked: the posts are unwritten. `/writing` and
-`/writing/:slug` are still the E03 stubs. E15 shipped past it deliberately — see the
-Phase 5 note below.
+**E14 is now written against E19's static export.** It builds the blog machinery —
+Markdown posts, rendering, feed, preview cards, cross-post export — and ships with zero
+posts: the posts are the author's to write, and no ticket invents one.
 
 ### Phase 4b — Platform
 
