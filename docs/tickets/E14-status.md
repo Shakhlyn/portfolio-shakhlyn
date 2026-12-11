@@ -100,3 +100,12 @@ with `SHOW_DRAFTS=true`).
 **No post exists.** The blog ships empty by design: `/writing` shows its empty state and
 stays `noindex`, the nav has no Blog item, and neither the sitemap nor the feed mentions
 writing. The first published post switches all four on.
+
+## 3. Revised after the epic
+
+**The empty state became a "coming soon" panel**, at the author's request: three faded
+placeholder rows (bars only, hidden from screen readers) above a dashed panel with a
+heading, one sentence reusing the approved `/writing` description, and links to the RSS
+feed and the projects. The rule it keeps from §6.9 is the one that matters: no invented
+post titles, dates, or summaries. `/writing` stays `noindex` and the nav still hides Blog
+until a post is published.

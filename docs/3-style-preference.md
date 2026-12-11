@@ -816,8 +816,12 @@ Index: list of `WritingCard` rows (title `h2` styled at `h3` size, date and read
 `fg-subtle` mono, one-line summary `fg-muted`), separated by `border-border` dividers
 rather than boxed cards, newest first, in the same `max-w-content` column as a post. The
 title is `h2`, not `h3`, because nothing sits between it and the page `h1` (E14-T03).
-Empty state (`WritingEmptyState`): centred, `fg-muted`, one honest sentence plus a
-link back to Projects. No fake "coming soon" posts.
+Empty state (`WritingEmptyState`, revised at the author's request): three placeholder
+rows — grey bars in `surface-hover`, fading out, `aria-hidden`, with no titles, dates, or
+summaries — above a dashed panel with a "Coming soon" eyebrow in `accent`, an `h2`, one
+sentence on what the blog will cover, and two links: the RSS feed and back to Projects.
+"Coming soon" is fine; **fake posts are not** — nothing in the empty state may look like a
+real entry.
 
 Post page: `max-w-content` prose, `h1`, date line, then article body.
 
