@@ -812,8 +812,10 @@ humans; a human using a screen reader is a human.
 
 ### 6.9 Writing
 
-Index: list of `WritingCard` rows (title `h3`, date `fg-subtle` mono, one-line
-summary `fg-muted`), separated by `border-border` dividers rather than boxed cards.
+Index: list of `WritingCard` rows (title `h2` styled at `h3` size, date and reading time
+`fg-subtle` mono, one-line summary `fg-muted`), separated by `border-border` dividers
+rather than boxed cards, newest first, in the same `max-w-content` column as a post. The
+title is `h2`, not `h3`, because nothing sits between it and the page `h1` (E14-T03).
 Empty state (`WritingEmptyState`): centred, `fg-muted`, one honest sentence plus a
 link back to Projects. No fake "coming soon" posts.
 

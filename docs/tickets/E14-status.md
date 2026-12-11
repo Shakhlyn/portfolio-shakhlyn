@@ -8,7 +8,7 @@ Last updated: **2026-12-11**
 | ------- | -------------------------------------------- | ------ | --------- |
 | E14-T01 | Record the blog decisions in the source docs | ✅     | Docs only |
 | E14-T02 | Content service: Markdown posts to HTML      | ✅     | See §1    |
-| E14-T03 | The `/writing` index and its empty state     | ⬜     |           |
+| E14-T03 | The `/writing` index and its empty state     | ✅     | See §1    |
 | E14-T04 | The post page                                | ⬜     |           |
 | E14-T05 | A generated preview image per post           | ⬜     |           |
 | E14-T06 | RSS feed, sitemap, and feed discovery        | ⬜     |           |
@@ -30,3 +30,10 @@ out as the written calendar date.
 
 `sharp` stays a devDependency: `rehypeImageSize` runs inside `next build`, where
 devDependencies are installed, and never in the browser.
+
+**T03.** With a temporary published post and a draft (both deleted before commit): a
+production build lists the post and not the draft, and `/writing` drops its `noindex`; a
+`SHOW_DRAFTS=true` build lists both, the draft marked with a Draft badge. With no posts:
+the one-sentence empty state with a link to `/#projects`, and `noindex, nofollow`.
+Checked at 1280 light and 390 dark. The row title is an `h2` (spec said `h3`): nothing
+sits between it and the page `h1`, so `h3` would skip a level — §6.9 amended.

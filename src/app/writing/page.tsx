@@ -3,7 +3,7 @@ import type { ReactElement } from 'react';
 
 import { WRITING_METADATA } from '@/data/metadata';
 import { buildMetadata } from '@/lib/metadata';
-import { getPublishedPosts } from '@/services/writing.service';
+import { getPublishedPosts, getVisiblePosts } from '@/services/writing.service';
 import { WritingPage } from '@/views/WritingPage';
 
 /*
@@ -16,6 +16,6 @@ export const metadata: Metadata = buildMetadata({
   noindex: getPublishedPosts().length === 0,
 });
 
-const WritingRoute = (): ReactElement => <WritingPage />;
+const WritingRoute = (): ReactElement => <WritingPage posts={getVisiblePosts()} />;
 
 export default WritingRoute;
