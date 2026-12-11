@@ -47,3 +47,6 @@ export const POST_OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
 /** Where a post's card is exported: a real `.png`, see the route's comment. */
 export const postOgImagePath = (slug: string): string => `/writing/${slug}/og.png`;
+
+/** The blog's RSS 2.0 feed, advertised in every page's <head>. */
+export const RSS_PATH = '/rss.xml';

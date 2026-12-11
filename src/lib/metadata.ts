@@ -11,6 +11,7 @@ import {
   SITE_TITLE,
   TWITTER_HANDLE,
 } from '@/constants/site';
+import { RSS_PATH } from '@/constants/writing';
 import type { RouteMetadataType } from '@/types/metadata.types';
 
 /**
@@ -46,6 +47,15 @@ const SHARED_OPEN_GRAPH = {
     },
   ],
 } satisfies Metadata['openGraph'];
+
+/**
+ * Advertises the feed on every page, so a reader's "subscribe" finds it from
+ * any URL. Part of `alternates`, which a route's canonical also lives in —
+ * and shallow merging means every route must restate it.
+ */
+const FEED_ALTERNATE = {
+  types: { 'application/rss+xml': [{ url: RSS_PATH, title: `Writing — ${SITE_NAME}` }] },
+} satisfies Metadata['alternates'];
 
 const SHARED_TWITTER = {
   // `summary` crops the 1200x630 asset into a square thumbnail.
@@ -92,7 +102,7 @@ export const buildMetadata = (
   return {
     title: { absolute: fullTitle },
     description,
-    alternates: { canonical: url },
+    alternates: { ...FEED_ALTERNATE, canonical: url },
     openGraph: article
       ? {
           ...SHARED_OPEN_GRAPH,
@@ -121,6 +131,7 @@ export const buildMetadata = (
  * falls back to. Same shared card parts, home page's copy.
  */
 export const SITE_DEFAULT_METADATA: Metadata = {
+  alternates: FEED_ALTERNATE,
   authors: [{ name: SITE_NAME }],
   icons: { icon: '/favicon.svg' },
   openGraph: { ...SHARED_OPEN_GRAPH, type: 'website', title: SITE_TITLE },

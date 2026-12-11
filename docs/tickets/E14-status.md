@@ -11,7 +11,7 @@ Last updated: **2026-12-11**
 | E14-T03 | The `/writing` index and its empty state     | ✅     | See §1    |
 | E14-T04 | The post page                                | ✅     | See §1    |
 | E14-T05 | A generated preview image per post           | ✅     | See §1    |
-| E14-T06 | RSS feed, sitemap, and feed discovery        | ⬜     |           |
+| E14-T06 | RSS feed, sitemap, and feed discovery        | ✅     | See §1    |
 | E14-T07 | Blog in the nav once a post exists           | ⬜     |           |
 | E14-T08 | Cross-post export script                     | ⬜     |           |
 | E14-T09 | Writing guide and post template              | ⬜     |           |
@@ -64,3 +64,12 @@ and its tags, served as `image/png` by `yarn preview`; the post's `og:image` and
 first and rejected:** the export wrote `opengraph-image` with no extension (served as
 `application/octet-stream`), and the route's explicit `openGraph.images` overrode it in
 the tags anyway. A route handler named `og.png` fixes both.
+
+**T06.** In a `SHOW_DRAFTS=true` build with one published post and one draft (both
+deleted before commit), the draft renders at its URL but is absent from `out/rss.xml`
+and `out/sitemap.xml`. The feed parses as XML; a title and summary full of `&`, `<`,
+and `>` round-trip intact; `pubDate` is RFC 822; tags become `<category>`. The sitemap
+gains `/writing` (lastmod = newest post) and the post (lastmod = `updated`). With no
+posts the feed is a valid empty channel and the sitemap is unchanged. Every page's head
+links the feed — restated in each route's `alternates`, since a canonical there would
+otherwise replace it.
