@@ -45,3 +45,6 @@ rule.md
 .next
 out
 next-env.d.ts
+
+# Cross-post copies written by `yarn export-post`
+export
