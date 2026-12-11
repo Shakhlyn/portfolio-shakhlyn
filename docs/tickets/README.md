@@ -9,6 +9,7 @@ ticket per commit.
 3-style-preference.md    Appearance: tokens, type, component styling
 4-interaction-design.md  Behaviour: layout, navigation, scroll, motion
 5-epic-list.md           Build order and acceptance criteria
+6-writing-guide.md       How to write and cross-post a blog post (E14)
 tickets/                 The work itself                            ← you are here
 AGENTS.md                Code rules — wins over all of the above
 ```

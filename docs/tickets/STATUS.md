@@ -134,11 +134,13 @@ pending E03-T06 check — and shows why the 🔍 items above are worth actually 
 
 | Epic                      | Done | Needs manual check | Blocked | Not started | Total |
 | ------------------------- | ---- | ------------------ | ------- | ----------- | ----- |
-| [E14 Blog](E14-status.md) | 1    | 0                  | 0       | 8           | 9     |
+| [E14 Blog](E14-status.md) | 9    | 0                  | 0       | 0           | 9     |
 
-**E14 is in progress on top of E19.** It builds the Markdown blog and ships it empty:
-posts are the author's to write, so the empty state, `noindex`, and the hidden nav item
-are the shipped behaviour until the first one lands.
+**E14: 9 of 9 done, on top of E19.** Markdown posts in `content/writing/`, rendered at
+build time; per-post pages, preview cards, RSS, sitemap entries, and `yarn export-post`
+for DEV and Hashnode. It ships empty — posts are the author's to write — so the empty
+state, `noindex`, and the hidden Blog item are the live behaviour until the first post.
+How to write one: [docs/6-writing-guide.md](../6-writing-guide.md).
 
 **E15 shipped past it on purpose.** The graph edge from E14 to E15 existed so that writing
 pages would exist before being marked non-indexable, and a stub satisfies that condition

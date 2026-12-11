@@ -2,7 +2,7 @@
 
 Tickets: [E14-tickets.md](E14-tickets.md) · Overview: [STATUS.md](STATUS.md)
 
-Last updated: **2026-12-11**
+Last updated: **2026-12-11** · **9 of 9 done**
 
 | Ticket  | Title                                        | Status | Notes     |
 | ------- | -------------------------------------------- | ------ | --------- |
@@ -14,7 +14,7 @@ Last updated: **2026-12-11**
 | E14-T06 | RSS feed, sitemap, and feed discovery        | ✅     | See §1    |
 | E14-T07 | Blog in the nav once a post exists           | ✅     | See §1    |
 | E14-T08 | Cross-post export script                     | ✅     | See §1    |
-| E14-T09 | Writing guide and post template              | ⬜     |           |
+| E14-T09 | Writing guide and post template              | ✅     | See §1    |
 
 ## 1. Notes
 
@@ -89,3 +89,14 @@ from `src/constants/site.ts` instead of repeating the domain; that needs Node 22
 `engines.node` moves from `>=20.9` to `>=22.18` (Node 20 reached end of life in April
 2026). It is linted but outside `yarn typecheck`, whose config does not allow `.ts`
 import extensions.
+
+**T09.** `docs/6-writing-guide.md` covers the workflow, the frontmatter rules, drafts,
+Markdown that works here, what to write, confidentiality for client work, a pre-publish
+checklist, and cross-posting. `docs/templates/post.md` builds as-is as a draft (checked
+with `SHOW_DRAFTS=true`).
+
+## 2. Open — the author's
+
+**No post exists.** The blog ships empty by design: `/writing` shows its empty state and
+stays `noindex`, the nav has no Blog item, and neither the sitemap nor the feed mentions
+writing. The first published post switches all four on.
