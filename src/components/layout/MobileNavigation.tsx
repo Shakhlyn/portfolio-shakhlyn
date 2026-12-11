@@ -12,12 +12,13 @@ import { CloseIcon } from '@/components/ui/icons/CloseIcon';
 import { MenuIcon } from '@/components/ui/icons/MenuIcon';
 import { DURATION_MENU, EASE_OUT } from '@/constants/motion';
 import { FOCUS_RING } from '@/constants/styles';
-import { NAV_ITEMS } from '@/data/navigation';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useMotionVariants } from '@/hooks/useMotionVariants';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import { cn } from '@/lib/cn';
+import { isRouteActive } from '@/lib/isRouteActive';
+import type { NavItemType } from '@/types/navigation.types';
 
 /** `lg` — where the desktop nav and the social rail both appear (§2). */
 const DESKTOP_QUERY = '(min-width: 1024px)';
@@ -36,7 +37,12 @@ const ROW_CLASSES =
  * ThemeToggle is deliberately not a sheet row — it stays in the header at every
  * width so theme works without opening the menu.
  */
-export const MobileNavigation = (): ReactElement => {
+interface MobileNavigationProps {
+  /** From `getNavItems`, resolved at build time by `SiteShell`. */
+  items: readonly NavItemType[];
+}
+
+export const MobileNavigation = ({ items }: MobileNavigationProps): ReactElement => {
   /**
    * Holds the pathname the sheet was opened on, or null when closed.
    *
@@ -86,11 +92,9 @@ export const MobileNavigation = (): ReactElement => {
     };
   }, [isOpen]);
 
-  const anchorItems = NAV_ITEMS.filter((item) => item.kind === 'anchor');
-  const routeItems = NAV_ITEMS.filter(
-    (item) => item.kind === 'route' && !item.emphasised,
-  );
-  const resumeItem = NAV_ITEMS.find((item) => item.kind === 'route' && item.emphasised);
+  const anchorItems = items.filter((item) => item.kind === 'anchor');
+  const routeItems = items.filter((item) => item.kind === 'route' && !item.emphasised);
+  const resumeItem = items.find((item) => item.kind === 'route' && item.emphasised);
 
   return (
     <div className="lg:hidden">
@@ -139,10 +143,12 @@ export const MobileNavigation = (): ReactElement => {
                     <AppLink
                       href={item.path}
                       onClick={close}
-                      aria-current={pathname === item.path ? 'page' : undefined}
+                      aria-current={
+                        isRouteActive(pathname, item.path) ? 'page' : undefined
+                      }
                       className={cn(
                         ROW_CLASSES,
-                        pathname === item.path
+                        isRouteActive(pathname, item.path)
                           ? 'text-fg'
                           : 'text-fg-muted hover:text-fg',
                         FOCUS_RING,

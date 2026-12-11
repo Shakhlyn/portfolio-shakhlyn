@@ -17,6 +17,7 @@ import type { NavItemType } from '@/types/navigation.types';
  * (docs/2-architecture.md §11).
  */
 export const RESUME_ROUTE = '/resume';
+export const WRITING_ROUTE = '/writing';
 export const CONTACT_SECTION_ID = 'contact';
 export const CONTACT_ANCHOR = `/#${CONTACT_SECTION_ID}`;
 export const PROJECTS_SECTION_ID = 'projects';
@@ -53,10 +54,22 @@ export const NAV_ITEMS: readonly NavItemType[] = withoutEmptyProjects([
   { kind: 'anchor', label: 'Home', sectionId: 'home' },
   { kind: 'anchor', label: 'Projects', sectionId: PROJECTS_SECTION_ID },
   // { kind: 'anchor', label: 'About', sectionId: 'about' },
-  // { kind: 'route', label: 'Blog', path: '/writing' },
+  { kind: 'route', label: 'Blog', path: WRITING_ROUTE },
   { kind: 'anchor', label: 'Contact', sectionId: CONTACT_SECTION_ID },
   { kind: 'route', label: 'Resume', path: RESUME_ROUTE, emphasised: true },
 ]);
+
+/**
+ * The nav as rendered: Blog only once a published post exists
+ * (docs/5-epic-list.md E14). A Blog item leading to an empty page is the dead
+ * end a recruiter clicks once and remembers. The count is read from disk at
+ * build time by `SiteShell`, a server component, and passed down — this file
+ * is also imported by client components and must not touch the file system.
+ */
+export const getNavItems = (hasPublishedPosts: boolean): readonly NavItemType[] =>
+  hasPublishedPosts
+    ? NAV_ITEMS
+    : NAV_ITEMS.filter((item) => item.kind !== 'route' || item.path !== WRITING_ROUTE);
 
 /**
  * Anchor targets the scroll spy observes, in DOM order.

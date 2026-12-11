@@ -193,7 +193,9 @@ The nav item matching the section in view goes from `fg-muted` to `fg`, gains a 
   marked active regardless of the observer — if the page cannot move further, that is
   the section being read. Tracked with an rAF-throttled `scroll` and `resize` listener,
   both cleaned up on unmount.
-- Blog and Resume use React Router's route-active state, never section state.
+- Blog and Resume use route-active state (the pathname, sub-paths included, so Blog stays
+  current on a post), never section state. Blog renders only once a published post exists
+  (E14-T07).
 
 ### Cross-route anchors
 

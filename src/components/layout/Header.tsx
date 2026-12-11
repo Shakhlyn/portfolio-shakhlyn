@@ -15,6 +15,7 @@ import { PROFILE } from '@/data/profile';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useScrolledPast } from '@/hooks/useScrolledPast';
 import { cn } from '@/lib/cn';
+import type { NavItemType } from '@/types/navigation.types';
 
 const HOME_PATH = '/';
 
@@ -29,7 +30,12 @@ const HOME_PATH = '/';
  * Deliberately does not auto-hide on scroll-down (§3): that saves 64px and
  * costs a recruiter deep in Projects their route to Contact.
  */
-export const Header = (): ReactElement => {
+interface HeaderProps {
+  /** The nav as rendered; Blog included only once a post is published. */
+  navItems: readonly NavItemType[];
+}
+
+export const Header = ({ navItems }: HeaderProps): ReactElement => {
   const scrolled = useScrolledPast(HEADER_SCROLL_THRESHOLD);
   const pathname = usePathname();
 
@@ -65,9 +71,13 @@ export const Header = (): ReactElement => {
         </AppLink>
 
         <div className="flex items-center gap-2 lg:gap-6">
-          <Navigation activeSectionId={activeSectionId} className="hidden lg:block" />
+          <Navigation
+            items={navItems}
+            activeSectionId={activeSectionId}
+            className="hidden lg:block"
+          />
           <ThemeToggle />
-          <MobileNavigation />
+          <MobileNavigation items={navItems} />
         </div>
       </Container>
     </header>

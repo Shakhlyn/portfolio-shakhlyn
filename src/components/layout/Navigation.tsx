@@ -6,10 +6,13 @@ import type { ReactElement } from 'react';
 import { AppLink } from '@/components/ui/AppLink';
 import { Button } from '@/components/ui/Button';
 import { FOCUS_RING } from '@/constants/styles';
-import { NAV_ITEMS } from '@/data/navigation';
 import { cn } from '@/lib/cn';
+import { isRouteActive } from '@/lib/isRouteActive';
+import type { NavItemType } from '@/types/navigation.types';
 
 interface NavigationProps {
+  /** From `getNavItems`, resolved at build time by `SiteShell`. */
+  items: readonly NavItemType[];
   /** Section id currently in view, from the scroll spy. Null off the home route. */
   activeSectionId: string | null;
   className?: string;
@@ -30,6 +33,7 @@ const ITEM_BASE = 'text-body-sm rounded-sm px-1 py-1 transition-colors duration-
  * (docs/4-interaction-design.md §3).
  */
 export const Navigation = ({
+  items,
   activeSectionId,
   className,
 }: NavigationProps): ReactElement => {
@@ -38,7 +42,7 @@ export const Navigation = ({
   return (
     <nav aria-label="Main" className={className}>
       <ul className="flex items-center gap-6">
-        {NAV_ITEMS.map((item) => {
+        {items.map((item) => {
           if (item.kind === 'route' && item.emphasised) {
             return (
               <li key={item.label}>
@@ -55,11 +59,11 @@ export const Navigation = ({
               <li key={item.label}>
                 <AppLink
                   href={item.path}
-                  aria-current={pathname === item.path ? 'page' : undefined}
+                  aria-current={isRouteActive(pathname, item.path) ? 'page' : undefined}
                   className={cn(
                     ITEM_BASE,
                     FOCUS_RING,
-                    pathname === item.path
+                    isRouteActive(pathname, item.path)
                       ? 'border-b-2 border-accent text-fg'
                       : 'border-b-2 border-transparent text-fg-muted hover:text-fg',
                   )}

@@ -6,7 +6,9 @@ import { PageTransition } from '@/components/layout/PageTransition';
 import { RouteEffects } from '@/components/layout/RouteEffects';
 import { SocialRail } from '@/components/layout/SocialRail';
 import { FOCUS_RING } from '@/constants/styles';
+import { getNavItems } from '@/data/navigation';
 import { cn } from '@/lib/cn';
+import { getPublishedPosts } from '@/services/writing.service';
 
 interface SiteShellProps {
   children: ReactNode;
@@ -17,7 +19,9 @@ interface SiteShellProps {
  *
  * A server component: the interactive pieces (Header, PageTransition,
  * RouteEffects, the rail's tiles) are client components of their own, so the
- * footer and the skip link ship no JavaScript. Errors inside a page are caught
+ * footer and the skip link ship no JavaScript. Being a server component is also
+ * what lets it count published posts on disk to decide whether the nav shows
+ * Blog. Errors inside a page are caught
  * by `src/app/error.tsx`, which Next mounts inside `children`.
  */
 export const SiteShell = ({ children }: SiteShellProps): ReactElement => (
@@ -35,7 +39,7 @@ export const SiteShell = ({ children }: SiteShellProps): ReactElement => (
       Skip to content
     </a>
 
-    <Header />
+    <Header navItems={getNavItems(getPublishedPosts().length > 0)} />
 
     {/* pt-16 clears the fixed header so content is never underneath it. */}
     <main id="main" tabIndex={-1} className="pt-16 focus-visible:outline-none">

@@ -12,7 +12,7 @@ Last updated: **2026-12-11**
 | E14-T04 | The post page                                | ✅     | See §1    |
 | E14-T05 | A generated preview image per post           | ✅     | See §1    |
 | E14-T06 | RSS feed, sitemap, and feed discovery        | ✅     | See §1    |
-| E14-T07 | Blog in the nav once a post exists           | ⬜     |           |
+| E14-T07 | Blog in the nav once a post exists           | ✅     | See §1    |
 | E14-T08 | Cross-post export script                     | ⬜     |           |
 | E14-T09 | Writing guide and post template              | ⬜     |           |
 
@@ -73,3 +73,9 @@ gains `/writing` (lastmod = newest post) and the post (lastmod = `updated`). Wit
 posts the feed is a valid empty channel and the sitemap is unchanged. Every page's head
 links the feed — restated in each route's `alternates`, since a canonical there would
 otherwise replace it.
+
+**T07.** With no posts `out/index.html` has no Blog item; with one temporary post it does,
+between Projects and Contact. Blog is `aria-current="page"` on `/writing` and on a post,
+at 1280 and in the 390 sheet, and on nothing at `/`. The count is read by `SiteShell` (a
+server component) and passed down as `navItems`, so the client header never touches the
+file system.
