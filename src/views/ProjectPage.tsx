@@ -10,7 +10,7 @@ import { Container } from '@/components/ui/Container';
 import { buildProjectMetadata, NOT_FOUND_METADATA } from '@/data/metadata';
 import { getProjectBySlug } from '@/data/projects';
 import { useDocumentMetadata } from '@/hooks/useDocumentMetadata';
-import { NotFoundPage } from '@/pages/NotFoundPage';
+import { NotFoundPage } from '@/views/NotFoundPage';
 
 /**
  * The case study route, `/projects/:slug` (docs/2-architecture.md §3, §8).

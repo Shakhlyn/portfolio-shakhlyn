@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
 
 import { ErrorFallback } from '@/components/layout/ErrorFallback';
-import { NotFoundPage } from '@/pages/NotFoundPage';
+import { NotFoundPage } from '@/views/NotFoundPage';
 
 /**
  * The router's errorElement. Catches loader errors, thrown responses, and lazy

@@ -2,8 +2,8 @@ import { createBrowserRouter } from 'react-router-dom';
 
 import { RootLayout } from '@/components/layout/RootLayout';
 import { RouteErrorBoundary } from '@/components/layout/RouteErrorBoundary';
-import { HomePage } from '@/pages/HomePage';
-import { NotFoundPage } from '@/pages/NotFoundPage';
+import { HomePage } from '@/views/HomePage';
+import { NotFoundPage } from '@/views/NotFoundPage';
 
 /**
  * All route config lives here and nowhere else (AGENTS.md §8).
@@ -22,7 +22,7 @@ export const router = createBrowserRouter([
       {
         path: 'projects/:slug',
         lazy: async () => {
-          const { ProjectPage } = await import('@/pages/ProjectPage');
+          const { ProjectPage } = await import('@/views/ProjectPage');
           return { Component: ProjectPage };
         },
         errorElement: <RouteErrorBoundary />,
@@ -30,7 +30,7 @@ export const router = createBrowserRouter([
       {
         path: 'resume',
         lazy: async () => {
-          const { ResumePage } = await import('@/pages/ResumePage');
+          const { ResumePage } = await import('@/views/ResumePage');
           return { Component: ResumePage };
         },
         errorElement: <RouteErrorBoundary />,
@@ -38,7 +38,7 @@ export const router = createBrowserRouter([
       {
         path: 'writing',
         lazy: async () => {
-          const { WritingPage } = await import('@/pages/WritingPage');
+          const { WritingPage } = await import('@/views/WritingPage');
           return { Component: WritingPage };
         },
         errorElement: <RouteErrorBoundary />,
@@ -46,7 +46,7 @@ export const router = createBrowserRouter([
       {
         path: 'writing/:slug',
         lazy: async () => {
-          const { WritingPostPage } = await import('@/pages/WritingPostPage');
+          const { WritingPostPage } = await import('@/views/WritingPostPage');
           return { Component: WritingPostPage };
         },
         errorElement: <RouteErrorBoundary />,

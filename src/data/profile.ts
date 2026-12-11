@@ -66,13 +66,13 @@ export const PROFILE: ProfileType = {
    * redoing; the 3:4 ratio above is the part worth keeping written down.
    */
   portrait: {
-    src: portraitSrc,
+    src: portraitSrc.src,
     /*
      * The slot is 200px wide below `lg` and 320px at `xl`, so a phone at 2× DPR
      * needs 400px and never 720. The narrow variant is 11 KB against 32 KB, and
      * it is the one a phone actually downloads.
      */
-    srcSet: `${portraitSrc400} 400w, ${portraitSrc} 720w`,
+    srcSet: `${portraitSrc400.src} 400w, ${portraitSrc.src} 720w`,
     width: 720,
     height: 960,
     alt: 'Shaokh Al Mahmud Shakhlyn',

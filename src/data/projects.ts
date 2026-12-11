@@ -176,8 +176,8 @@ export const PROJECTS: readonly ProjectType[] = [
     githubUrl: 'https://github.com/Shakhlyn',
     // TODO(content): PLACEHOLDER SCREENSHOT — generated, not a product shot.
     image: {
-      src: placeholderTaskRunner,
-      srcSet: `${placeholderTaskRunner640} 640w, ${placeholderTaskRunner} 1280w`,
+      src: placeholderTaskRunner.src,
+      srcSet: `${placeholderTaskRunner640.src} 640w, ${placeholderTaskRunner.src} 1280w`,
       width: 1280,
       height: 720,
       alt: 'Placeholder screenshot for the CLI task runner entry',
@@ -201,8 +201,8 @@ export const PROJECTS: readonly ProjectType[] = [
     tags: ['Python', 'FastAPI'],
     // TODO(content): PLACEHOLDER SCREENSHOT — generated, not a product shot.
     image: {
-      src: placeholderRecipeApi,
-      srcSet: `${placeholderRecipeApi640} 640w, ${placeholderRecipeApi} 1280w`,
+      src: placeholderRecipeApi.src,
+      srcSet: `${placeholderRecipeApi640.src} 640w, ${placeholderRecipeApi.src} 1280w`,
       width: 1280,
       height: 720,
       alt: 'Placeholder screenshot for the recipe API entry',
@@ -220,7 +220,7 @@ export const PROJECTS: readonly ProjectType[] = [
  * no loader for the `.webp` imports above, so importing this module fails the
  * config load outright. Recorded in E15-tickets.md T07 and E15-status.md §3.
  */
-if (import.meta.env.DEV) {
+if (process.env.NODE_ENV === 'development') {
   assertValidProjectSlugs(PROJECTS);
 }
 

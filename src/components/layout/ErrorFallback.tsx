@@ -30,7 +30,7 @@ export const ErrorFallback = ({ detail }: ErrorFallbackProps): ReactElement => (
       This page failed to load. Reloading usually fixes it.
     </p>
 
-    {import.meta.env.DEV && detail ? (
+    {process.env.NODE_ENV === 'development' && detail ? (
       <pre className="mx-auto mt-6 max-w-content overflow-x-auto rounded-md border border-border bg-surface p-4 text-left text-body-sm text-fg-muted">
         {detail}
       </pre>

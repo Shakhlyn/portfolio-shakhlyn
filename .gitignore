@@ -40,3 +40,8 @@ pnpm-lock.yaml
 .env/*
 .env.*
 rule.md
+
+# Next.js — build cache, static export output, generated types
+.next
+out
+next-env.d.ts

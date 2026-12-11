@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import nextPlugin from '@next/eslint-plugin-next';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -8,14 +9,15 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['dist', '.yarn']),
+  globalIgnores(['.next', 'out', 'next-env.d.ts', '.yarn']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
       reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
+      reactRefresh.configs.next,
+      nextPlugin.configs['core-web-vitals'],
       jsxA11y.flatConfigs.recommended,
     ],
     languageOptions: {
@@ -33,6 +35,13 @@ export default defineConfig([
         },
       ],
       'simple-import-sort/exports': 'error',
+
+      /*
+       * A static export cannot run the image optimiser (next.config.ts), so
+       * next/image would only add a wrapper. Images are sized by `yarn images`
+       * and ship their own srcset, width, and height.
+       */
+      '@next/next/no-img-element': 'off',
 
       // AGENTS.md §4 — never use any; explicit return types on exports.
       '@typescript-eslint/no-explicit-any': 'error',
