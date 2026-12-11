@@ -1,7 +1,5 @@
-// import portraitSrc from '@/assets/portrait.webp';
-import portraitSrc from '@/assets/portrait.jpg';
-import portraitSrc400 from '@/assets/portrait.jpg';
-// import portraitSrc400 from '@/assets/portrait-400.webp';
+import portraitSrc from '@/assets/portrait.webp';
+import portraitSrc128 from '@/assets/portrait-128.webp';
 import type { ProfileType } from '@/types/profile.types';
 
 /**
@@ -55,26 +53,21 @@ export const PROFILE: ProfileType = {
   },
   layout: 'split',
   /**
-   * Cropped from the supplied 960×960 source to the slot's locked 3:4 and
-   * encoded as WebP (720×960, 36 KB against the original 102 KB). The intrinsic
-   * size is twice the largest rendered box (320×427 at `xl`), so it stays sharp
-   * on a 2× display without shipping more pixels than that needs.
+   * The hero byline's round avatar, rendered at 56–64px. Encoded from the
+   * supplied 1683×1766 photo (1.7 MB) down to 256px wide for a 3× display
+   * (21 KB) plus a 128px variant (6 KB) that most screens pick. Re-encoding
+   * also drops the original's EXIF block, which carried GPS coordinates —
+   * never publish a phone photo as-is. `object-top` in the hero keeps the face
+   * in the square crop.
    *
-   * The uncropped 960×960 original is not committed — nothing imported it, so
-   * it was 102 KB of repository weight that never reached the build. Recover it
-   * with `git show 528ecb3:src/assets/portfolio_img.jpg` if the crop ever needs
-   * redoing; the 3:4 ratio above is the part worth keeping written down.
+   * The original is not committed any more; recover it from git history
+   * (`git log -- src/assets/portrait.jpg`) to re-crop.
    */
   portrait: {
     src: portraitSrc.src,
-    /*
-     * The slot is 200px wide below `lg` and 320px at `xl`, so a phone at 2× DPR
-     * needs 400px and never 720. The narrow variant is 11 KB against 32 KB, and
-     * it is the one a phone actually downloads.
-     */
-    srcSet: `${portraitSrc400.src} 400w, ${portraitSrc.src} 720w`,
-    width: 720,
-    height: 960,
+    srcSet: `${portraitSrc128.src} 128w, ${portraitSrc.src} 256w`,
+    width: 256,
+    height: 269,
     alt: 'Shaokh Al Mahmud Shakhlyn',
   },
   social: {
