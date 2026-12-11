@@ -72,21 +72,6 @@ export const getNavItems = (hasPublishedPosts: boolean): readonly NavItemType[] 
     : NAV_ITEMS.filter((item) => item.kind !== 'route' || item.path !== WRITING_ROUTE);
 
 /**
- * Anchor targets the scroll spy observes, in DOM order.
- *
- * Only sections that have a nav entry belong here — #current-role and #skills
- * are part of the scan path but have no nav item
- * (docs/4-interaction-design.md §1), so highlighting nothing while they are in
- * view is correct.
- *
- * Module-level constant so its identity is stable across renders and does not
- * retrigger the observer effect.
- */
-export const ANCHOR_SECTION_IDS: readonly string[] = NAV_ITEMS.filter(
-  (item) => item.kind === 'anchor',
-).map((item) => item.sectionId);
-
-/**
  * Targets offered by the 404 page (docs/3-style-preference.md §6.13).
  *
  * Filtered through the same predicate as `NAV_ITEMS`: a 404 page that offers a

@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import type { ReactElement } from 'react';
+import { useMemo } from 'react';
 
 import { MobileNavigation } from '@/components/layout/MobileNavigation';
 import { Navigation } from '@/components/layout/Navigation';
@@ -10,11 +11,11 @@ import { AppLink } from '@/components/ui/AppLink';
 import { Container } from '@/components/ui/Container';
 import { HEADER_SCROLL_THRESHOLD } from '@/constants/site';
 import { FOCUS_RING } from '@/constants/styles';
-import { ANCHOR_SECTION_IDS } from '@/data/navigation';
 import { PROFILE } from '@/data/profile';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useScrolledPast } from '@/hooks/useScrolledPast';
 import { cn } from '@/lib/cn';
+import { getAnchorSectionIds } from '@/lib/getAnchorSectionIds';
 import type { NavItemType } from '@/types/navigation.types';
 
 const HOME_PATH = '/';
@@ -40,7 +41,10 @@ export const Header = ({ navItems }: HeaderProps): ReactElement => {
   const pathname = usePathname();
 
   // The spy runs only on the home route (§3) — no observer is constructed off it.
-  const activeSectionId = useActiveSection(ANCHOR_SECTION_IDS, pathname === HOME_PATH);
+  // Memoised because it is the scroll spy's effect dependency: a fresh array
+  // each render would tear down and rebuild the IntersectionObserver.
+  const anchorSectionIds = useMemo(() => getAnchorSectionIds(navItems), [navItems]);
+  const activeSectionId = useActiveSection(anchorSectionIds, pathname === HOME_PATH);
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 h-16 bg-bg/80 backdrop-blur-sm">
