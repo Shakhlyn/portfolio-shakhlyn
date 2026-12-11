@@ -10,7 +10,7 @@ Last updated: **2026-12-11**
 | E14-T02 | Content service: Markdown posts to HTML      | ✅     | See §1    |
 | E14-T03 | The `/writing` index and its empty state     | ✅     | See §1    |
 | E14-T04 | The post page                                | ✅     | See §1    |
-| E14-T05 | A generated preview image per post           | ⬜     |           |
+| E14-T05 | A generated preview image per post           | ✅     | See §1    |
 | E14-T06 | RSS feed, sitemap, and feed discovery        | ⬜     |           |
 | E14-T07 | Blog in the nav once a post exists           | ⬜     |           |
 | E14-T08 | Cross-post export script                     | ⬜     |           |
@@ -57,3 +57,10 @@ Three defects found in the browser and fixed before commit:
   `navigateToHash`, the skip link included. `focusSection` also gives a target heading
   `tabindex="-1"` when it has none, so focus follows the scroll instead of staying on the
   clicked link.
+
+**T05.** `out/writing/<slug>/og.png` is a 1200×630 PNG with the post's title, the host,
+and its tags, served as `image/png` by `yarn preview`; the post's `og:image` and
+`twitter:image` point at it, absolute. **Next's `opengraph-image` convention was tried
+first and rejected:** the export wrote `opengraph-image` with no extension (served as
+`application/octet-stream`), and the route's explicit `openGraph.images` overrode it in
+the tags anyway. A route handler named `og.png` fixes both.

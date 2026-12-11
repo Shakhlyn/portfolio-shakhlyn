@@ -60,6 +60,8 @@ interface ArticleMetadataType {
   publishedTime: string;
   modifiedTime?: string;
   tags: string[];
+  /** The article's own card, replacing the site-wide image. */
+  image: { url: string; width: number; height: number; alt: string };
 }
 
 export const buildMetadata = (
@@ -94,6 +96,7 @@ export const buildMetadata = (
     openGraph: article
       ? {
           ...SHARED_OPEN_GRAPH,
+          images: [article.image],
           type: 'article',
           title: fullTitle,
           description,
@@ -104,7 +107,12 @@ export const buildMetadata = (
           authors: [SITE_NAME],
         }
       : { ...SHARED_OPEN_GRAPH, type: 'website', title: fullTitle, description, url },
-    twitter: { ...SHARED_TWITTER, title: fullTitle, description },
+    twitter: {
+      ...SHARED_TWITTER,
+      ...(article ? { images: [article.image.url] } : {}),
+      title: fullTitle,
+      description,
+    },
   };
 };
 

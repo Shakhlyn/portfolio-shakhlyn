@@ -41,3 +41,9 @@ export const SHOW_DRAFTS_ENV = 'SHOW_DRAFTS';
  * the 404 (E14 decision 7). An underscore can never be a post slug.
  */
 export const NO_POSTS_SLUG = '_';
+
+/** Each post's generated preview card, at the ratio unfurlers crop to. */
+export const POST_OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
+
+/** Where a post's card is exported: a real `.png`, see the route's comment. */
+export const postOgImagePath = (slug: string): string => `/writing/${slug}/og.png`;

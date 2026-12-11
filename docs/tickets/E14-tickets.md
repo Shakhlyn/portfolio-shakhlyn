@@ -90,7 +90,9 @@ post that is deleted before its commit.
 
 **Commit:** `feat(writing): generate a preview card for every post`
 
-- Add: `src/app/writing/[slug]/opengraph-image.tsx`, rendered at build time.
+- Add: `src/app/writing/[slug]/og.png/route.tsx`, a `force-static` route handler rendered
+  at build time. Not the `opengraph-image` convention: under a static export it writes a
+  file with no extension, which a static host serves as `application/octet-stream`.
 
 **Acceptance:** each post's `og:image` points at a 1200×630 PNG in `out/` that a static
 host serves as `image/png`.

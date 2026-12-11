@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { ReactElement } from 'react';
 
-import { NO_POSTS_SLUG } from '@/constants/writing';
+import { NO_POSTS_SLUG, POST_OG_IMAGE_SIZE, postOgImagePath } from '@/constants/writing';
 import { buildWritingPostMetadata } from '@/data/metadata';
 import { buildMetadata } from '@/lib/metadata';
 import { getPostBySlug, getVisiblePosts } from '@/services/writing.service';
@@ -39,6 +39,7 @@ export const generateMetadata = async ({
     publishedTime: post.date,
     modifiedTime: post.updated,
     tags: post.tags,
+    image: { url: postOgImagePath(post.slug), ...POST_OG_IMAGE_SIZE, alt: post.title },
   });
 };
 
