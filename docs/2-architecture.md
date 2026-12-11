@@ -4,16 +4,22 @@
 
 ### Decision
 
-The v1 portfolio will use the locked repository stack: Vite, React 18+, TypeScript, React Router data router, Tailwind CSS, and Motion from `motion/react`.
+> **AD-01 (2026-12-11) supersedes the Vite + React Router SPA decision in this section
+> and in §2, §3 (Code-Splitting Plan), and §10.** Recorded by E19-T01; the reasoning is
+> in §2.
 
-The site will be a static SPA deployed to Netlify. It will have no backend application server. Contact submission will POST to FormSubmit (§9), with direct email, LinkedIn, GitHub, and Twitter/X links available as alternate contact paths.
+The portfolio uses the locked repository stack: Next.js (App Router) as a **static
+export**, React 19, TypeScript, Tailwind CSS, and Motion from `motion/react`.
+
+The site is a set of prerendered static files deployed to a static host. It will have no backend application server. Contact submission will POST to FormSubmit (§9), with direct email, LinkedIn, GitHub, and Twitter/X links available as alternate contact paths.
 
 ### Deployment Shape
 
-- Static build output from Vite.
-- Hosted on Netlify.
-- Netlify preview deployments enabled for pull requests.
-- Netlify SPA fallback configured so client routes resolve correctly.
+- Static build output from `next build` with `output: 'export'`: one HTML file per
+  route in `out/`.
+- Hosted on any static host. Cloudflare is planned; the host is chosen in E18.
+- No SPA fallback rewrite: every route exists as a file, and an unknown path gets
+  the host's real 404 with `out/404.html`.
 - FormSubmit used for the contact form submission endpoint, so the form does not depend on the host (§9).
 - No analytics in v1.
 - No GitHub Actions CI in v1.
@@ -21,18 +27,42 @@ The site will be a static SPA deployed to Netlify. It will have no backend appli
 
 ### Requirements Traceability
 
-- The SPA decision follows the explicit project stack in `AGENTS.md` and the user's rendering answer.
+- The static-export decision follows `AGENTS.md` §2 as amended by AD-01.
 - The no-backend shape traces to PRD Out of Scope: "Backend application server" and "Complex contact form backend unless explicitly approved."
 - FormSubmit traces to PRD Contact module: optional form only if reliable loading, success, and error states are implemented.
-- Netlify deployment and PR previews support PRD Non-Functional Requirements: Reliability and Performance.
+- Static hosting with PR previews supports PRD Non-Functional Requirements: Reliability and Performance.
 - No analytics traces to the user's discovery answer and PRD Out of Scope: "Analytics dashboard."
 - Writing in v1 traces to the user's updated product decision; placeholder-only writing routes must use `noindex` to preserve the PRD SEO requirement against indexing empty placeholder pages.
 
 ## 2. Rendering Strategy
 
-### Decision: Vite + React Router SPA
+### Decision: Next.js static export (AD-01)
 
-The architecture will keep the current Vite SPA model with `react-router-dom` data router via `createBrowserRouter`.
+Every route is prerendered to HTML at build time with Next.js `output: 'export'`, then
+hydrated in the browser. There is no server at runtime.
+
+**Why the SPA was replaced.** A client-rendered SPA ships an empty `<div id="root">`.
+Two audiences never run its JavaScript: link unfurlers (LinkedIn, Slack, X, email
+clients) and the slow first paint of a phone on a poor connection. The unfurlers are
+the bigger problem — they read only the static `index.html`, so every case study and
+every blog post would share one title and one preview image (the gap E15 recorded as
+"Open Graph is not written per route"). The blog (E14) makes that unacceptable: a post
+is shared by its link.
+
+**Why prerendering, not per-request SSR.** All content is known at build time. A
+server rendering the same HTML on every request adds cost and attack surface and buys
+nothing. Next.js's server-side CVE history (middleware bypass, the React Server
+Components RCE) does not apply to a static export, because no Next.js server runs in
+production. That stays true only while the site stays static — see `AGENTS.md` §8.
+
+**Why Next.js over React Router v7's `prerender`.** The author asked for Next.js. It
+also brings the Metadata API, file-based `sitemap`/`robots`/`opengraph-image`, and
+build-time image generation for per-post preview cards.
+
+**What a static export rules out**, and so what this codebase must not use: Server
+Actions, middleware, ISR, `next/image` optimisation (`images.unoptimized` is set; the
+`yarn images` pipeline already sizes assets), and any route handler that is not
+`force-static`.
 
 ### Requirements Traceability
 
@@ -96,10 +126,10 @@ The architecture will keep the current Vite SPA model with `react-router-dom` da
 
 ### Code-Splitting Plan
 
-- Home route remains the only eagerly loaded route.
-- Project detail pages are lazy-loaded.
-- Resume view route is lazy-loaded.
-- Writing routes are lazy-loaded.
+- Next.js splits JavaScript per route automatically; each route loads only its own
+  client components. No hand-written `lazy()` routes (AD-01).
+- Every route, including each `/projects/:slug` and `/writing/:slug`, is
+  prerendered; dynamic segments list their params in `generateStaticParams`.
 - Heavy assets such as project screenshots are loaded only where rendered.
 - Motion usage remains limited and imported only where animation is needed.
 
@@ -490,8 +520,9 @@ The implementation will target:
 ### Bundle Strategy
 
 - Keep home route lightweight and eagerly loaded.
-- Lazy-load project detail, resume, and writing routes.
-- Avoid adding dependencies unless the platform, Tailwind, React Router, or Motion cannot reasonably solve the need.
+- Rely on Next.js's per-route splitting; keep `'use client'` boundaries as low in the
+  tree as they will go, so static sections ship no JavaScript of their own.
+- Avoid adding dependencies unless the platform, Next.js, Tailwind, or Motion cannot reasonably solve the need.
 - Do not add analytics scripts in v1.
 - Do not add MDX tooling in v1.
 - Use direct browser APIs for metadata, theme persistence, and simple interactions where appropriate.
@@ -782,35 +813,30 @@ This is intentional for the solo portfolio stage. The architecture keeps the qua
 
 ### Deployment
 
-Deploy through Netlify:
+Any static host that serves `out/` (AD-01). Cloudflare is planned; the host and its
+config are E18's.
 
 - Production deploy from the main branch.
-- Preview deployments for pull requests.
-- SPA fallback configured through Netlify redirect rules.
-- No Netlify-side form configuration: contact submissions go to FormSubmit (§9), which is why the deploy target and the form are now independent.
-
-Recommended Netlify redirect:
-
-```text
-/* /index.html 200
-```
+- Preview deployments for pull requests, where the host supports them.
+- **No SPA fallback rewrite.** Every route is a real file. An unknown path must answer
+  with the host's 404 status and `out/404.html`, not `200` and a shell.
+- No host-side form configuration: contact submissions go to FormSubmit (§9).
 
 ### Build Output
 
-Vite will generate the static production bundle.
-
-Recommended commands:
+`next build` with `output: 'export'` writes the static site to `out/`: one HTML file
+per route, plus the `_next/static/` assets.
 
 ```text
-yarn build
-yarn preview
+yarn build      # next build → out/
+yarn preview    # serves out/ locally
 ```
 
 ### Requirements Traceability
 
 - Yarn traces to `AGENTS.md` Tech Stack.
 - Local gates trace to `AGENTS.md` Code Quality Gates.
-- Netlify deployment traces to user discovery answer and PRD deployment target.
+- Static hosting traces to PRD deployment target and AD-01.
 - Preview deployments trace to user's hosting answer.
 - No CI traces to user's CI answer.
 

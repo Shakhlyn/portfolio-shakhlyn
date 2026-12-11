@@ -59,6 +59,16 @@ epic. Point me at those files to pick the work back up.
 `/writing/:slug` are still the E03 stubs. E15 shipped past it deliberately — see the
 Phase 5 note below.
 
+### Phase 4b — Platform
+
+| Epic                      | Tickets                          | Status                         | #   | Depends on |
+| ------------------------- | -------------------------------- | ------------------------------ | --- | ---------- |
+| E19 Next.js static export | [E19-tickets.md](E19-tickets.md) | [E19-status.md](E19-status.md) | 5   | E15        |
+
+**E19 lands before E14.** AD-01 (`2-architecture.md` §2) replaced the Vite SPA with a
+Next.js static export so every route — and every future post — ships as HTML with its
+own metadata. It is numbered after E18 only because it was decided after E15.
+
 ### Phase 5 — Hardening
 
 | Epic                           | Tickets                          | Status                         | #   | Depends on         |

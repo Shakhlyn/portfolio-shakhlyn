@@ -22,18 +22,19 @@ this file, follow this file and flag the conflict instead of silently picking on
 
 ## 2. Tech Stack (locked — do not swap without explicit instruction)
 
-| Layer             | Choice                                                          | Notes                                                                                                                                               |
-| ----------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Language          | TypeScript (strict mode)                                        | No `any` unless justified with a comment                                                                                                            |
-| UI                | React 18+ (function components + hooks only)                    | No class components                                                                                                                                 |
-| Routing           | `react-router-dom` v6+                                          | Use data router (`createBrowserRouter`)                                                                                                             |
-| Styling           | Tailwind CSS v4 (CSS-first config)                              | No CSS-in-JS, no separate `.css` files except `index.css` for the Tailwind import, design tokens, and the `@theme` mapping. No `tailwind.config.ts` |
-| Animation         | **Motion (formerly Framer Motion)** — `motion/react`            | See §6                                                                                                                                              |
-| Build tool        | Vite                                                            | Fast HMR, sane defaults for React+TS                                                                                                                |
-| Package manager   | yarn                                                            | Never mix lockfiles                                                                                                                                 |
-| Linting           | ESLint (typescript-eslint, react-hooks, jsx-a11y)               |                                                                                                                                                     |
-| Formatting        | Prettier (with `prettier-plugin-tailwindcss` for class sorting) |                                                                                                                                                     |
-| Deployment target | Vercel or Netlify (static export)                               |                                                                                                                                                     |
+| Layer             | Choice                                                          | Notes                                                                                                                                                                               |
+| ----------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language          | TypeScript (strict mode)                                        | No `any` unless justified with a comment                                                                                                                                            |
+| UI                | React 18+ (function components + hooks only)                    | No class components                                                                                                                                                                 |
+| Framework         | Next.js (App Router), **static export only**                    | `output: 'export'` — every route is prerendered to HTML at build time. No server at runtime: no SSR, Server Actions, middleware, ISR, or route handlers that are not `force-static` |
+| Routing           | Next.js App Router                                              | File-based routes in `src/app/`; dynamic segments list every param in `generateStaticParams` with `dynamicParams = false`                                                           |
+| Styling           | Tailwind CSS v4 (CSS-first config)                              | No CSS-in-JS, no separate `.css` files except `index.css` for the Tailwind import, design tokens, and the `@theme` mapping. No `tailwind.config.ts`                                 |
+| Animation         | **Motion (formerly Framer Motion)** — `motion/react`            | See §6                                                                                                                                                                              |
+| Build tool        | Next.js (`next build`, Turbopack)                               | Output is the static `out/` folder; any static host serves it                                                                                                                       |
+| Package manager   | yarn                                                            | Never mix lockfiles                                                                                                                                                                 |
+| Linting           | ESLint (typescript-eslint, react-hooks, jsx-a11y)               |                                                                                                                                                                                     |
+| Formatting        | Prettier (with `prettier-plugin-tailwindcss` for class sorting) |                                                                                                                                                                                     |
+| Deployment target | Any static host (Cloudflare planned)                            | Serves `out/` as plain files                                                                                                                                                        |
 
 Do not add GSAP, React Spring, Lottie, or AOS unless a specific effect is
 impossible in Motion and the user explicitly approves the addition.
@@ -44,14 +45,15 @@ impossible in Motion and the user explicitly approves the addition.
 
 ```
 src/
-  app/
-    router.tsx          # createBrowserRouter config, route definitions
-    App.tsx             # RouterProvider + global providers only
+  app/                  # Next.js routes: layout.tsx, page.tsx, one folder per route,
+                        # not-found.tsx, error.tsx, sitemap.ts, robots.ts. Route files
+                        # stay thin — they export metadata/params and render a view
+  views/                # One component per route, composed from sections/ui (the
+                        # old pages/ — renamed because Next reserves src/pages/)
   components/
     ui/                 # Dumb, reusable, no business logic (Button, Card, Badge)
     layout/             # Header, Footer, Nav, PageWrapper
     sections/           # Home page sections (Hero, About, Projects, Contact)
-  pages/                # One file per route, composed from sections/ui
   data/                 # Static content: projects.ts, experience.ts, skills.ts
   hooks/                # Custom hooks (useScrollDirection, useMediaQuery, etc.)
   lib/                  # Pure utility functions, no React
@@ -154,7 +156,8 @@ headerText="..." />` mega-prop component once a component grows past 4–5
 
 ### Error & edge-case handling
 
-- Wrap the app (or at minimum, each route) in an **Error Boundary**. A
+- Wrap the app (or at minimum, each route) in an **Error Boundary** — in Next,
+  `src/app/error.tsx`. A
   portfolio that white-screens on an unhandled error in front of a recruiter
   is the worst possible failure mode.
 - Every component that renders a list or optional data handles the
@@ -166,8 +169,8 @@ headerText="..." />` mega-prop component once a component grows past 4–5
 
 - PascalCase for components and their files (`ProjectCard.tsx`), camelCase
   for hooks/utils (`useScrollDirection.ts`, `formatDate.ts`).
-- Absolute imports via a `@/` path alias (configured in `tsconfig.json` +
-  `vite.config.ts`) instead of long relative `../../../` chains.
+- Absolute imports via a `@/` path alias (configured in `tsconfig.json`, which
+  Next reads directly) instead of long relative `../../../` chains.
 - Routes: src/app/api/[epic-name]/
 - Components: src/components/[epic-name]/
 - Hooks: src/hooks/useFeature.ts — camelCase, file name matches the exported hook
@@ -220,14 +223,21 @@ headerText="..." />` mega-prop component once a component grows past 4–5
 
 ---
 
-## 8. Routing (react-router-dom)
+## 8. Routing (Next.js App Router, static export)
 
-- Use the data router API (`createBrowserRouter` + `RouterProvider`).
-- Route config lives in one place: `src/app/router.tsx`.
-- Use lazy-loaded routes (`React.lazy` + `Suspense`, or router-native
-  `lazy:` loaders) for any route beyond the home page to keep initial bundle
-  small.
-- 404 route required. No dead ends.
+- Route config is the file tree under `src/app/`. A route file exports its
+  `metadata` / `generateMetadata` and, for dynamic segments,
+  `generateStaticParams` with `export const dynamicParams = false`, then renders
+  one view from `src/views/`.
+- Every route must be prerenderable. Nothing may need a server at request time —
+  if a feature needs one, it is a stack change and needs explicit approval.
+- Server Components by default; `'use client'` only on components that use
+  state, effects, browser APIs, or Motion. Push the boundary as far down the
+  tree as it will go.
+- Internal links use `next/link`. Never a router-less `<a>` for an internal
+  route (except same-page `#hash` anchors, see `AnchorLink`).
+- Per-route code splitting is automatic; no hand-written `lazy()` routes.
+- `not-found.tsx` is required. No dead ends.
 
 ---
 
@@ -258,7 +268,7 @@ headerText="..." />` mega-prop component once a component grows past 4–5
 
 ## 11. Code Quality Gates (must pass before considering a task done)
 
-1. `tsc --noEmit` — zero type errors.
+1. `yarn typecheck` — zero type errors.
 2. `eslint .` — zero errors, warnings should be justified or fixed.
 3. `prettier --check .` — fully formatted.
 4. Manual check: no `console.log` left in committed code.

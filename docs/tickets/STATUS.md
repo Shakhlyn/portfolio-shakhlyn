@@ -4,7 +4,7 @@ Roll-up across all epics. Per-epic detail lives in `E0X-status.md` next to each
 ticket file. **Update the per-epic file when you finish a ticket; update this table
 when an epic's counts change.**
 
-Last updated: **2026-08-05**
+Last updated: **2026-12-11**
 
 ## Legend
 
@@ -148,6 +148,16 @@ empty state alike. Everything E15 ships that will need revisiting when E14 lands
 ```
 grep -rn "TODO(E14)" src/ docs/ public/
 ```
+
+## Phase 4b — Platform
+
+| Epic                                       | Done | Needs manual check | Blocked | Not started | Total |
+| ------------------------------------------ | ---- | ------------------ | ------- | ----------- | ----- |
+| [E19 Next.js static export](E19-status.md) | 1    | 0                  | 0       | 4           | 5     |
+
+**AD-01 (2026-12-11): the Vite SPA becomes a Next.js static export.** Decided so every
+route ships as prerendered HTML with its own title, description, and preview card — the
+gap E15 could only document. E19 lands before E14, which it exists to serve.
 
 ## Phase 5
 

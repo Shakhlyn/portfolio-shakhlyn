@@ -52,7 +52,7 @@ E01 Tooling
                                ├─ E11 About & Skills
                                ├─ E12 Resume
                                ├─ E13 Contact
-                               └─ E14 Writing
+                               └─ E14 Writing ◄── E19 Next.js (AD-01)
                                    └─ E15 SEO
                                        └─ E16 A11y & Responsive Hardening
                                            └─ E17 Performance
@@ -566,6 +566,40 @@ unwieldy.
 
 ---
 
+# Phase 4b — Platform
+
+## E19 — Next.js Static Export
+
+**Goal:** Every route ships as prerendered HTML with its own metadata, on the same
+components, with no visible change to the site. Decided as AD-01
+(`2-architecture.md` §1, §2) after E15, which is why it is numbered last; it lands
+**before** E14, because the blog is the reason for it.
+
+**Deliverables**
+
+- Vite and React Router removed; Next.js App Router with `output: 'export'`.
+- One route file per route under `src/app/`, each prerendered — including every
+  `/projects/:slug`.
+- Root layout owns `<html>`, the pre-paint theme script, and site-wide metadata.
+- Per-route title, description, canonical, Open Graph, and `noindex` through the
+  Metadata API, replacing the client-side head utility.
+- `sitemap.xml` and `robots.txt` generated from the data at build time.
+- Hash navigation, scroll spy, and route focus management working without
+  React Router's location.
+
+**Acceptance**
+
+- `out/` contains one HTML file per route, and each one carries its own `<title>`,
+  description, canonical, and `og:*` tags with absolute URLs.
+- Content is readable in the HTML before any JavaScript runs.
+- Every E07 navigation behaviour still holds: anchor scroll and focus, cross-route
+  anchors, the scroll spy, route-change focus, the mobile sheet's close triggers.
+- No route needs a server. No SPA fallback rewrite.
+
+**Traceability:** `2-architecture.md` §1, §2, §3, §8, §10 · `AGENTS.md` §2, §3, §8
+
+---
+
 # Phase 5 — Hardening
 
 These epics are not polish. Each maps to a numeric target the site is expected to hit.
@@ -650,7 +684,8 @@ verifies the assembled whole, where most real failures live.
 
 - Netlify site connected, production deploys from `main`.
 - Deploy previews enabled for pull requests.
-- SPA fallback redirect: `/* /index.html 200`.
+- ~~SPA fallback redirect: `/* /index.html 200`.~~ Withdrawn by AD-01 (E19): every route
+  is a real file, and an unknown path must answer 404 with `404.html`.
 - Custom domain and HTTPS if applicable.
 - `SITE_URL` in `src/constants/site.ts` set to the real domain. Every absolute URL in
   `dist/` — `og:url`, `og:image`, the canonical, `sitemap.xml` — derives from it, so this
