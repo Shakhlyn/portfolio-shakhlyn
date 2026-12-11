@@ -8,8 +8,6 @@ import { visit } from 'unist-util-visit';
 interface RehypeImageSizeOptions {
   /** Absolute path of the folder root-relative image paths resolve against. */
   publicDir: string;
-  /** Named in the error when an image is missing. */
-  file: string;
 }
 
 /**
@@ -27,8 +25,10 @@ interface RehypeImageSizeOptions {
  * External images are left their own size, but still load lazily.
  */
 export const rehypeImageSize: Plugin<[RehypeImageSizeOptions], Root> =
-  ({ publicDir, file }) =>
-  async (tree) => {
+  ({ publicDir }) =>
+  async (tree, vfile) => {
+    // The post's path, set by the caller on the vfile; named in errors.
+    const file = vfile.path || 'a post';
     const images: Element[] = [];
 
     visit(tree, 'element', (node: Element) => {

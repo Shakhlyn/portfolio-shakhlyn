@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import rehypeShiki from '@shikijs/rehype';
 import matter from 'gray-matter';
+import { cache } from 'react';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeSlug from 'rehype-slug';
 import rehypeStringify from 'rehype-stringify';
@@ -27,8 +28,11 @@ import type { WritingPostMetaType, WritingPostType } from '@/types/writing.types
  * server components and route files, at build time. Nothing here reaches the
  * browser — not the parser, not the highlighter.
  *
- * Deliberately uncached. A build reads a handful of small files a few times,
- * and under `yarn dev` a cache would hide the edit the author just saved.
+ * **Caching.** A production build reads the directory once per build worker:
+ * the files cannot change mid-build, and every page asks (the nav counts posts
+ * on all of them). Under `yarn dev` nothing is cached, so a saved edit shows on
+ * the next request. A post's HTML is rendered once per page build — its
+ * metadata and its body share the result through React's `cache`.
  */
 
 const CONTENT_DIR = path.join(process.cwd(), WRITING_CONTENT_DIR);
@@ -53,7 +57,7 @@ const countWords = (markdown: string): number =>
  * Every post file, validated. Files starting with `_` or `.` are skipped, so a
  * `.gitkeep` or a parked `_idea.md` never becomes a page.
  */
-const readSources = (): PostSource[] =>
+const readSourcesFromDisk = (): PostSource[] =>
   readdirSync(CONTENT_DIR)
     .filter((name) => name.endsWith('.md') && !/^[_.]/.test(name))
     .map((name) => {
@@ -82,6 +86,15 @@ const readSources = (): PostSource[] =>
       };
     });
 
+let cachedSources: PostSource[] | undefined;
+
+const readSources = (): PostSource[] => {
+  if (process.env.NODE_ENV === 'development') return readSourcesFromDisk();
+
+  cachedSources ??= readSourcesFromDisk();
+  return cachedSources;
+};
+
 const newestFirst = (a: WritingPostMetaType, b: WritingPostMetaType): number =>
   b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug);
 
@@ -101,39 +114,41 @@ export const getPublishedPosts = (): WritingPostMetaType[] =>
   getVisiblePosts().filter((post) => !post.draft);
 
 /**
- * Markdown → HTML. Raw HTML in the Markdown is dropped (`remark-rehype` without
+ * Markdown → HTML, built once and reused for every post, so Shiki's
+ * highlighter — the expensive part — is created once rather than per post.
+ *
+ * Raw HTML in the Markdown is dropped (`remark-rehype` without
  * `allowDangerousHtml`), so the output is safe to inject even from a careless
- * paste, and the post stays portable to DEV and Hashnode.
+ * paste, and the post stays portable to DEV and Hashnode. The source file's
+ * path rides on the vfile, so an image error names the post.
  */
-const renderMarkdown = async (markdown: string, file: string): Promise<string> => {
-  const result = await unified()
-    .use(remarkParse)
-    .use(remarkGfm)
-    .use(remarkRehype)
-    .use(rehypeSlug)
-    // Each heading becomes a link to itself, so a section can be shared.
-    .use(rehypeAutolinkHeadings, { behavior: 'wrap' })
-    .use(rehypeImageSize, { publicDir: path.join(process.cwd(), PUBLIC_DIR), file })
-    .use(rehypeShiki, {
-      // Both themes in one render, as CSS variables; `.dark` picks one in
-      // index.css (E14 decision 8).
-      themes: { light: 'github-light', dark: 'github-dark' },
-      defaultColor: false,
-      lazy: true,
-      fallbackLanguage: 'text',
-    })
-    .use(rehypeStringify)
-    .process(markdown);
+const markdownProcessor = unified()
+  .use(remarkParse)
+  .use(remarkGfm)
+  .use(remarkRehype)
+  .use(rehypeSlug)
+  // Each heading becomes a link to itself, so a section can be shared.
+  .use(rehypeAutolinkHeadings, { behavior: 'wrap' })
+  .use(rehypeImageSize, { publicDir: path.join(process.cwd(), PUBLIC_DIR) })
+  .use(rehypeShiki, {
+    // Both themes in one render, as CSS variables; `.dark` picks one in
+    // index.css (E14 decision 8).
+    themes: { light: 'github-light', dark: 'github-dark' },
+    defaultColor: false,
+    lazy: true,
+    fallbackLanguage: 'text',
+  })
+  .use(rehypeStringify);
 
-  return String(result);
-};
+const renderMarkdown = async (markdown: string, file: string): Promise<string> =>
+  String(await markdownProcessor.process({ value: markdown, path: file }));
 
 /** A visible post with its body rendered, or `undefined` for any other slug. */
-export const getPostBySlug = async (
-  slug: string,
-): Promise<WritingPostType | undefined> => {
-  const source = readSources().find(({ meta }) => meta.slug === slug);
-  if (!source || (source.meta.draft && !showDrafts())) return undefined;
+export const getPostBySlug = cache(
+  async (slug: string): Promise<WritingPostType | undefined> => {
+    const source = readSources().find(({ meta }) => meta.slug === slug);
+    if (!source || (source.meta.draft && !showDrafts())) return undefined;
 
-  return { ...source.meta, html: await renderMarkdown(source.body, source.file) };
-};
+    return { ...source.meta, html: await renderMarkdown(source.body, source.file) };
+  },
+);
