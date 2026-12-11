@@ -1,7 +1,7 @@
 /**
  * A discriminated union, not `isAnchor?: boolean` (AGENTS.md §4). This makes an
  * anchor-with-a-route-target unrepresentable, and lets the header pick between
- * scroll-spy state and React Router's route-active state without guessing
+ * scroll-spy state and route-active (pathname) state without guessing
  * (docs/4-interaction-design.md §3).
  */
 export type NavItemType =

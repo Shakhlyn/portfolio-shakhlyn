@@ -153,11 +153,14 @@ grep -rn "TODO(E14)" src/ docs/ public/
 
 | Epic                                       | Done | Needs manual check | Blocked | Not started | Total |
 | ------------------------------------------ | ---- | ------------------ | ------- | ----------- | ----- |
-| [E19 Next.js static export](E19-status.md) | 1    | 0                  | 0       | 4           | 5     |
+| [E19 Next.js static export](E19-status.md) | 5    | 0                  | 0       | 0           | 5     |
 
 **AD-01 (2026-12-11): the Vite SPA becomes a Next.js static export.** Decided so every
 route ships as prerendered HTML with its own title, description, and preview card — the
 gap E15 could only document. E19 lands before E14, which it exists to serve.
+
+**E19: 5 of 5 done.** One budget item handed to E17: home ships 237 KB of JavaScript
+gzipped against a ~200 KB target — see [E19-status.md](E19-status.md) §2.
 
 ## Phase 5
 

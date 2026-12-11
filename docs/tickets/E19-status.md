@@ -2,7 +2,7 @@
 
 Tickets: [E19-tickets.md](E19-tickets.md) · Overview: [STATUS.md](STATUS.md)
 
-Last updated: **2026-12-11**
+Last updated: **2026-12-11** · **5 of 5 done**
 
 | Ticket  | Title                                                 | Status | Notes     |
 | ------- | ----------------------------------------------------- | ------ | --------- |
@@ -10,7 +10,7 @@ Last updated: **2026-12-11**
 | E19-T02 | Swap the Vite toolchain for Next.js, SPA mounted      | ✅     | See §1    |
 | E19-T03 | Replace React Router with the App Router              | ✅     | See §1    |
 | E19-T04 | Per-route metadata, sitemap, and robots at build time | ✅     | See §1    |
-| E19-T05 | Visible without JavaScript, and the last of Vite      | ⬜     |           |
+| E19-T05 | Visible without JavaScript, and the last of Vite      | ✅     | See §1    |
 
 ## 1. Notes
 
@@ -59,3 +59,25 @@ The project slug gate now runs in `generateStaticParams`, so a bad slug fails
 and `404.html` carry `noindex, nofollow` and no canonical. `out/sitemap.xml` lists the
 same seven URLs the hand-kept file did, generated from `PROJECTS`. `404.html` also has
 Next's own `noindex` tag beside ours — harmless, and not removable.
+
+**T05.** With JavaScript disabled, Chrome shows the hero, every section, and the
+contact copy at full opacity; with it enabled, the ten below-the-fold reveals still start
+hidden and animate in. Stale comments that described Vite, `index.html`, `dist/`, or the
+SPA fallback were rewritten against the export.
+
+## 2. Open — handed to E17
+
+**The initial route is over budget.** Home ships **237 KB** of JavaScript gzipped across
+11 chunks, against the ~200 KB target (`AGENTS.md` §9); the SPA's entry was ~158 KB
+after E15. Most of the difference is the framework runtime (React DOM plus Next's client
+router) replacing React Router, which is a fixed cost of AD-01. Leads for E17: measure
+with `next experimental-analyze`; move client boundaries lower (the home sections are
+client components wholesale for one `m.div` each); check whether `tailwind-merge` and
+the contact form need to be in the first-load chunks. CSS is 7 KB gzipped, now a cached
+file rather than inlined.
+
+**LCP waits for hydration on `/`.** The hero is prerendered at Motion's hidden state
+(decision 6), so its first visible paint is after JavaScript runs — no worse than the
+SPA, which painted nothing before JavaScript, but no better. If E17's Lighthouse run
+misses the LCP target, the fix is a CSS entrance for the hero, which needs no
+JavaScript to finish.

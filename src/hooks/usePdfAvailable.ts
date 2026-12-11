@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react';
 export type PdfAvailability = 'checking' | 'available' | 'missing';
 
 /**
- * A 200 is not proof the file exists. This is a SPA behind a catch-all rewrite
- * (`/* /index.html 200`, docs/2-architecture.md §10), so a missing asset returns
- * **200 with the HTML shell**, not a 404 — verified against `yarn preview`, and
- * Netlify's rewrite behaves the same way. Checking only `response.ok` would
- * report every missing PDF as present, which is the exact failure this hook
- * exists to catch.
+ * A 200 is not proof the file exists. Under the old SPA's catch-all rewrite a
+ * missing asset answered **200 with the HTML shell**, and a host configured
+ * with any fallback rewrite still does. The static export has none
+ * (docs/2-architecture.md §10), but this check stays host-agnostic: checking
+ * only `response.ok` would report a missing PDF as present on such a host,
+ * which is the exact failure this hook exists to catch.
  *
  * A **missing** verdict therefore needs positive evidence: either a failed
  * status, or a content type that is present and is not a PDF. Where the header

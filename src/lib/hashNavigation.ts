@@ -1,5 +1,5 @@
 /**
- * Same-page `#section` navigation, outside React Router and outside Next.
+ * Same-page `#section` navigation, which Next's router does not model.
  *
  * Next's router exposes no hash, and a same-route `<Link href="/#contact">`
  * pushes history without a `hashchange`, so nothing in the app could hear it.

@@ -1,8 +1,9 @@
 /**
  * localStorage key for the theme preference.
  *
- * The pre-paint inline script in index.html mirrors this literal — it runs
- * before any module loads and so cannot import it. Change one, change both.
+ * The pre-paint inline script in src/app/layout.tsx interpolates this
+ * constant into its source at build time, so the script and `useTheme` read
+ * the same key by construction.
  */
 export const THEME_STORAGE_KEY = 'portfolio-theme';
 

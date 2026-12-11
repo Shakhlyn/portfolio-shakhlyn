@@ -41,6 +41,18 @@ const THEME_SCRIPT = `(function () {
   } catch (error) {}
 })();`;
 
+/**
+ * Motion prerenders every entrance and scroll reveal at its hidden state —
+ * inline `opacity:0` plus an offset — and only JavaScript ever moves it to
+ * visible. Without scripts that would be a page of invisible text, so a
+ * no-script visitor (or a reader-mode extractor that runs none) gets the final
+ * state instead. Matches only Motion's inline styles: nothing else in the app
+ * sets `opacity` inline. `!important` is what lets a stylesheet beat an inline
+ * style.
+ */
+const NO_SCRIPT_STYLE =
+  '[style*="opacity:0"]{opacity:1!important;transform:none!important}';
+
 interface RootLayoutProps {
   children: ReactNode;
 }
@@ -51,6 +63,9 @@ const RootLayout = ({ children }: RootLayoutProps): ReactElement => (
   <html lang="en" suppressHydrationWarning>
     <head>
       <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      <noscript>
+        <style>{NO_SCRIPT_STYLE}</style>
+      </noscript>
     </head>
     <body>
       <MotionProvider>

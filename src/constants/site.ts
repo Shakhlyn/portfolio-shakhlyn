@@ -1,12 +1,12 @@
 /**
  * Site-wide constants. SCREAMING_SNAKE_CASE per AGENTS.md §3.
  *
- * This module is imported by `vite.config.ts` as well as by the app, so it must
- * stay free of asset imports, JSX, and browser globals — the config is bundled
- * by esbuild, which has no loader for `.webp` and no DOM.
+ * Read by route metadata, the sitemap, and robots at build time, and by
+ * client components at runtime, so it stays free of asset imports, JSX, and
+ * browser globals.
  *
  * TODO(content): SITE_URL is a placeholder domain.
- * TODO(deploy): every absolute URL in `dist/` is derived from it, so link
+ * TODO(deploy): every absolute URL in `out/` is derived from it, so link
  * previews fetch nothing until it is the real domain. Set it in E18 — it is the
  * only place the host appears.
  */

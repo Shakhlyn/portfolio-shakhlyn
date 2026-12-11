@@ -61,7 +61,7 @@ export const PROFILE: ProfileType = {
    * on a 2× display without shipping more pixels than that needs.
    *
    * The uncropped 960×960 original is not committed — nothing imported it, so
-   * it was 102 KB of repository weight that never reached `dist/`. Recover it
+   * it was 102 KB of repository weight that never reached the build. Recover it
    * with `git show 528ecb3:src/assets/portfolio_img.jpg` if the crop ever needs
    * redoing; the 3:4 ratio above is the part worth keeping written down.
    */
