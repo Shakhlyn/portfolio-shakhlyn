@@ -1,14 +1,31 @@
-export interface WritingPostType {
+/**
+ * A post's frontmatter after validation, plus what is derived from its file.
+ * Everything the index, the feed, and the sitemap need — no body.
+ */
+export interface WritingPostMetaType {
+  /** The filename without `.md`. Becomes `/writing/<slug>`. */
   slug: string;
   title: string;
-  /** ISO 8601 date, e.g. "2026-08-02". */
-  date: string;
+  /** One sentence. The meta description, and the line under the title on the index. */
   summary: string;
-  /** Paragraphs of body copy. No MDX dependency in v1 (docs/2-architecture.md §3). */
-  body: string[];
+  /** ISO calendar date, e.g. "2026-12-15". */
+  date: string;
+  /** ISO calendar date of the last meaningful edit, when there was one. */
+  updated?: string;
+  /** Up to four, lowercase. */
+  tags: string[];
   /**
-   * Only published posts render and are indexable. Placeholder-only writing
-   * routes stay `noindex` until real content exists (docs/2-architecture.md §8).
+   * Drafts render in `yarn dev` and in `SHOW_DRAFTS=true` builds only, and are
+   * never indexable (docs/tickets/E14-tickets.md decision 6).
    */
-  published: boolean;
+  draft: boolean;
+  /** Root path to an image under `public/`, e.g. `/writing/<slug>/cover.png`. */
+  cover?: string;
+  readingMinutes: number;
+}
+
+/** A post ready to render: its metadata and its body as HTML. */
+export interface WritingPostType extends WritingPostMetaType {
+  /** Rendered at build time from trusted Markdown with raw HTML dropped. */
+  html: string;
 }

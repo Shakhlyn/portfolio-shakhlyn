@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import type { ReactElement } from 'react';
 
 import { WRITING_METADATA } from '@/data/metadata';
-import { getPublishedPosts } from '@/data/writing';
 import { buildMetadata } from '@/lib/metadata';
+import { getPublishedPosts } from '@/services/writing.service';
 import { WritingPage } from '@/views/WritingPage';
 
 /*

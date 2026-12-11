@@ -1,7 +1,7 @@
 import { SITE_DESCRIPTION, SITE_NAME } from '@/constants/site';
 import type { RouteMetadataType } from '@/types/metadata.types';
 import type { ProjectType } from '@/types/project.types';
-import type { WritingPostType } from '@/types/writing.types';
+import type { WritingPostMetaType } from '@/types/writing.types';
 
 /**
  * Per-route titles and descriptions. Copy lives here rather than in the page
@@ -61,12 +61,14 @@ export const buildProjectMetadata = (project: ProjectType): RouteMetadataType =>
 });
 
 /**
- * Same rule as projects: the post's own `summary` is the description. Only
- * called for published posts — an unpublished or missing slug takes
- * `NOT_FOUND_METADATA` instead, so nothing here needs a `noindex` branch.
+ * Same rule as projects: the post's own `summary` is the description. A draft
+ * renders only in dev and preview builds, and is `noindex` even there.
  */
-export const buildWritingPostMetadata = (post: WritingPostType): RouteMetadataType => ({
+export const buildWritingPostMetadata = (
+  post: WritingPostMetaType,
+): RouteMetadataType => ({
   title: post.title,
   description: post.summary,
   path: `/writing/${post.slug}`,
+  ...(post.draft ? { noindex: true } : {}),
 });
