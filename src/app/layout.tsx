@@ -58,9 +58,15 @@ interface RootLayoutProps {
 }
 
 const RootLayout = ({ children }: RootLayoutProps): ReactElement => (
-  // The theme script changes `class` before React hydrates, so the attribute
-  // legitimately differs from the server render on <html> and nowhere else.
-  <html lang="en" suppressHydrationWarning>
+  /*
+   * suppressHydrationWarning: the theme script changes `class` before React
+   * hydrates, so the attribute legitimately differs from the server render.
+   *
+   * data-scroll-behavior: index.css sets `scroll-behavior: smooth` for in-page
+   * anchors. This tells Next to switch it off while it scrolls a route change
+   * to the top, so changing page jumps instead of gliding through the old one.
+   */
+  <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
     <head>
       {/*
         Asks the Dark Reader extension to leave the site alone. The site ships
@@ -75,7 +81,13 @@ const RootLayout = ({ children }: RootLayoutProps): ReactElement => (
         <style>{NO_SCRIPT_STYLE}</style>
       </noscript>
     </head>
-    <body>
+    {/*
+      Extensions write attributes onto <body> before React hydrates
+      (ColorZilla adds `cz-shortcut-listen`, Grammarly its own), which React
+      reports as a mismatch. This ignores attribute differences on <body>
+      itself only — a real mismatch anywhere inside is still reported.
+    */}
+    <body suppressHydrationWarning>
       <MotionProvider>
         <SiteShell>{children}</SiteShell>
       </MotionProvider>
