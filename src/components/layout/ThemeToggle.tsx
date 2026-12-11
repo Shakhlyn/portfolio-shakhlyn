@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactElement } from 'react';
 
 import { MoonIcon } from '@/components/ui/icons/MoonIcon';

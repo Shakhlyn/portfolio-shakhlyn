@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
-import { Link } from 'react-router-dom';
 
+import { AppLink } from '@/components/ui/AppLink';
 import { Button } from '@/components/ui/Button';
 import { ChevronRightIcon } from '@/components/ui/icons/ChevronRightIcon';
 import { FOCUS_RING } from '@/constants/styles';
@@ -31,8 +31,8 @@ export const ProjectNextSteps = ({ project }: ProjectNextStepsProps): ReactEleme
       className="flex flex-col gap-6 border-t border-border pt-8 md:flex-row md:items-center md:justify-between"
     >
       {next ? (
-        <Link
-          to={`/projects/${next.slug}`}
+        <AppLink
+          href={`/projects/${next.slug}`}
           className={cn('group flex flex-col gap-1 rounded-md', FOCUS_RING)}
         >
           <span className="text-body-sm text-fg-subtle md:text-body-sm-md">
@@ -42,7 +42,7 @@ export const ProjectNextSteps = ({ project }: ProjectNextStepsProps): ReactEleme
             {next.title}
             <ChevronRightIcon width={20} height={20} />
           </span>
-        </Link>
+        </AppLink>
       ) : null}
 
       <div className="flex flex-wrap items-center gap-3">

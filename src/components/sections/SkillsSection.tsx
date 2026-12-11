@@ -1,3 +1,5 @@
+'use client';
+
 import { m } from 'motion/react';
 import type { ReactElement } from 'react';
 

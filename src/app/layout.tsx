@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactElement, ReactNode } from 'react';
 
+import { MotionProvider } from '@/components/layout/MotionProvider';
+import { SiteShell } from '@/components/layout/SiteShell';
 import {
   OG_IMAGE_ALT,
   OG_IMAGE_HEIGHT,
@@ -84,7 +86,11 @@ const RootLayout = ({ children }: RootLayoutProps): ReactElement => (
     <head>
       <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
     </head>
-    <body>{children}</body>
+    <body>
+      <MotionProvider>
+        <SiteShell>{children}</SiteShell>
+      </MotionProvider>
+    </body>
   </html>
 );
 

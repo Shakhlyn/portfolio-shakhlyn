@@ -2,7 +2,6 @@ import placeholderRecipeApi from '@/assets/projects/placeholder-recipe-api.webp'
 import placeholderRecipeApi640 from '@/assets/projects/placeholder-recipe-api-640.webp';
 import placeholderTaskRunner from '@/assets/projects/placeholder-task-runner.webp';
 import placeholderTaskRunner640 from '@/assets/projects/placeholder-task-runner-640.webp';
-import { assertValidProjectSlugs } from '@/lib/validateProjects';
 import type { ProjectCategory, ProjectType } from '@/types/project.types';
 
 /**
@@ -209,20 +208,6 @@ export const PROJECTS: readonly ProjectType[] = [
     },
   },
 ];
-
-/*
- * Development-time only. This data is hand-edited, and a duplicate or malformed
- * slug shows up as a case study that quietly renders the 404 — the dev server is
- * where you are standing when you introduce it.
- *
- * It is *not* also enforced at build. The specified call site, the Vite plugin's
- * `buildStart`, cannot work: `vite.config.ts` is bundled by esbuild, which has
- * no loader for the `.webp` imports above, so importing this module fails the
- * config load outright. Recorded in E15-tickets.md T07 and E15-status.md §3.
- */
-if (process.env.NODE_ENV === 'development') {
-  assertValidProjectSlugs(PROJECTS);
-}
 
 export const getProjectsByCategory = (category: ProjectCategory): ProjectType[] =>
   PROJECTS.filter((project) => project.category === category);

@@ -1,29 +1,33 @@
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 
 import { focusSection } from '@/lib/focusSection';
+import { onHashNavigate } from '@/lib/hashNavigation';
 import { whenElementReady } from '@/lib/whenElementReady';
 
 /**
- * Resolves `/#section` after paint, on mount and on hash change.
+ * Resolves `/#section` to a scroll and a focus move, in both of the ways a
+ * visitor can arrive at one (docs/4-interaction-design.md §3):
  *
- * This is "the case that breaks naively-built hybrid sites"
- * (docs/4-interaction-design.md §3): on /writing, clicking About must navigate
- * to /#about, wait for the home route to mount, and only then scroll. A direct
- * external hit on https://site/#contact must behave identically.
- *
- * Waits for the target to exist rather than for a fixed number of frames —
- * PageTransition's `mode="wait"` keeps the incoming route unmounted for the
- * length of the outgoing exit animation, so a fixed wait looks too early, finds
- * nothing, and leaves the visitor at the top of the page.
+ * - **Arriving** — a cold hit on https://site/#contact, or clicking Contact on
+ *   /resume, which changes the pathname. Runs on mount and on every pathname
+ *   change, reading the hash from `window.location` at effect time: Next writes
+ *   the URL during the commit, so it is current here and not yet during render.
+ *   Waits for the target rather than a fixed frame count, since the incoming
+ *   page may still be mounting.
+ * - **Same page** — an `AppLink` click or a hand-edited hash on the page
+ *   already showing, announced by `onHashNavigate`. Still deferred a frame,
+ *   even though the section is already in the DOM: the click that announced it
+ *   may also close the mobile sheet, whose focus trap restores focus to the
+ *   hamburger as it unmounts. Focusing during the click would lose to that.
+ *   After paint, the section wins (§3 asks for "after paint" anyway).
  */
 export const useHashScroll = (): void => {
-  const { pathname, hash } = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (!hash) return;
-
-    const sectionId = hash.slice(1);
+    const sectionId = window.location.hash.slice(1);
+    if (!sectionId) return;
 
     return whenElementReady({
       find: () => document.getElementById(sectionId),
@@ -31,5 +35,24 @@ export const useHashScroll = (): void => {
         focusSection(sectionId);
       },
     });
-  }, [pathname, hash]);
+  }, [pathname]);
+
+  useEffect(() => {
+    let cancelPending: (() => void) | undefined;
+
+    const unsubscribe = onHashNavigate((sectionId) => {
+      cancelPending?.();
+      cancelPending = whenElementReady({
+        find: () => document.getElementById(sectionId),
+        run: () => {
+          focusSection(sectionId);
+        },
+      });
+    });
+
+    return () => {
+      unsubscribe();
+      cancelPending?.();
+    };
+  }, []);
 };

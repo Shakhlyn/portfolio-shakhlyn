@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
 import { DARK_CLASS, PREFERS_DARK_QUERY, THEME_STORAGE_KEY } from '@/constants/theme';
 import type { Theme } from '@/types/theme.types';
@@ -9,11 +9,36 @@ interface UseThemeResult {
 }
 
 /**
- * Reads the theme the pre-paint script already resolved, rather than
- * re-resolving from localStorage. Re-resolving invites the two to disagree.
+ * The `dark` class on <html> is the single source of truth. The pre-paint
+ * script in the root layout sets it before React exists; this hook reads it
+ * rather than re-resolving from localStorage, so the two cannot disagree.
  */
 const readAppliedTheme = (): Theme =>
   document.documentElement.classList.contains(DARK_CLASS) ? 'dark' : 'light';
+
+/** Re-renders whenever the class on <html> changes, whoever changed it. */
+const subscribe = (onChange: () => void): (() => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+
+  return () => {
+    observer.disconnect();
+  };
+};
+
+/**
+ * The prerendered HTML cannot know the visitor's theme. Only the toggle's icon
+ * reads this, and it corrects during hydration; the page colours come from the
+ * class the pre-paint script already set, so nothing flashes.
+ */
+const getServerSnapshot = (): Theme => 'light';
+
+const applyTheme = (theme: Theme): void => {
+  document.documentElement.classList.toggle(DARK_CLASS, theme === 'dark');
+};
 
 const hasStoredPreference = (): boolean => {
   try {
@@ -25,17 +50,7 @@ const hasStoredPreference = (): boolean => {
 };
 
 export const useTheme = (): UseThemeResult => {
-  const [theme, setTheme] = useState<Theme>(readAppliedTheme);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle(DARK_CLASS, theme === 'dark');
-
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Persistence is best-effort; the session still works without it.
-    }
-  }, [theme]);
+  const theme = useSyncExternalStore(subscribe, readAppliedTheme, getServerSnapshot);
 
   useEffect(() => {
     const query = window.matchMedia(PREFERS_DARK_QUERY);
@@ -48,7 +63,7 @@ export const useTheme = (): UseThemeResult => {
        */
       if (hasStoredPreference()) return;
 
-      setTheme(event.matches ? 'dark' : 'light');
+      applyTheme(event.matches ? 'dark' : 'light');
     };
 
     query.addEventListener('change', handleChange);
@@ -58,8 +73,20 @@ export const useTheme = (): UseThemeResult => {
     };
   }, []);
 
+  /*
+   * Only an explicit toggle is persisted. Persisting on mount, as this hook
+   * used to, stored a preference on every first visit, which switched off the
+   * OS-following above for everyone before they had chosen anything.
+   */
   const toggleTheme = useCallback((): void => {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+    const next: Theme = readAppliedTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Persistence is best-effort; the session still works without it.
+    }
   }, []);
 
   return { theme, toggleTheme };

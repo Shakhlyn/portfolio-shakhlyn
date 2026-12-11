@@ -724,7 +724,7 @@ raised as its own ticket — never a judgement call made inside a feature epic.
 | 2   | Section content       | First scroll into view   | opacity 0→1, y 12→0                          | 400ms      | Signals a new content block                 |
 | 3   | Project cards         | Parent subsection reveal | Staggered #2, 60ms apart                     | 400ms      | Groups the set, guides eye left→right       |
 | 4   | Skill badges          | Parent section reveal    | Staggered #2, 40ms apart                     | 300ms      | Same                                        |
-| 5   | Route change          | Navigation               | opacity + y 8, `mode="wait"`                 | 200ms      | Confirms the page changed                   |
+| 5   | Route change          | Navigation               | opacity + y 8, enter only (E19)              | 200ms      | Confirms the page changed                   |
 | 6   | Mobile nav sheet      | Toggle                   | opacity + y −8                               | 200ms      | Connects the sheet to its trigger           |
 | 7   | Social rail tile      | Hover / focus            | width + label opacity (see §7 exception)     | 100ms      | Discloses the label on demand               |
 | 8   | Buttons, links, cards | Hover / focus            | `transition-colors`, card `translateY(-2px)` | 150ms      | Confirms interactivity                      |

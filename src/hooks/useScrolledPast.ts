@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
 /**
  * True once the page is scrolled beyond `threshold` pixels.
@@ -6,34 +6,36 @@ import { useEffect, useState } from 'react';
  * The scroll listener is throttled with requestAnimationFrame:
  * docs/4-interaction-design.md §4 permits exactly two scroll-linked effects and
  * calls them "both cheap", which an unthrottled scroll handler is not.
+ *
+ * `useSyncExternalStore` so the prerendered page has an answer (not scrolled)
+ * and a page restored already-scrolled corrects itself during hydration,
+ * rather than reading `window` in a `useState` initializer the server cannot
+ * run. The snapshot is a boolean, so scrolling within one side of the
+ * threshold re-renders nothing.
  */
 export const useScrolledPast = (threshold: number): boolean => {
-  // Read synchronously so a page loaded already-scrolled (browser scroll
-  // restoration, or a /#contact cold hit) never renders the wrong state first.
-  const [scrolledPast, setScrolledPast] = useState(() => window.scrollY > threshold);
-
-  useEffect(() => {
+  const subscribe = useCallback((onChange: () => void): (() => void) => {
     let frame = 0;
-
-    const read = (): void => {
-      frame = 0;
-      setScrolledPast(window.scrollY > threshold);
-    };
 
     const handleScroll = (): void => {
       if (frame !== 0) return;
-      frame = requestAnimationFrame(read);
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        onChange();
+      });
     };
 
-    // No synchronous read here — the useState initializer above already covers
-    // mount, and calling setState in an effect body triggers a cascading render.
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
       if (frame !== 0) cancelAnimationFrame(frame);
     };
-  }, [threshold]);
+  }, []);
 
-  return scrolledPast;
+  return useSyncExternalStore(
+    subscribe,
+    () => window.scrollY > threshold,
+    () => false,
+  );
 };

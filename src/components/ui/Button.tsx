@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactElement, ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 
+import { AppLink } from '@/components/ui/AppLink';
 import { FOCUS_RING, NEW_TAB_LABEL } from '@/constants/styles';
 import { cn } from '@/lib/cn';
 
@@ -21,13 +21,12 @@ interface ButtonAsButtonProps
 
 interface ButtonAsLinkProps extends ButtonBaseProps {
   href: string;
-  /** Renders a plain anchor with new-tab semantics instead of a router Link. */
+  /** Renders a plain anchor with new-tab semantics instead of an `AppLink`. */
   external?: boolean;
   /**
    * Suggested filename, which also switches this to a plain same-origin anchor
-   * carrying `download`. A router `Link` to a static asset under `public/` is
-   * intercepted by the router and resolves to the catch-all 404 instead of the
-   * file, because the path looks like a route.
+   * carrying `download`. A client-side `Link` to a static asset under
+   * `public/` would be fetched as a route, and the path is not one.
    *
    * A filename rather than a boolean: `download` with no value lets the server's
    * `Content-Disposition` name the file, which on a static host means the
@@ -103,9 +102,9 @@ export const Button = ({
     }
 
     return (
-      <Link to={href} className={classes}>
+      <AppLink href={href} className={classes}>
         {children}
-      </Link>
+      </AppLink>
     );
   }
 

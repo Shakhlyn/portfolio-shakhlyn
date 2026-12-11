@@ -1,12 +1,19 @@
-import type { KeyboardEvent, ReactElement } from 'react';
+'use client';
+
+import type { KeyboardEvent, ReactElement, ReactNode } from 'react';
 
 import { NEW_TAB_LABEL } from '@/constants/styles';
 import { useMotionVariants } from '@/hooks/useMotionVariants';
 import { cn } from '@/lib/cn';
-import type { PresentSocialChannelType } from '@/types/social.types';
 
 interface SocialRailTileProps {
-  channel: PresentSocialChannelType;
+  label: string;
+  href: string;
+  /**
+   * A rendered element, not the icon component: the rail is a server component,
+   * and a function cannot cross into a client component as a prop.
+   */
+  icon: ReactNode;
 }
 
 /**
@@ -23,8 +30,11 @@ interface SocialRailTileProps {
  * different colours and no label slot, and widening it to cover both would push
  * it past the optional-prop count where AGENTS.md §5 calls for composition.
  */
-export const SocialRailTile = ({ channel }: SocialRailTileProps): ReactElement => {
-  const { label, href, Icon } = channel;
+export const SocialRailTile = ({
+  label,
+  href,
+  icon,
+}: SocialRailTileProps): ReactElement => {
   const { reducedMotion } = useMotionVariants();
   const isMailto = href.startsWith('mailto:');
 
@@ -115,7 +125,7 @@ export const SocialRailTile = ({ channel }: SocialRailTileProps): ReactElement =
         expresses "one token minus a hairline".
       */}
       <span className="flex h-12 w-[47px] shrink-0 items-center justify-center">
-        <Icon aria-hidden="true" />
+        {icon}
       </span>
     </a>
   );

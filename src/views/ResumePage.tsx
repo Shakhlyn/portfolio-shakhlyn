@@ -2,8 +2,6 @@ import type { ReactElement } from 'react';
 
 import { ResumeViewer } from '@/components/sections/ResumeViewer';
 import { Container } from '@/components/ui/Container';
-import { RESUME_METADATA } from '@/data/metadata';
-import { useDocumentMetadata } from '@/hooks/useDocumentMetadata';
 
 /**
  * The resume route (docs/2-architecture.md §3, §8).
@@ -15,7 +13,8 @@ import { useDocumentMetadata } from '@/hooks/useDocumentMetadata';
  * itself via `aria-label` (see `ResumeViewer`).
  *
  * `tabIndex={-1}` on the `h1` is what `useRouteFocus` moves focus to on route
- * change (E03) — it is load-bearing, not decoration.
+ * change (E03) — it is load-bearing, not decoration. Metadata is the route
+ * file's (`src/app/resume/page.tsx`).
  *
  * No motion. The content arrives with the route transition (animation 5), and
  * the closed-list rule in docs/4-interaction-design.md §8 gives anything unnamed
@@ -45,21 +44,17 @@ import { useDocumentMetadata } from '@/hooks/useDocumentMetadata';
  * ~16px right of true viewport centre in that range. That asymmetry is accepted
  * site-wide by §7; opting this route out would let the rail overlap the column.
  */
-export const ResumePage = (): ReactElement => {
-  useDocumentMetadata(RESUME_METADATA);
+export const ResumePage = (): ReactElement => (
+  <Container as="section" className="py-16 md:py-20">
+    <div className="mx-auto w-full max-w-content space-y-12 lg:max-w-none">
+      <h1
+        tabIndex={-1}
+        className="text-h1 text-fg focus-visible:outline-none md:text-h1-md"
+      >
+        Resume
+      </h1>
 
-  return (
-    <Container as="section" className="py-16 md:py-20">
-      <div className="mx-auto w-full max-w-content space-y-12 lg:max-w-none">
-        <h1
-          tabIndex={-1}
-          className="text-h1 text-fg focus-visible:outline-none md:text-h1-md"
-        >
-          Resume
-        </h1>
-
-        <ResumeViewer />
-      </div>
-    </Container>
-  );
-};
+      <ResumeViewer />
+    </div>
+  </Container>
+);

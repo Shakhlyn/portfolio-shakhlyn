@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
-import { Link } from 'react-router-dom';
 
+import { AppLink } from '@/components/ui/AppLink';
 import { ChevronLeftIcon } from '@/components/ui/icons/ChevronLeftIcon';
 import { FOCUS_RING } from '@/constants/styles';
 import { CASE_STUDY_NAV, PROJECTS_ANCHOR } from '@/data/navigation';
@@ -15,8 +15,8 @@ import { cn } from '@/lib/cn';
  * cards instead of the hero they have already scrolled past.
  */
 export const ProjectBackLink = (): ReactElement => (
-  <Link
-    to={PROJECTS_ANCHOR}
+  <AppLink
+    href={PROJECTS_ANCHOR}
     className={cn(
       'inline-flex items-center gap-1 rounded-sm text-body-sm text-fg-muted transition-colors duration-150 hover:text-fg md:text-body-sm-md',
       FOCUS_RING,
@@ -24,5 +24,5 @@ export const ProjectBackLink = (): ReactElement => (
   >
     <ChevronLeftIcon width={16} height={16} />
     {CASE_STUDY_NAV.back}
-  </Link>
+  </AppLink>
 );

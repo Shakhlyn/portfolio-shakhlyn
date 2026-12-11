@@ -1,5 +1,5 @@
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
 
 import { whenElementReady } from '@/lib/whenElementReady';
 
@@ -9,10 +9,10 @@ import { whenElementReady } from '@/lib/whenElementReady';
  * On route change, resets scroll and moves focus to the new page's h1. Without
  * this a keyboard or screen reader user is left at the old page's position and
  * hears nothing announced — the most common serious accessibility failure in
- * SPAs (docs/2-architecture.md §8).
+ * client-routed sites (docs/2-architecture.md §8).
  */
 export const useRouteFocus = (): void => {
-  const { pathname, hash } = useLocation();
+  const pathname = usePathname();
   const previousPathRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -28,29 +28,20 @@ export const useRouteFocus = (): void => {
 
     /*
      * The hash wins when one is present. Arriving at /#about from /writing is a
-     * pathname change too, so both this hook and useHashScroll would fire —
-     * and this one resets scroll to top, which would land a cross-route anchor
-     * at the top of the home page. That is precisely the bug E07 exists to
-     * prevent, so it is resolved explicitly rather than left to effect order.
+     * pathname change too, and resetting scroll to the top here would land a
+     * cross-route anchor at the top of the home page. useHashScroll owns that
+     * case. Read at effect time: Next has written the URL by now.
      */
-    if (hash) return;
+    if (window.location.hash) return;
 
     /*
-     * The outgoing page is still mounted while PageTransition's mode="wait"
-     * plays its exit animation, so `main h1` matches the *old* heading for the
-     * first ~200ms. Focusing that one and then watching it unmount drops focus
-     * to <body> — the exact failure this hook exists to prevent.
-     *
-     * Capturing the outgoing node and waiting for a different one is what makes
-     * the wait mean "the new page has mounted" rather than "an h1 exists".
+     * Next commits the new page in the same render as the pathname change, so
+     * the h1 found here is the incoming page's. There is no exit animation to
+     * wait out (E19 decision 7); the frame wait only covers a page that is
+     * still mounting.
      */
-    const outgoingHeading = document.querySelector<HTMLElement>('main h1');
-
     return whenElementReady({
-      find: () => {
-        const heading = document.querySelector<HTMLElement>('main h1');
-        return heading && heading !== outgoingHeading ? heading : null;
-      },
+      find: () => document.querySelector<HTMLElement>('main h1'),
       run: (heading) => {
         window.scrollTo({ top: 0, behavior: 'auto' });
         heading.focus({ preventScroll: true });
@@ -61,5 +52,5 @@ export const useRouteFocus = (): void => {
         document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true });
       },
     });
-  }, [pathname, hash]);
+  }, [pathname]);
 };

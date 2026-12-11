@@ -50,9 +50,13 @@ export const SocialRail = (): ReactElement | null => {
         reads heavier than the rail's outer border.
       */}
       <ul className="flex flex-col items-start -space-y-px">
-        {channels.map((channel) => (
-          <li key={channel.key}>
-            <SocialRailTile channel={channel} />
+        {channels.map(({ key, label, href, Icon }) => (
+          <li key={key}>
+            <SocialRailTile
+              label={label}
+              href={href}
+              icon={<Icon aria-hidden="true" />}
+            />
           </li>
         ))}
       </ul>

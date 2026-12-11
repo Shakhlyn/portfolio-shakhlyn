@@ -1,9 +1,12 @@
+'use client';
+
 import { m } from 'motion/react';
+import { usePathname } from 'next/navigation';
 import type { ReactElement } from 'react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
 
 import { SocialLinks } from '@/components/layout/SocialLinks';
+import { AppLink } from '@/components/ui/AppLink';
 import { Button } from '@/components/ui/Button';
 import { CloseIcon } from '@/components/ui/icons/CloseIcon';
 import { MenuIcon } from '@/components/ui/icons/MenuIcon';
@@ -48,7 +51,7 @@ export const MobileNavigation = (): ReactElement => {
   const sheetRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const sheetId = useId();
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const { reducedMotion } = useMotionVariants();
 
@@ -121,8 +124,8 @@ export const MobileNavigation = (): ReactElement => {
               {[...anchorItems, ...routeItems].map((item) => (
                 <li key={item.label}>
                   {item.kind === 'anchor' ? (
-                    <Link
-                      to={`/#${item.sectionId}`}
+                    <AppLink
+                      href={`/#${item.sectionId}`}
                       onClick={close}
                       className={cn(
                         ROW_CLASSES,
@@ -131,21 +134,22 @@ export const MobileNavigation = (): ReactElement => {
                       )}
                     >
                       {item.label}
-                    </Link>
+                    </AppLink>
                   ) : (
-                    <NavLink
-                      to={item.path}
+                    <AppLink
+                      href={item.path}
                       onClick={close}
-                      className={({ isActive }) =>
-                        cn(
-                          ROW_CLASSES,
-                          isActive ? 'text-fg' : 'text-fg-muted hover:text-fg',
-                          FOCUS_RING,
-                        )
-                      }
+                      aria-current={pathname === item.path ? 'page' : undefined}
+                      className={cn(
+                        ROW_CLASSES,
+                        pathname === item.path
+                          ? 'text-fg'
+                          : 'text-fg-muted hover:text-fg',
+                        FOCUS_RING,
+                      )}
                     >
                       {item.label}
-                    </NavLink>
+                    </AppLink>
                   )}
                 </li>
               ))}

@@ -1,29 +1,32 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
 /**
  * Tracks a media query. Needed because the mobile sheet closes when the
  * viewport crosses `lg` (docs/4-interaction-design.md §3), which requires
  * observing the breakpoint rather than reading it once.
+ *
+ * `useSyncExternalStore` rather than `useState` + an effect: the page is
+ * prerendered, so there is no `window` on the first render. The server
+ * snapshot is `false` — the mobile layout, which is also what CSS shows first
+ * below `lg` — and the client value takes over during hydration without a
+ * mismatch.
  */
 export const useMediaQuery = (query: string): boolean => {
-  // Read synchronously so the first render is already correct — a false initial
-  // value that corrects a frame later would flash the wrong navigation.
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  const subscribe = useCallback(
+    (onChange: () => void): (() => void) => {
+      const mediaQueryList = window.matchMedia(query);
+      mediaQueryList.addEventListener('change', onChange);
 
-  useEffect(() => {
-    const mediaQueryList = window.matchMedia(query);
+      return () => {
+        mediaQueryList.removeEventListener('change', onChange);
+      };
+    },
+    [query],
+  );
 
-    const handleChange = (event: MediaQueryListEvent): void => {
-      setMatches(event.matches);
-    };
-
-    // No synchronous read here — the useState initializer already covers mount.
-    mediaQueryList.addEventListener('change', handleChange);
-
-    return () => {
-      mediaQueryList.removeEventListener('change', handleChange);
-    };
-  }, [query]);
-
-  return matches;
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
 };

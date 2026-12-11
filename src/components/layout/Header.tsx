@@ -1,9 +1,12 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import type { ReactElement } from 'react';
-import { Link, useLocation } from 'react-router-dom';
 
 import { MobileNavigation } from '@/components/layout/MobileNavigation';
 import { Navigation } from '@/components/layout/Navigation';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
+import { AppLink } from '@/components/ui/AppLink';
 import { Container } from '@/components/ui/Container';
 import { HEADER_SCROLL_THRESHOLD } from '@/constants/site';
 import { FOCUS_RING } from '@/constants/styles';
@@ -28,7 +31,7 @@ const HOME_PATH = '/';
  */
 export const Header = (): ReactElement => {
   const scrolled = useScrolledPast(HEADER_SCROLL_THRESHOLD);
-  const { pathname } = useLocation();
+  const pathname = usePathname();
 
   // The spy runs only on the home route (§3) — no observer is constructed off it.
   const activeSectionId = useActiveSection(ANCHOR_SECTION_IDS, pathname === HOME_PATH);
@@ -47,19 +50,19 @@ export const Header = (): ReactElement => {
         {/*
           Wordmark scrolls to #home, or navigates to / first when on another
           route (§3) — both covered by linking to /#home and letting
-          useHashScroll resolve it. Styled at h3 scale but not a heading
+          AppLink and useHashScroll resolve it. Styled at h3 scale but not a heading
           element: a real h3 here would sit above the page h1 and break the
           document outline fixed in 2-architecture.md §8.
         */}
-        <Link
-          to={`${HOME_PATH}#home`}
+        <AppLink
+          href={`${HOME_PATH}#home`}
           className={cn(
             'rounded-sm text-h3 font-semibold whitespace-nowrap text-fg',
             FOCUS_RING,
           )}
         >
           {PROFILE.wordmark}
-        </Link>
+        </AppLink>
 
         <div className="flex items-center gap-2 lg:gap-6">
           <Navigation activeSectionId={activeSectionId} className="hidden lg:block" />

@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 
 import {
   NAV_CLICK_SUPPRESS_MS,
   SCROLL_BOTTOM_EPSILON,
   SCROLL_SPY_ROOT_MARGIN,
 } from '@/constants/site';
+import { onHashNavigate } from '@/lib/hashNavigation';
 
 /**
  * Scroll spy driving the active nav item (docs/4-interaction-design.md §3).
  *
- * Suppression is keyed off `location.hash`, not off a callback from the click
- * handler: §4 states every nav click updates the URL hash, so the hash change
- * *is* the nav-click signal. That keeps this hook fully decoupled from
- * Navigation — no shared refs, no prop threading.
+ * Suppression is keyed off the hash navigation, not off a callback from the
+ * click handler: §4 states every nav click updates the URL hash, so the hash
+ * navigation *is* the nav-click signal (`onHashNavigate`). That keeps this hook
+ * fully decoupled from Navigation — no shared refs, no prop threading.
  *
  * Suppression works by *overriding* rather than by pausing the observer. The
  * observer keeps updating `spyId` in the background during the window; the
@@ -32,23 +32,25 @@ export const useActiveSection = (
   const [spyId, setSpyId] = useState<string | null>(null);
   const [override, setOverride] = useState<string | null>(null);
   const [atBottom, setAtBottom] = useState(false);
-  const { hash } = useLocation();
 
   useEffect(() => {
-    if (!hash) return;
+    if (!enabled) return;
 
-    const sectionId = hash.slice(1);
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
     // Sections passed through during a smooth scroll must not flicker the
     // indicator, so the clicked item wins for ~700ms after the click (§3).
-    const frame = requestAnimationFrame(() => setOverride(sectionId));
-    const timer = setTimeout(() => setOverride(null), NAV_CLICK_SUPPRESS_MS);
+    const unsubscribe = onHashNavigate((sectionId) => {
+      setOverride(sectionId);
+      clearTimeout(timer);
+      timer = setTimeout(() => setOverride(null), NAV_CLICK_SUPPRESS_MS);
+    });
 
     return () => {
-      cancelAnimationFrame(frame);
+      unsubscribe();
       clearTimeout(timer);
     };
-  }, [hash]);
+  }, [enabled]);
 
   useEffect(() => {
     if (!enabled) return;

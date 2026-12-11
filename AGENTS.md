@@ -209,8 +209,9 @@ headerText="..." />` mega-prop component once a component grows past 4–5
 - Respect `prefers-reduced-motion`. Wrap animation config in a check (Motion
   supports this via `useReducedMotion()`) — this is a real accessibility
   requirement, not optional polish.
-- Page transitions: wrap route outlet in `AnimatePresence mode="wait"`,
-  animate opacity + small y-offset (8–16px). Keep it under 300ms.
+- Page transitions: the incoming page animates opacity + a small y-offset
+  (8–16px), under 300ms. Enter only — under the App Router an exit animation
+  would fade out the new page's content (E19 decision 7).
 - Scroll reveals: use `whileInView` with `viewport={{ once: true }}` so
   elements don't re-animate on every scroll pass — re-triggering reads as
   unpolished.
@@ -235,7 +236,8 @@ headerText="..." />` mega-prop component once a component grows past 4–5
   state, effects, browser APIs, or Motion. Push the boundary as far down the
   tree as it will go.
 - Internal links use `next/link`. Never a router-less `<a>` for an internal
-  route (except same-page `#hash` anchors, see `AnchorLink`).
+  route. Internal links go through `AppLink`, which also handles same-page
+  `#section` anchors.
 - Per-route code splitting is automatic; no hand-written `lazy()` routes.
 - `not-found.tsx` is required. No dead ends.
 
@@ -317,3 +319,21 @@ A section (e.g. "Hero", "Projects grid") is done when:
 - [ ] Typed with no `any`, no ESLint errors.
 - [ ] Content pulled from `data/`, not hardcoded.
 - [ ] Visually consistent with the design tokens in `src/styles/index.css`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

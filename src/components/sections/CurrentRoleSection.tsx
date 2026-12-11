@@ -1,7 +1,9 @@
+'use client';
+
 import { m } from 'motion/react';
 import { Fragment, type ReactElement } from 'react';
-import { Link } from 'react-router-dom';
 
+import { AppLink } from '@/components/ui/AppLink';
 import { Section } from '@/components/ui/Section';
 import { VIEWPORT_ONCE } from '@/constants/motion';
 import { FOCUS_RING, TEXT_LINK } from '@/constants/styles';
@@ -81,12 +83,12 @@ export const CurrentRoleSection = (): ReactElement => {
                   : index === CURRENT_PROJECTS.length - 1
                     ? ' and '
                     : ', '}
-                <Link
-                  to={`/projects/${project.slug}`}
+                <AppLink
+                  href={`/projects/${project.slug}`}
                   className={cn(TEXT_LINK, FOCUS_RING)}
                 >
                   {project.title}
-                </Link>
+                </AppLink>
               </Fragment>
             ))}
             .
