@@ -55,12 +55,17 @@ const SHARED_TWITTER = {
   images: [OG_IMAGE_PATH],
 } satisfies Metadata['twitter'];
 
-export const buildMetadata = ({
-  title,
-  description,
-  path,
-  noindex,
-}: RouteMetadataType): Metadata => {
+/** What makes a page's card an article rather than a website (blog posts). */
+interface ArticleMetadataType {
+  publishedTime: string;
+  modifiedTime?: string;
+  tags: string[];
+}
+
+export const buildMetadata = (
+  { title, description, path, noindex }: RouteMetadataType,
+  article?: ArticleMetadataType,
+): Metadata => {
   const fullTitle = buildTitle(title);
 
   if (noindex) {
@@ -86,13 +91,19 @@ export const buildMetadata = ({
     title: { absolute: fullTitle },
     description,
     alternates: { canonical: url },
-    openGraph: {
-      ...SHARED_OPEN_GRAPH,
-      type: 'website',
-      title: fullTitle,
-      description,
-      url,
-    },
+    openGraph: article
+      ? {
+          ...SHARED_OPEN_GRAPH,
+          type: 'article',
+          title: fullTitle,
+          description,
+          url,
+          publishedTime: article.publishedTime,
+          modifiedTime: article.modifiedTime,
+          tags: article.tags,
+          authors: [SITE_NAME],
+        }
+      : { ...SHARED_OPEN_GRAPH, type: 'website', title: fullTitle, description, url },
     twitter: { ...SHARED_TWITTER, title: fullTitle, description },
   };
 };

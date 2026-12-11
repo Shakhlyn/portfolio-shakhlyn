@@ -35,3 +35,9 @@ export const WORDS_PER_MINUTE = 220;
  * leave it unset. A drafts-on build is never indexable either way.
  */
 export const SHOW_DRAFTS_ENV = 'SHOW_DRAFTS';
+
+/**
+ * The one param `/writing/[slug]` builds when there are no posts, rendering
+ * the 404 (E14 decision 7). An underscore can never be a post slug.
+ */
+export const NO_POSTS_SLUG = '_';

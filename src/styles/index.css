@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Article styles for blog posts (E14). Coloured from the tokens below, not its own palette. */
+@plugin '@tailwindcss/typography';
+
 /* Class-based dark mode. Tailwind v4's replacement for darkMode: 'class'. */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -280,4 +283,99 @@
       scroll-behavior: auto;
     }
   }
+}
+
+/*
+ * Blog post body (E14-T04). The typography plugin's `prose` sets the rhythm;
+ * this maps its colour slots onto the design tokens, so a post swaps theme with
+ * the rest of the page through the same `.dark` variables — no `prose-invert`,
+ * which would be a second palette to keep in step.
+ */
+@utility prose-portfolio {
+  --tw-prose-body: rgb(var(--fg-muted));
+  --tw-prose-headings: rgb(var(--fg));
+  --tw-prose-lead: rgb(var(--fg-muted));
+  --tw-prose-links: rgb(var(--accent));
+  --tw-prose-bold: rgb(var(--fg));
+  --tw-prose-counters: rgb(var(--fg-subtle));
+  --tw-prose-bullets: rgb(var(--border-strong));
+  --tw-prose-hr: rgb(var(--border));
+  --tw-prose-quotes: rgb(var(--fg));
+  --tw-prose-quote-borders: rgb(var(--accent));
+  --tw-prose-captions: rgb(var(--fg-subtle));
+  --tw-prose-kbd: rgb(var(--fg));
+  --tw-prose-code: rgb(var(--fg));
+  --tw-prose-th-borders: rgb(var(--border-strong));
+  --tw-prose-td-borders: rgb(var(--border));
+
+  /*
+   * The type scale stops at 600 (docs/3-style-preference.md §3.2); the plugin
+   * sets 700–800. Element selectors so this outranks the plugin's `:where()`.
+   */
+  & h1,
+  & h2,
+  & h3,
+  & h4 {
+    font-weight: 600;
+  }
+
+  /* Headings link to themselves (rehype-autolink-headings); they read as headings. */
+  & :where(h2, h3, h4) a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+  }
+
+  /*
+   * Inline code as a quiet chip, without the plugin's literal backticks — a
+   * reader copying `npm i` would otherwise get the quotes too.
+   */
+  & :where(code):not(:where(pre code)) {
+    border-radius: var(--radius-sm);
+    background-color: rgb(var(--surface-hover));
+    padding: 0.125em 0.375em;
+    font-weight: 500;
+  }
+
+  & :where(code):not(:where(pre code))::before,
+  & :where(code):not(:where(pre code))::after {
+    content: none;
+  }
+
+  /* Clear the fixed header when a heading is the target of a #link (§4). */
+  & :where(h2, h3, h4)[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Focused by script as an anchor target, like every section heading (E05). */
+  & :where(h2, h3, h4)[tabindex='-1']:focus-visible {
+    outline: none;
+  }
+
+  & :where(pre) {
+    border: 1px solid rgb(var(--border));
+    font-size: var(--text-code);
+    line-height: var(--text-code--line-height);
+  }
+}
+
+/*
+ * Shiki emits both themes' colours as CSS variables on every token
+ * (E14 decision 8); the active theme picks one set. Highlighting is done at
+ * build time, so this is the only code-colouring the browser ever runs.
+ */
+.shiki {
+  background-color: var(--shiki-light-bg);
+}
+
+.shiki span {
+  color: var(--shiki-light);
+}
+
+.dark .shiki {
+  background-color: var(--shiki-dark-bg);
+}
+
+.dark .shiki span {
+  color: var(--shiki-dark);
 }

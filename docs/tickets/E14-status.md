@@ -9,7 +9,7 @@ Last updated: **2026-12-11**
 | E14-T01 | Record the blog decisions in the source docs | ✅     | Docs only |
 | E14-T02 | Content service: Markdown posts to HTML      | ✅     | See §1    |
 | E14-T03 | The `/writing` index and its empty state     | ✅     | See §1    |
-| E14-T04 | The post page                                | ⬜     |           |
+| E14-T04 | The post page                                | ✅     | See §1    |
 | E14-T05 | A generated preview image per post           | ⬜     |           |
 | E14-T06 | RSS feed, sitemap, and feed discovery        | ⬜     |           |
 | E14-T07 | Blog in the nav once a post exists           | ⬜     |           |
@@ -37,3 +37,23 @@ production build lists the post and not the draft, and `/writing` drops its `noi
 the one-sentence empty state with a link to `/#projects`, and `noindex, nofollow`.
 Checked at 1280 light and 390 dark. The row title is an `h2` (spec said `h3`): nothing
 sits between it and the page `h1`, so `h3` would skip a level — §6.9 amended.
+
+**T04.** Against a temporary post with lists, a quote, a table, fenced TypeScript, an
+image, and in-article links (deleted before commit): `out/writing/<slug>.html` carries the
+rendered body, `og:type=article`, `article:published_time`, `article:modified_time`, one
+`article:tag` per tag, and its canonical. Checked at 1280 light and 390 dark with no page
+horizontal scroll (wide code scrolls inside its block). With zero posts the route builds
+one `_.html` holding the 404 (decision 7).
+
+Three defects found in the browser and fixed before commit:
+
+- Prose headings rendered at the plugin's 700–800, past the 600 ceiling of the type scale,
+  and at 500 where their self-link inherited the plugin's link weight.
+- Inline code showed the plugin's literal backticks.
+- **In-article `#links` broke Back.** A heading's self-link or a link to a section is raw
+  HTML, so it pushed a history entry without Next's router state; going Home and pressing
+  Back changed the URL but left the home page showing. A delegated listener
+  (`useHashLinkClicks`) now routes every plain same-page `#link` through
+  `navigateToHash`, the skip link included. `focusSection` also gives a target heading
+  `tabindex="-1"` when it has none, so focus follows the scroll instead of staying on the
+  clicked link.

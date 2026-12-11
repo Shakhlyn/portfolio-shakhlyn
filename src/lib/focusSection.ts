@@ -24,6 +24,14 @@ export const focusSection = (sectionId: string): boolean => {
 
   // Sections carry tabIndex={-1} on their heading (Section primitive, E05-T03).
   const heading = section.querySelector<HTMLElement>('h1, h2') ?? section;
+
+  // A heading inside a blog post is the target itself and has no tabindex, so
+  // focus() would do nothing and leave focus on the link that was clicked.
+  // -1 makes it focusable by script without adding a tab stop.
+  if (heading.tabIndex < 0 && !heading.hasAttribute('tabindex')) {
+    heading.setAttribute('tabindex', '-1');
+  }
+
   heading.focus({ preventScroll: true });
 
   return true;
