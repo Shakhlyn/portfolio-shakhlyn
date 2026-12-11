@@ -161,8 +161,10 @@ grep -rn "TODO(E14)" src/ docs/ public/
 route ships as prerendered HTML with its own title, description, and preview card — the
 gap E15 could only document. E19 lands before E14, which it exists to serve.
 
-**E19: 5 of 5 done.** One budget item handed to E17: home ships 237 KB of JavaScript
-gzipped against a ~200 KB target — see [E19-status.md](E19-status.md) §2.
+**E19: 5 of 5 done.** Home ships 199 KB of JavaScript gzipped against the ~200 KB target
+(an earlier 237 KB figure counted a `noModule` polyfill). A follow-up audit shrank the hero
+portrait from 1.7 MB to 21 KB and stripped its GPS metadata, and fixed the mobile sheet
+reopening itself — see [E19-status.md](E19-status.md) §2–§3.
 
 ## Phase 5
 

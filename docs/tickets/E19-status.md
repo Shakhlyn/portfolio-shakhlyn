@@ -65,19 +65,42 @@ contact copy at full opacity; with it enabled, the ten below-the-fold reveals st
 hidden and animate in. Stale comments that described Vite, `index.html`, `dist/`, or the
 SPA fallback were rewritten against the export.
 
-## 2. Open — handed to E17
+## 2. Performance — corrected, and fixed in a follow-up audit
 
-**The initial route is over budget.** Home ships **237 KB** of JavaScript gzipped across
-11 chunks, against the ~200 KB target (`AGENTS.md` §9); the SPA's entry was ~158 KB
-after E15. Most of the difference is the framework runtime (React DOM plus Next's client
-router) replacing React Router, which is a fixed cost of AD-01. Leads for E17: measure
-with `next experimental-analyze`; move client boundaries lower (the home sections are
-client components wholesale for one `m.div` each); check whether `tailwind-merge` and
-the contact form need to be in the first-load chunks. CSS is 7 KB gzipped, now a cached
-file rather than inlined.
+**The initial route is within budget.** T05 recorded 237 KB of JavaScript on `/`; that
+figure wrongly included a 38 KB `noModule` polyfill that modern browsers never download.
+Measured over module scripts only, home ships **199 KB gzipped** and `/resume` 191 KB,
+against the ~200 KB target (`AGENTS.md` §9). The audit took 4 KB off every route but home
+by keeping the project list out of the header: `Header` imported the scroll-spy ids from
+`src/data/navigation.ts`, which reads `PROJECTS`, so every project's copy rode in the
+JavaScript of every page. It now derives them from the nav items it is given.
+
+Still open for E17: the home sections are client components wholesale for one `m.div`
+each, so their markup ships as JavaScript too. A client `Reveal` wrapper around server
+sections would cut that, at the cost of restructuring five components.
 
 **LCP waits for hydration on `/`.** The hero is prerendered at Motion's hidden state
-(decision 6), so its first visible paint is after JavaScript runs — no worse than the
-SPA, which painted nothing before JavaScript, but no better. If E17's Lighthouse run
-misses the LCP target, the fix is a CSS entrance for the hero, which needs no
-JavaScript to finish.
+(decision 6), so its first visible paint is after JavaScript runs. If E17's Lighthouse run
+misses the LCP target, the fix is a CSS entrance for the hero, which needs no JavaScript.
+
+**The hero portrait was 1.7 MB, and carried GPS coordinates.** A replacement photo had
+been committed as a 1683×1766 JPEG and wired into both `srcset` entries, so every visitor
+downloaded 1.7 MB for a 64px avatar, with the phone's EXIF block — location included —
+published as-is. Re-encoded to a 256px WebP (21 KB) plus a 128px variant (6 KB), metadata
+stripped; the JPEG is no longer in the tree. It remains in git history.
+
+**The blog build did redundant work.** Every page re-read and re-parsed every post file
+(the nav counts posts on all of them), and each post's Markdown was rendered twice — for
+its metadata and for its body — through a fresh processor, so a fresh Shiki highlighter,
+each time. Sources are now read once per build worker (never cached under `yarn dev`), the
+processor is built once, and a post's render is shared through React's `cache`.
+
+## 3. Fixed after the epic
+
+**The mobile sheet reopened itself** after crossing `lg` and narrowing again, or after
+Back then Forward onto the page it was opened on (recorded as pre-existing in T03).
+`openedOnPath` was derived away but never cleared; it is now cleared during render when
+the sheet is derived closed. Verified both paths in headless Chrome.
+
+**`.gitignore`'s `export` rule** matched any path segment named `export`; it is now
+anchored to the repo root (`/export`).
