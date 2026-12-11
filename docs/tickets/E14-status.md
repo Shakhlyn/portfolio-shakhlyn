@@ -85,9 +85,9 @@ file system.
 left alone. The DEV copy carries `published: false`, `canonical_url`, `cover_image`, and
 tags reduced to what DEV accepts (`config-driven` → `configdriven`). A draft is refused.
 The script is TypeScript run by Node's built-in type stripping, so it imports `SITE_URL`
-from `src/constants/site.ts` instead of repeating the domain; that needs Node 22.18+, and
-`engines.node` moves from `>=20.9` to `>=22.18` (Node 20 reached end of life in April
-2026). It is linted but outside `yarn typecheck`, whose config does not allow `.ts`
+from `src/constants/site.ts` instead of repeating the domain; that needs Node 22.18+. The
+project now targets the current LTS, Node 26: `engines.node` is `>=26`, pinned in
+`.nvmrc`. It is linted but outside `yarn typecheck`, whose config does not allow `.ts`
 import extensions.
 
 **T09.** `docs/6-writing-guide.md` covers the workflow, the frontmatter rules, drafts,
