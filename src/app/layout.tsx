@@ -62,6 +62,14 @@ const RootLayout = ({ children }: RootLayoutProps): ReactElement => (
   // legitimately differs from the server render on <html> and nowhere else.
   <html lang="en" suppressHydrationWarning>
     <head>
+      {/*
+        Asks the Dark Reader extension to leave the site alone. The site ships
+        its own dark theme, which Dark Reader's recolouring would fight — and
+        it rewrites SVG attributes before React hydrates, which React reports
+        as a hydration mismatch on every icon. A literal tag: the Metadata API
+        drops an `other` entry with an empty value, and the tag needs none.
+      */}
+      <meta name="darkreader-lock" />
       <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       <noscript>
         <style>{NO_SCRIPT_STYLE}</style>
