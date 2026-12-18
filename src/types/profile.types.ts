@@ -1,26 +1,20 @@
-/** One encoded image: the fallback `src`, its intrinsic size, and its candidates. */
-export interface PortraitSourceType {
+/**
+ * The hero portrait: a square face crop shown as the round avatar beside the
+ * name. A crop, not the whole photo scaled down, because at avatar size a wide
+ * photo's face is too small to recognise.
+ */
+export interface PortraitType {
   src: string;
   width: number;
   height: number;
+  /** Real alt text — the person's name. Never empty for the hero portrait. */
+  alt: string;
   /**
    * Candidate set for `srcset`, widest last, each entry a `<url> <width>w` pair.
    * `src` stays the widest candidate so a browser without `srcset` support gets
    * a correct image rather than none.
    */
   srcSet?: string;
-}
-
-/**
- * The hero portrait, as two crops: `avatar` is a tight face crop shown as the
- * round byline image, the rest is a wider photo shown only when the avatar is
- * clicked. Two crops, not one image scaled, because at avatar size a wide
- * photo's face is too small to recognise.
- */
-export interface PortraitType extends PortraitSourceType {
-  /** Real alt text — the person's name. Never empty for the hero portrait. */
-  alt: string;
-  avatar: PortraitSourceType;
 }
 
 export interface SocialLinksType {

@@ -1,9 +1,6 @@
 import portraitSrc from '@/assets/portrait.webp';
-import portraitSrc480 from '@/assets/portrait-480.webp';
-import portraitSrc720 from '@/assets/portrait-720.webp';
-import portraitAvatarSrc from '@/assets/portrait-avatar.webp';
-import portraitAvatarSrc128 from '@/assets/portrait-avatar-128.webp';
-import portraitAvatarSrc192 from '@/assets/portrait-avatar-192.webp';
+import portraitSrc192 from '@/assets/portrait-192.webp';
+import portraitSrc288 from '@/assets/portrait-288.webp';
 import type { ProfileType } from '@/types/profile.types';
 
 /**
@@ -54,12 +51,10 @@ export const PROFILE: ProfileType = {
   },
   layout: 'split',
   /**
-   * The hero portrait. `avatar` is a square face crop of the supplied
-   * 1683×1766 photo (1.7 MB), shown as a 56–96px circle beside the name: 288px
-   * for 96px at 3×, plus 128 and 192 variants. The rest is a wider 4:5 crop of
-   * the same photo (800×1000 from x=565, y=320: head and shoulders), opened
-   * in a dialog when the avatar is clicked: encoded at its native 800×1000
-   * plus 480 and 720 variants, fetched only once the dialog opens.
+   * The hero avatar: a square face crop of the supplied 1683×1766 photo
+   * (1.7 MB; 620×620 from x=655, y=370), shown as an 84–144px circle beside the
+   * name. Encoded at 384px (144px at 2× needs 288; 384 covers 2.67×), plus
+   * 192 and 288 variants.
    * Re-encoding drops the original's EXIF block, which carried GPS
    * coordinates — never publish a phone photo as-is.
    *
@@ -68,16 +63,10 @@ export const PROFILE: ProfileType = {
    */
   portrait: {
     src: portraitSrc.src,
-    srcSet: `${portraitSrc480.src} 480w, ${portraitSrc720.src} 720w, ${portraitSrc.src} 800w`,
-    width: 800,
-    height: 1000,
+    srcSet: `${portraitSrc192.src} 192w, ${portraitSrc288.src} 288w, ${portraitSrc.src} 384w`,
+    width: 384,
+    height: 384,
     alt: 'Shaokh Al Mahmud Shakhlyn',
-    avatar: {
-      src: portraitAvatarSrc.src,
-      srcSet: `${portraitAvatarSrc128.src} 128w, ${portraitAvatarSrc192.src} 192w, ${portraitAvatarSrc.src} 288w`,
-      width: 288,
-      height: 288,
-    },
   },
   social: {
     email: 'mailto:shakhlyn.sh.du@gmail.com',

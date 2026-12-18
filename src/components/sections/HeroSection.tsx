@@ -4,7 +4,6 @@ import { m } from 'motion/react';
 import type { ReactElement } from 'react';
 
 import { SocialLinks } from '@/components/layout/SocialLinks';
-import { HeroPortrait } from '@/components/sections/HeroPortrait';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { STAGGER_CARDS } from '@/constants/motion';
@@ -21,10 +20,10 @@ import { useMotionVariants } from '@/hooks/useMotionVariants';
  * set at `statement` size beneath it. That sentence is the only oversized type
  * on the page; everything else stays quiet so it carries.
  *
- * **The portrait is a round avatar beside the name at every width** — 56px,
- * 64px from `md`, 96px from `lg` — and opens a larger photo in a dialog when
- * clicked (`HeroPortrait`). A full-size photo beside the statement competed
- * with it, and on phones pushed the CTAs below the fold.
+ * **The portrait is a round avatar beside the name** — 84px, 96px from `md`,
+ * 144px from `lg` — with the byline type stepped up alongside it so the two
+ * read as one unit. Large enough to recognise the face, small enough that the
+ * statement stays the dominant element and the CTAs stay above the fold.
  *
  * The h1 is still the name alone (docs/2-architecture.md §8): it is the page's
  * subject. Heading level is semantics, not size (§3.3), so a byline-sized h1
@@ -48,20 +47,34 @@ export const HeroSection = (): ReactElement => {
           initial="hidden"
           animate="visible"
         >
-          <m.div variants={fadeUp} className="flex items-center gap-4 lg:gap-5">
-            {portrait ? <HeroPortrait portrait={portrait} /> : null}
+          <m.div variants={fadeUp} className="flex items-center gap-4 md:gap-5 lg:gap-6">
+            {portrait ? (
+              <img
+                src={portrait.src}
+                srcSet={portrait.srcSet}
+                // Mirrors the size classes below, largest query first.
+                sizes="(min-width: 1024px) 144px, (min-width: 768px) 96px, 84px"
+                alt={portrait.alt}
+                width={portrait.width}
+                height={portrait.height}
+                // Above the fold: never lazy.
+                fetchPriority="high"
+                decoding="async"
+                className="size-21 shrink-0 rounded-full border border-border object-cover md:size-24 lg:size-36"
+              />
+            ) : null}
 
             <div className="min-w-0">
               <h1
                 tabIndex={-1}
-                className="text-h3 text-fg focus-visible:outline-none md:text-h3-md"
+                className="text-h2 text-fg focus-visible:outline-none md:text-h2-md"
               >
                 {PROFILE.name}
               </h1>
-              <p className="mt-0.5 text-body-sm text-fg-muted md:text-body-sm-md">
+              <p className="mt-1 text-body text-fg-muted md:text-body-lg-md">
                 {PROFILE.roleFraming}
               </p>
-              <p className="text-body-sm text-accent md:text-body-sm-md">
+              <p className="text-body text-accent md:text-body-lg-md">
                 {PROFILE.availability}
               </p>
             </div>
