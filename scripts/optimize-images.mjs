@@ -36,15 +36,17 @@ const MANIFEST = fileURLToPath(new URL('./image-manifest.json', import.meta.url)
  * intrinsic width, so `portrait-128.webp` is self-describing in a diff.
  *
  * Widths are chosen from the rendered CSS box at 2× DPR, not from round
- * numbers: the portrait is a 56–64px avatar (256px source, 128px variant), and a
- * project card is ~305–500 px across the carousel's three breakpoints. A
- * variant wider than 2× the largest box would never be selected.
+ * numbers: the hero avatar is a 56–96px circle (288px source, 128/192px
+ * variants), the enlarged portrait up to ~480px wide (960px source, 480/720px
+ * variants), and a case-study screenshot is up to ~500px. A variant wider than
+ * 2× the largest box would never be selected.
  *
  * A variant is only written when it is **smaller** than the source; upscaling
  * is never attempted, and a source narrower than the variant width is skipped.
  */
 const VARIANT_WIDTHS = {
-  'src/assets/portrait.webp': [128],
+  'src/assets/portrait.webp': [480, 720],
+  'src/assets/portrait-avatar.webp': [128, 192],
   'src/assets/projects': [640],
 };
 

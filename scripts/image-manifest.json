@@ -1,7 +1,11 @@
 {
   "public/og/portfolio-og.png": "fe85d0a0c07359f0da494b1f95d4a9cb37f39b0bed7035708d2258dc0aef71d7",
-  "src/assets/portrait.webp": "c4584b18fe735f041c083bf62b575c0f1836518f983c1722e2cddb17a5e18c96",
+  "src/assets/portrait-avatar.webp": "d29d41da0490bb26b831d0b8795ba09edfd22a208043069389bd2921779457e3",
+  "src/assets/portrait.webp": "cb62bc90ec07e20148adc137b6395d95b37de752e14dce731b8e34d3429f7258",
   "src/assets/projects/placeholder-reporting-dashboard.webp": "036b80be9a7a4d38dadbc6908915320c1e08904790fbd6a823f43d893f00ed0f",
-  "src/assets/portrait-128.webp": "4904c4fa7b293409a06132167b4e999f2ad7b52151bdc94d01e072e77c1b73ed",
+  "src/assets/portrait-avatar-128.webp": "496406991c71af827f8c3816c2b46a2484df3fce1959ba96c02ced3306b73e4a",
+  "src/assets/portrait-avatar-192.webp": "f732adda1dca0384e171d745d6a3a0dad764fa6b0657ec01b17fcf0fb0b71a27",
+  "src/assets/portrait-480.webp": "8da0b2f71ab7e154ede9c0b8b82d9b2093980d64d80746d34cae9fbb1242fcec",
+  "src/assets/portrait-720.webp": "6aba8b9272a117530170b6b28426c7c19f6eea780a40a0981b074472d3a109b4",
   "src/assets/projects/placeholder-reporting-dashboard-640.webp": "39ecc7f756cd6b1dee242eb4fd8a099bc95a8a08a8523d7a4723045a8fe52a71"
 }

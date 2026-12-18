@@ -4,6 +4,7 @@ import { m } from 'motion/react';
 import type { ReactElement } from 'react';
 
 import { SocialLinks } from '@/components/layout/SocialLinks';
+import { HeroPortrait } from '@/components/sections/HeroPortrait';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { STAGGER_CARDS } from '@/constants/motion';
@@ -16,10 +17,14 @@ import { useMotionVariants } from '@/hooks/useMotionVariants';
  * grid, while the hero needs the page's single `h1` and its own rhythm.
  *
  * **The statement is the hero, not the name.** The name, role, and availability
- * sit in a compact byline with the portrait — the way an article credits its
- * author — and the one sentence about how the author works is set at
- * `statement` size beneath it. That sentence is the only oversized type on the
- * page; everything else stays quiet so it carries.
+ * sit in a compact byline, and the one sentence about how the author works is
+ * set at `statement` size beneath it. That sentence is the only oversized type
+ * on the page; everything else stays quiet so it carries.
+ *
+ * **The portrait is a round avatar beside the name at every width** — 56px,
+ * 64px from `md`, 96px from `lg` — and opens a larger photo in a dialog when
+ * clicked (`HeroPortrait`). A full-size photo beside the statement competed
+ * with it, and on phones pushed the CTAs below the fold.
  *
  * The h1 is still the name alone (docs/2-architecture.md §8): it is the page's
  * subject. Heading level is semantics, not size (§3.3), so a byline-sized h1
@@ -43,25 +48,10 @@ export const HeroSection = (): ReactElement => {
           initial="hidden"
           animate="visible"
         >
-          <m.div variants={fadeUp} className="flex items-center gap-4">
-            {portrait ? (
-              <img
-                src={portrait.src}
-                srcSet={portrait.srcSet}
-                // Rendered at 56–64px; the 400w candidate covers 3× DPR.
-                sizes="64px"
-                alt={portrait.alt}
-                width={portrait.width}
-                height={portrait.height}
-                // Above the fold: never lazy. `object-top` keeps the face in a
-                // square crop of the 3:4 source.
-                fetchPriority="high"
-                decoding="async"
-                className="size-14 shrink-0 rounded-full border border-border object-cover object-top md:size-16"
-              />
-            ) : null}
+          <m.div variants={fadeUp} className="flex items-center gap-4 lg:gap-5">
+            {portrait ? <HeroPortrait portrait={portrait} /> : null}
 
-            <div>
+            <div className="min-w-0">
               <h1
                 tabIndex={-1}
                 className="text-h3 text-fg focus-visible:outline-none md:text-h3-md"

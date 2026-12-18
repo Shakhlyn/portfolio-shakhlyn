@@ -1,5 +1,9 @@
 import portraitSrc from '@/assets/portrait.webp';
-import portraitSrc128 from '@/assets/portrait-128.webp';
+import portraitSrc480 from '@/assets/portrait-480.webp';
+import portraitSrc720 from '@/assets/portrait-720.webp';
+import portraitAvatarSrc from '@/assets/portrait-avatar.webp';
+import portraitAvatarSrc128 from '@/assets/portrait-avatar-128.webp';
+import portraitAvatarSrc192 from '@/assets/portrait-avatar-192.webp';
 import type { ProfileType } from '@/types/profile.types';
 
 /**
@@ -15,9 +19,8 @@ import type { ProfileType } from '@/types/profile.types';
  * The employer is **not** named in this file either. The Currently panel names
  * it once, with a placement and dates attached (RV-T02).
  *
- * `layout` is the hero switch (docs/4-interaction-design.md §5.1). Set to 'split'
- * now that a portrait exists; 'stacked' drops the image and the column with it,
- * and the slot reserves its space either way.
+ * `layout` is the hero switch (docs/4-interaction-design.md §5.1). 'split'
+ * renders the portrait beside the name; 'stacked' drops it.
  */
 export const PROFILE: ProfileType = {
   name: 'Shaokh Al Mahmud Shakhlyn',
@@ -53,22 +56,30 @@ export const PROFILE: ProfileType = {
   },
   layout: 'split',
   /**
-   * The hero byline's round avatar, rendered at 56–64px. Encoded from the
-   * supplied 1683×1766 photo (1.7 MB) down to 256px wide for a 3× display
-   * (21 KB) plus a 128px variant (6 KB) that most screens pick. Re-encoding
-   * also drops the original's EXIF block, which carried GPS coordinates —
-   * never publish a phone photo as-is. `object-top` in the hero keeps the face
-   * in the square crop.
+   * The hero portrait. `avatar` is a square face crop of the supplied
+   * 1683×1766 photo (1.7 MB), shown as a 56–96px circle beside the name: 288px
+   * for 96px at 3×, plus 128 and 192 variants. The rest is a wider 4:5 crop of
+   * the same photo (800×1000 from x=565, y=320: head and shoulders), opened
+   * in a dialog when the avatar is clicked: encoded at its native 800×1000
+   * plus 480 and 720 variants, fetched only once the dialog opens.
+   * Re-encoding drops the original's EXIF block, which carried GPS
+   * coordinates — never publish a phone photo as-is.
    *
    * The original is not committed any more; recover it from git history
    * (`git log -- src/assets/portrait.jpg`) to re-crop.
    */
   portrait: {
     src: portraitSrc.src,
-    srcSet: `${portraitSrc128.src} 128w, ${portraitSrc.src} 256w`,
-    width: 256,
-    height: 269,
+    srcSet: `${portraitSrc480.src} 480w, ${portraitSrc720.src} 720w, ${portraitSrc.src} 800w`,
+    width: 800,
+    height: 1000,
     alt: 'Shaokh Al Mahmud Shakhlyn',
+    avatar: {
+      src: portraitAvatarSrc.src,
+      srcSet: `${portraitAvatarSrc128.src} 128w, ${portraitAvatarSrc192.src} 192w, ${portraitAvatarSrc.src} 288w`,
+      width: 288,
+      height: 288,
+    },
   },
   social: {
     email: 'mailto:shakhlyn.sh.du@gmail.com',
