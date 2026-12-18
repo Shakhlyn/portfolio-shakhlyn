@@ -89,6 +89,27 @@ export const PROJECTS: readonly ProjectType[] = [
   //   Personal projects
 
   {
+    id: 'linux-setup-tooling',
+    slug: 'linux-setup-tooling',
+    title: 'Developer Tooling & Automation',
+    summary:
+      'A modular Linux setup system of ~19 distro-aware scripts, plus supporting CLI utilities for local workflows.',
+    category: 'personal',
+    problem:
+      'Setting up a new Linux machine meant repeating the same install steps by hand, and the steps differ between Debian-based distros and Fedora. Re-running a half-finished setup script usually made things worse rather than better.',
+    role: 'Sole author.',
+    approach:
+      'Built a modular setup system of roughly 19 scripts with distro-aware installers for Debian-based distros and Fedora, using idempotent operations so a re-run is safe, and explicit failure handling so a broken step stops rather than silently continuing. Added CLI utilities for local workflows, including a PDF-to-audio conversion pipeline and media download/extraction tooling.',
+    stack: ['Bash', 'Python', 'Linux'],
+    // TODO(content): INVENTED FIGURE — "~10 minutes", "a half-day". The ~19
+    // scripts, the idempotency, and the two distro families are real.
+    outcome:
+      'A new machine is provisioned in about 10 minutes by running the scripts rather than in a half-day of following a checklist, and a re-run is safe by design.',
+    tags: ['Bash', 'Python', 'Linux'],
+    githubUrl: 'https://github.com/Shakhlyn/linux-setup-script',
+    caseStudySlug: 'linux-setup-tooling',
+  },
+  {
     id: 'meal-management-system',
     slug: 'meal-management-system',
     title: 'Meal Management System',
@@ -118,27 +139,6 @@ export const PROJECTS: readonly ProjectType[] = [
     tags: ['React', 'TypeScript', 'Express', 'MongoDB', 'JWT'],
     caseStudySlug: 'meal-management-system',
     // TODO(content): add githubUrl once the repository is public.
-  },
-  {
-    id: 'linux-setup-tooling',
-    slug: 'linux-setup-tooling',
-    title: 'Developer Tooling & Automation',
-    summary:
-      'A modular Linux setup system of ~19 distro-aware scripts, plus supporting CLI utilities for local workflows.',
-    category: 'personal',
-    problem:
-      'Setting up a new Linux machine meant repeating the same install steps by hand, and the steps differ between Debian-based distros and Fedora. Re-running a half-finished setup script usually made things worse rather than better.',
-    role: 'Sole author.',
-    approach:
-      'Built a modular setup system of roughly 19 scripts with distro-aware installers for Debian-based distros and Fedora, using idempotent operations so a re-run is safe, and explicit failure handling so a broken step stops rather than silently continuing. Added CLI utilities for local workflows, including a PDF-to-audio conversion pipeline and media download/extraction tooling.',
-    stack: ['Bash', 'Python', 'Linux'],
-    // TODO(content): INVENTED FIGURE — "~10 minutes", "a half-day". The ~19
-    // scripts, the idempotency, and the two distro families are real.
-    outcome:
-      'A new machine is provisioned in about 10 minutes by running the scripts rather than in a half-day of following a checklist, and a re-run is safe by design.',
-    tags: ['Bash', 'Python', 'Linux'],
-    githubUrl: 'https://github.com/Shakhlyn/linux-setup-script',
-    caseStudySlug: 'linux-setup-tooling',
   },
 ];
 
