@@ -85,12 +85,6 @@ export const HeroSection = (): ReactElement => {
               </Button>
             </div>
 
-            {PROFILE.stack.length > 0 ? (
-              <p className="mt-6 text-body-sm text-fg-subtle md:text-body-sm-md">
-                Works in {PROFILE.stack.join(', ')}
-              </p>
-            ) : null}
-
             {/* Below `sm` only, where the social rail is hidden. A CSS
                 breakpoint, not a useMediaQuery branch — these links must not
                 wait on hydration. */}

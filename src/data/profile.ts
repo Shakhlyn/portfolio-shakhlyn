@@ -32,8 +32,6 @@ export const PROFILE: ProfileType = {
    * claim.
    */
   availability: 'Open to full-stack roles',
-  // CV-true. Order is the order a recruiter scans for.
-  stack: ['TypeScript', 'React', 'Python', 'FastAPI', 'PostgreSQL', 'MongoDB'],
   /*
    * One sentence, and deliberately about *how* rather than *where*: the
    * Currently panel one screen below carries the employer, the placement, the
