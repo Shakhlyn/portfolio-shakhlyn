@@ -14,9 +14,9 @@ interface UseMotionVariantsResult {
   pageTransition: Variants;
   staggerContainer: (staggerChildren?: number) => Variants;
   /**
-   * True when the visitor prefers reduced motion. Exposed for the two cases the
-   * variants cannot cover: carousel scroll behaviour (animation 9) and the form
-   * spinner (animation 11).
+   * True when the visitor prefers reduced motion. Exposed for the cases the
+   * variants cannot cover: inline transitions (the mobile menu, the social
+   * rail tiles) and the form spinner (animation 11).
    */
   reducedMotion: boolean;
 }
