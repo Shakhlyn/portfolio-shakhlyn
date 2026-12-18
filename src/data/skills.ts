@@ -48,6 +48,6 @@ export const SKILL_GROUPS: readonly SkillGroupType[] = [
   {
     id: 'tools & infrastructure',
     label: 'Tools & Infrastructure',
-    skills: ['Git', 'Linux', 'Vim', 'Keycloak', 'Vite', 'npm', 'Postman'],
+    skills: ['Git', 'Linux', 'Keycloak', 'Vim motions'],
   },
 ];
