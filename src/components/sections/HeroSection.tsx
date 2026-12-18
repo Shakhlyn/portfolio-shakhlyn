@@ -7,9 +7,11 @@ import { SocialLinks } from '@/components/layout/SocialLinks';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { STAGGER_CARDS } from '@/constants/motion';
+import { SCREEN_SECTION } from '@/constants/styles';
 import { CONTACT_ANCHOR, RESUME_ROUTE } from '@/data/navigation';
 import { PROFILE } from '@/data/profile';
 import { useMotionVariants } from '@/hooks/useMotionVariants';
+import { cn } from '@/lib/cn';
 
 /**
  * The hero. Not the `Section` primitive: that renders an `h2` and the section
@@ -29,8 +31,9 @@ import { useMotionVariants } from '@/hooks/useMotionVariants';
  * subject. Heading level is semantics, not size (§3.3), so a byline-sized h1
  * under a larger paragraph is correct.
  *
- * Load-bearing for navigation: `id="home"` (scroll spy), `scroll-mt-20` (fixed
- * header), and `tabIndex={-1}` on the h1 (`focusSection`).
+ * Load-bearing for navigation: `id="home"` (scroll spy) and `tabIndex={-1}` on
+ * the h1 (`focusSection`). Like every home section it is one screen and a snap
+ * point (`SCREEN_SECTION`).
  *
  * Motion is the page's one orchestrated entrance: byline, statement, then
  * actions, staggered once on load. Sections below reveal plainly.
@@ -40,7 +43,7 @@ export const HeroSection = (): ReactElement => {
   const portrait = PROFILE.layout === 'split' ? PROFILE.portrait : undefined;
 
   return (
-    <section id="home" className="scroll-mt-20 pt-16 pb-6 md:pt-28 md:pb-10">
+    <section id="home" className={cn(SCREEN_SECTION, 'py-10')}>
       <Container>
         <m.div
           variants={staggerContainer(STAGGER_CARDS)}

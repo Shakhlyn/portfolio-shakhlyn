@@ -243,17 +243,38 @@
   }
 
   /*
-   * Smooth anchor scrolling, with scroll-padding so a hash resolved natively by
-   * the browser (before any JS runs) still clears the fixed h-16 header.
-   */
-  /*
-   * No scroll-padding-top here. Every anchor target carries scroll-mt-20
-   * (docs/4-interaction-design.md §4), which the browser honours for native
-   * hash resolution and for scrollIntoView alike. Setting scroll-padding as
-   * well stacks with it and lands every anchor 160px down instead of 80px.
+   * Smooth anchor scrolling. Anchor targets outside the home page carry
+   * scroll-mt-20 to clear the fixed h-16 header.
    */
   html {
     scroll-behavior: smooth;
+  }
+
+  /*
+   * The home page is a stack of full screens that the page settles onto one at
+   * a time (docs/4-interaction-design.md §4, decision 27). Scoped with :has()
+   * to a page that opts in with `data-scroll-snap`, so no other route snaps.
+   *
+   * scroll-padding-top places every snap position and every anchor jump just
+   * below the fixed h-16 header; snapped sections therefore carry no scroll-mt
+   * of their own, which would stack with it.
+   *
+   * The snapping itself is conditional. Under reduced motion it is off. On a
+   * viewport under 600px tall — a short laptop, or any screen zoomed far enough
+   * — it is off too: sections stop fitting, and mandatory snapping on content
+   * taller than the screen is what makes full-page sites feel like a trap.
+   * A section taller than the screen on a larger viewport (Contact on a phone)
+   * still scrolls freely within itself; browsers do not snap inside an
+   * oversized snap area.
+   */
+  html:has([data-scroll-snap]) {
+    scroll-padding-top: 4rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-height: 37.5rem) {
+    html:has([data-scroll-snap]) {
+      scroll-snap-type: y mandatory;
+    }
   }
 
   /*

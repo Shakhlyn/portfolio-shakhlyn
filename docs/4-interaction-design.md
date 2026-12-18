@@ -216,10 +216,30 @@ A direct external hit on `https://site/#contact` must behave identically.
 ### Anchor scrolling
 
 - `scroll-behavior: smooth` on `html`, disabled under `prefers-reduced-motion`.
-- Every anchor target carries `scroll-mt-20` (80px) so the fixed header never covers
-  the heading it just scrolled to.
+- Anchor targets clear the fixed header: on the home page through `scroll-padding-top:
+4rem` on `html` (see _Full-screen sections_ below), elsewhere through `scroll-mt-20`.
 - Nav clicks update the URL hash, so positions are shareable and Back walks through
   visited sections.
+
+### Full-screen sections (decision 27)
+
+The home page is a stack of screens: hero, Currently, one screen per project, Skills,
+Contact. Each is at least one viewport tall minus the header (`SCREEN_SECTION`), content
+centred, and the page settles onto them one at a time with native CSS scroll snapping
+(`scroll-snap-type: y mandatory`, `scroll-snap-stop: always`). The footer is a `snap-end`
+point so the page can still reach it.
+
+This is snapping, not scroll-jacking: no script intercepts a wheel, key, or touch, and
+the browser's own scrolling, keyboard paging, and find-in-page keep working. The limits
+that keep it from trapping anyone:
+
+- **Off under `prefers-reduced-motion`.**
+- **Off below 600px of viewport height** — a short laptop, or any screen zoomed far
+  enough that sections stop fitting.
+- **A section taller than the screen** (Contact on a phone) scrolls freely within
+  itself; browsers do not snap inside an oversized snap area.
+- **Home page only**, opted in with `data-scroll-snap`; case studies, the resume, and
+  the blog scroll normally.
 
 ### Focus management on anchor navigation
 
@@ -245,7 +265,7 @@ Only two, both cheap:
    outlier against three other statements and is corrected here.
 2. Scroll spy (§3).
 
-No parallax, no pinned sections, no scroll progress bar, and no element whose _size_
+No parallax, no pinned sections (snap points are not pins: nothing is held in place while the page moves), no scroll progress bar, and no element whose _size_
 changes with scroll position — content must never reflow mid-scroll, because that is what
 destroys CLS.
 
@@ -817,6 +837,7 @@ All four documents now describe the same flow.
 | 24  | The hero `h1`'s two-step type scale wrapped a 25-character name                                                  | **One fluid `--text-display-name` token, sized for the `split` layout's `lg` text column (RV-T03/RV-T04).** That column is the binding case, not the smallest phone: it narrows to 624px at exactly the width a two-step scale jumps to its largest step. Tuned for the widest face in the `system-ui` stack — the stack resolves per platform, and RV-T03's estimate against a narrower face wrapped at 1024px in the wild. `--text-display` and `--text-display-md` are untouched; the 404 glyph still uses them                                                                                                                                                                                 | `3-style-preference.md` §3.2, §6.2 · `docs/tickets/RV-tickets.md` RV-T03, RV-T04                                                  |
 | 25  | The Currently panel rendered one date range against two organisations                                            | **Employer and placement each carry their own range, rendered beside themselves (RV-T05).** The employer's sits in the `h3` as a mono `body-sm` span, the placement's on the line below. A range on an unlabelled line of its own is attributed to whatever is nearest — the failure mode that let a seven-month backdating read as correct. Field renamed, not supplemented, so the fix is compile-checked                                                                                                                                                                                                                                                                                        | `3-style-preference.md` §6.3 · this doc §5.2 · `docs/tickets/RV-tickets.md` RV-T05                                                |
 | 26  | Row 10 left project titles inert once the carousel cards became list rows                                        | **The title links to the case study; buttons move under the text at every width.** Row 10 avoided a title link so nothing nested inside a clickable card; rows are not clickable, so a linked `h4` nests nothing, and a title is what a reader clicks. The named buttons stay — touch has no hover to reveal the title link, and they are the only route to GitHub and Live. Off to the right they sat ~270px from their copy on desktop.                                                                                                                                                                                                                                                          | `src/components/sections/ProjectRow.tsx`                                                                                          |
+| 27  | The home page read as one long document; the owner asked for one section per screen, gliding between them        | **Full-screen sections with native CSS scroll snapping (§4).** One screen per section, and one per project so Projects fits; Contact goes two-column from `lg`. Mandatory snapping, but off under reduced motion, below 600px of viewport height, and inside any section taller than the screen, so zoom and short laptops are never trapped. Native snapping rather than a JS scroll library: no dependency, and keyboard, find-in-page and assistive tech keep the browser's own scrolling.                                                                                                                                                                                                      | §4 · `src/styles/index.css` · `src/constants/styles.ts` `SCREEN_SECTION`                                                          |
 
 Four further inconsistencies were found and fixed while propagating:
 

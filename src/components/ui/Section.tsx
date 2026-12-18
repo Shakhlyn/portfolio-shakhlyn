@@ -1,6 +1,7 @@
 import type { ReactElement, ReactNode } from 'react';
 
 import { Container } from '@/components/ui/Container';
+import { SCREEN_SECTION } from '@/constants/styles';
 import { cn } from '@/lib/cn';
 
 interface SectionProps {
@@ -25,7 +26,9 @@ interface SectionProps {
  * The heading is sticky inside its column on `lg`, so on a long section (the
  * project list) the reader keeps the label in view while scanning rows.
  *
- * `scroll-mt-20` (80px) keeps an anchored jump clear of the fixed h-16 header.
+ * **Each section is one screen** (`SCREEN_SECTION`): a viewport tall, content
+ * centred, and a snap point. The header offset comes from `scroll-padding-top`
+ * on the page (src/styles/index.css), not a per-section scroll margin.
  *
  * Section renders its own Container; callers must not wrap children in a second
  * one.
@@ -40,7 +43,7 @@ export const Section = ({
   <section
     id={id}
     aria-labelledby={`${id}-heading`}
-    className={cn('scroll-mt-20 py-10 md:py-14', className)}
+    className={cn(SCREEN_SECTION, 'py-10 md:py-14', className)}
   >
     <Container>
       {/* The rule lives here, not on Container: Container's box includes its

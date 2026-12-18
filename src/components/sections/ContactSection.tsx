@@ -36,38 +36,44 @@ export const ContactSection = (): ReactElement => {
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT_ONCE}
-        className="max-w-content"
+        // Two columns from lg so the section fits one screen: who to reach and
+        // how on the left, the form on the right. Stacked below lg.
+        className="grid gap-14 lg:grid-cols-2 lg:gap-12"
       >
-        <p className="text-body-lg text-fg md:text-body-lg-md">
-          {CURRENT_ROLE.availability}
-        </p>
+        <div>
+          <p className="text-body-lg text-fg md:text-body-lg-md">
+            {CURRENT_ROLE.availability}
+          </p>
 
-        <p className="mt-3 text-body text-fg-muted md:text-body-md">
-          {CONTACT.directDescription}
-        </p>
+          <p className="mt-3 text-body text-fg-muted md:text-body-md">
+            {CONTACT.directDescription}
+          </p>
 
-        {/*
+          {/*
           The address as real, selectable characters — not an icon, not a label
           reading "Email me". A recruiter must be able to drag-select and copy
           it; the anchor is a convenience on top (5-epic-list.md E13).
         */}
-        <a
-          href={`mailto:${CONTACT_EMAIL}`}
-          className={cn(
-            'mt-4 inline-block text-h3 break-all md:text-h3-md',
-            TEXT_LINK,
-            FOCUS_RING,
-          )}
-        >
-          {CONTACT_EMAIL}
-        </a>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className={cn(
+              'mt-4 inline-block text-h3 break-all md:text-h3-md',
+              TEXT_LINK,
+              FOCUS_RING,
+            )}
+          >
+            {CONTACT_EMAIL}
+          </a>
 
-        <SocialLinks className="mt-5" />
+          <SocialLinks className="mt-5" />
+        </div>
 
-        <h3 className="mt-14 text-h3 text-fg md:text-h3-md">{CONTACT.formHeading}</h3>
+        <div>
+          <h3 className="text-h3 text-fg md:text-h3-md">{CONTACT.formHeading}</h3>
 
-        <div className="mt-6">
-          <ContactForm />
+          <div className="mt-6">
+            <ContactForm />
+          </div>
         </div>
       </m.div>
     </Section>

@@ -20,7 +20,9 @@ import { PROFILE } from '@/data/profile';
  * below `sm`, and the hero and contact rows are home-page only.
  */
 export const Footer = (): ReactElement => (
-  <footer className="border-t border-border py-12">
+  // `snap-end`: on the home page the last snap point would otherwise be
+  // Contact's top, and the page would snap back up before the footer showed.
+  <footer className="snap-end border-t border-border py-12">
     <Container className="flex flex-col items-center gap-4 md:flex-row md:justify-between">
       <p className="text-body-sm text-fg-subtle">
         {PROFILE.name} · {new Date().getFullYear()}

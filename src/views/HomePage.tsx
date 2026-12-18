@@ -15,7 +15,9 @@ import { SkillsSection } from '@/components/sections/SkillsSection';
  * or the scroll-spy indicator appears to jump backwards as the page scrolls.
  */
 export const HomePage = (): ReactElement => (
-  <>
+  // `data-scroll-snap` opts this page into full-screen snapping
+  // (src/styles/index.css); `contents` keeps the wrapper out of layout.
+  <div data-scroll-snap className="contents">
     <HeroSection />
 
     <CurrentRoleSection />
@@ -27,5 +29,5 @@ export const HomePage = (): ReactElement => (
     <SkillsSection />
 
     <ContactSection />
-  </>
+  </div>
 );

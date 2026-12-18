@@ -50,7 +50,7 @@ export const ProjectRow = ({ project }: ProjectRowProps): ReactElement => {
   return (
     <article>
       <div className="max-w-content">
-        <h4 className="text-h3 text-fg md:text-h3-md">
+        <h4 className="text-h2 text-fg md:text-h2-md">
           {project.caseStudySlug ? (
             <AppLink
               href={`/projects/${project.slug}`}
@@ -63,9 +63,11 @@ export const ProjectRow = ({ project }: ProjectRowProps): ReactElement => {
           )}
         </h4>
 
-        <p className="mt-2 text-body text-fg-muted md:text-body-md">{project.summary}</p>
+        <p className="mt-3 text-body-lg text-fg-muted md:text-body-lg-md">
+          {project.summary}
+        </p>
 
-        <p className="mt-3 text-body text-fg md:text-body-md">{project.outcome}</p>
+        <p className="mt-4 text-body-lg text-fg md:text-body-lg-md">{project.outcome}</p>
 
         {project.tags.length > 0 ? (
           <p className="mt-3 text-body-sm text-fg-subtle md:text-body-sm-md">
