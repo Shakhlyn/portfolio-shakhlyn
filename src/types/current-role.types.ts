@@ -1,3 +1,12 @@
+export interface CurrentProjectType {
+  /** Slug of the project in `PROJECTS`, which supplies the title. */
+  slug: string;
+  /** The author's part in it: a sentence or two naming the actual work. */
+  role: string;
+  /** Human-readable range of the author's own work on it. */
+  dateRange: string;
+}
+
 export interface CurrentRoleType {
   role: string;
   /**
@@ -22,7 +31,7 @@ export interface CurrentRoleType {
   /** What the placement was, in the past tense. */
   clientSummary: string;
   /**
-   * One present-tense sentence of what the role currently involves
+   * One present-tense line that introduces the project list
    * (docs/3-style-preference.md §6.3).
    */
   summary: string;
@@ -31,13 +40,11 @@ export interface CurrentRoleType {
   /** The one sentence naming the roles being targeted. Rendered with an accent rule. */
   availability: string;
   /**
-   * Slugs of the projects **in progress now**, resolved against
-   * `PROJECTS` at render.
+   * The projects **in progress now**, resolved against `PROJECTS` at render.
    *
-   * Not "the professional projects": earlier work for the same employer is
-   * finished, and naming it under a present-tense heading would file completed
-   * work as ongoing. Deriving this from `category` would do exactly that, which
-   * is why it is an explicit list.
+   * Not "the professional projects": naming finished work under a present-tense
+   * heading would file it as ongoing. Deriving this from `category` would do
+   * exactly that, which is why it is an explicit list.
    */
-  projectSlugs: readonly string[];
+  projects: readonly CurrentProjectType[];
 }

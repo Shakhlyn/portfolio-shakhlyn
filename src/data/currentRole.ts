@@ -5,7 +5,8 @@ import type { CurrentRoleType } from '@/types/current-role.types';
  * answers where the author is now and whether they are available — not what
  * they have built, which is what Projects is for.
  *
- * **Everything here is author-confirmed and carries no figures.** The four
+ * **Everything here is author-confirmed.** The outlet count comes from
+ * `docs/showcase/`. The four
  * invented-figure placeholders that used to live in this file were deleted with
  * the scope bullets that held them (RV-T01), and none was replaced: every claim
  * they made is already made, with real detail, by `projects.ts`.
@@ -26,8 +27,7 @@ export const CURRENT_ROLE: CurrentRoleType = {
   yannaClientDateRange: 'Oct 2024 — Sept 2026',
   clientSummary:
     'Worked inside the telecom product team with engineers, technical leads, BAs, product managers, UX designers, and QA across Asia, Europe, and North America. I built and owned two large modules, and fixed bugs across others I inherited.',
-  summary:
-    'Since October 2026 I have been working mainly on the backend: as sole developer of a human-rights news scraper, and as a backend developer maintaining both services of a multi-tenant Hajj and Umrah platform.',
+  summary: 'I have been working on two projects, mainly on the backend:',
   stack: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker'],
   availability:
     'I am looking for full-stack engineering roles where I can own features end to end and work close to the people deciding what gets built.',
@@ -35,5 +35,16 @@ export const CURRENT_ROLE: CurrentRoleType = {
    * Work in progress now. Finished projects are deliberately absent: naming
    * them under "Currently" would present completed work as ongoing.
    */
-  projectSlugs: ['avn-news-scraper', 'hajj-umrah-platform'],
+  projects: [
+    {
+      slug: 'avn-news-scraper',
+      role: 'Sole developer of an async pipeline that scans 211 news outlets daily, classifies human-rights reports, and serves them to reviewers through a REST API.',
+      dateRange: 'Oct 2026 — Present',
+    },
+    {
+      slug: 'hajj-umrah-platform',
+      role: 'Backend developer on a multi-tenant Hajj and Umrah platform. I build its core service, maintain the government-portal sync, and manage the production Linux VM that hosts both services and PostgreSQL.',
+      dateRange: 'Oct 2026 — Present',
+    },
+  ],
 };

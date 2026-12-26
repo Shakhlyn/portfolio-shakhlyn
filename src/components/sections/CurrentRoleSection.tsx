@@ -1,25 +1,21 @@
 'use client';
 
 import { m } from 'motion/react';
-import { Fragment, type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 
-import { AppLink } from '@/components/ui/AppLink';
 import { Section } from '@/components/ui/Section';
 import { VIEWPORT_ONCE } from '@/constants/motion';
-import { FOCUS_RING, TEXT_LINK } from '@/constants/styles';
 import { CURRENT_ROLE } from '@/data/currentRole';
 import { PROJECTS } from '@/data/projects';
 import { useMotionVariants } from '@/hooks/useMotionVariants';
-import { cn } from '@/lib/cn';
 
 /**
  * Resolved once at module scope: `PROJECTS` and `CURRENT_ROLE` are both module
- * constants. Unresolvable slugs are dropped rather than rendered — a link to a
- * missing project is a dead internal link (`1-prd.md` §5).
+ * constants. Unresolvable slugs are dropped rather than rendered without a title.
  */
-const CURRENT_PROJECTS = CURRENT_ROLE.projectSlugs.flatMap((slug) => {
-  const project = PROJECTS.find((candidate) => candidate.slug === slug);
-  return project ? [project] : [];
+const CURRENT_PROJECTS = CURRENT_ROLE.projects.flatMap((entry) => {
+  const project = PROJECTS.find((candidate) => candidate.slug === entry.slug);
+  return project ? [{ ...entry, title: project.title }] : [];
 });
 
 /** Tabular figures so the two date ranges line up digit for digit. */
@@ -35,8 +31,9 @@ const DATE_CLASSES =
  * Availability is no longer repeated here. The hero byline states it and the
  * contact section carries the full sentence, at the point the reader acts.
  *
- * The project names are text links in a sentence rather than buttons: they are
- * references inside the copy, not the section's primary action.
+ * Each project in progress is an entry with its own dates, so a visitor sees
+ * what the author is working on now without reading a paragraph.
+ * Titles are plain text: the links to the case studies are in Projects, next.
  */
 export const CurrentRoleSection = (): ReactElement => {
   const { fadeUp } = useMotionVariants();
@@ -60,31 +57,27 @@ export const CurrentRoleSection = (): ReactElement => {
           {CURRENT_ROLE.summary}
         </p>
 
+        {CURRENT_PROJECTS.length > 0 ? (
+          <ul className="mt-4 space-y-4">
+            {CURRENT_PROJECTS.map((project) => (
+              <li key={project.slug}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h4 className="text-body font-semibold text-fg md:text-body-md">
+                    {project.title}
+                  </h4>
+                  <p className={DATE_CLASSES}>{project.dateRange}</p>
+                </div>
+                <p className="mt-1 text-body text-fg-muted md:text-body-md">
+                  {project.role}
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
         {CURRENT_ROLE.stack.length > 0 ? (
           <p className="mt-4 text-body-sm text-fg-subtle md:text-body-sm-md">
             {CURRENT_ROLE.stack.join(', ')}
-          </p>
-        ) : null}
-
-        {CURRENT_PROJECTS.length > 0 ? (
-          <p className="mt-5 text-body text-fg md:text-body-md">
-            What I am working on:{' '}
-            {CURRENT_PROJECTS.map((project, index) => (
-              <Fragment key={project.id}>
-                {index === 0
-                  ? null
-                  : index === CURRENT_PROJECTS.length - 1
-                    ? ' and '
-                    : ', '}
-                <AppLink
-                  href={`/projects/${project.slug}`}
-                  className={cn(TEXT_LINK, FOCUS_RING)}
-                >
-                  {project.title}
-                </AppLink>
-              </Fragment>
-            ))}
-            .
           </p>
         ) : null}
 

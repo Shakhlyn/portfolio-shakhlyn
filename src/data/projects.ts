@@ -32,13 +32,13 @@ export const PROJECTS: readonly ProjectType[] = [
   {
     id: 'avn-news-scraper',
     slug: 'avn-news-scraper',
-    title: 'AVN News Scraper',
+    title: 'All Victims & Veterans Network',
     summary:
-      'An async pipeline that reads 211 Bangladeshi news outlets every day and surfaces reports of human-rights violations for human review.',
+      'An async news scraper that reads 211 Bangladeshi outlets every day and surfaces reports of human-rights violations for human review.',
     category: 'professional',
     problem:
-      'AVN documents human-rights violations in Bangladesh. The evidence often appears first in the news, but it is spread across national dailies, TV sites, and more than 160 regional outlets, in Bangla, English, or both. A missed story can mean a missed record, and the system had to read widely without overloading the sites it depends on.',
-    role: 'Sole developer of the scraper and API.',
+      'The All Victims & Veterans Network (AVN) documents human-rights violations in Bangladesh. The evidence often appears first in the news, but it is spread across national dailies, TV sites, and more than 160 regional outlets, in Bangla, English, or both. A missed story can mean a missed record, and the system had to read widely without overloading the sites it depends on.',
+    role: 'Software engineer for AVN, and sole developer of the news scraper and API.',
     approach:
       'Built one FastAPI service that holds the API, the nightly scheduler, and the scraping engine on a single async event loop, with PostgreSQL for articles, reviews, and scraper state. It reads new articles in full and keeps those matching one of eight categories, such as enforced disappearance or custodial death. I chose keyword rules over machine learning because they are easy to explain, correct, and test. The software suggests; people decide.',
     stack: [
@@ -61,13 +61,13 @@ export const PROJECTS: readonly ProjectType[] = [
   {
     id: 'hajj-umrah-platform',
     slug: 'hajj-umrah-platform',
-    title: 'Hajj & Umrah Management Platform',
+    title: 'Amin Travels & Tours',
     summary:
-      'A multi-tenant B2B platform that manages pilgrims, travel services, and payments across many agencies, in step with the government’s registration portal.',
+      'A multi-tenant B2B platform for Hajj and Umrah that manages pilgrims, travel services, and payments across many agencies, in step with the government’s registration portal.',
     category: 'professional',
     problem:
-      'The government portal holds the official registrations; the agency holds everything else: packages, hotels, flights, payments, and documents. Staff often take a payment before the pilgrim appears on the portal, so the two sets of records have to be joined later without mixing up people or money.',
-    role: 'Backend developer on a team project, now maintaining both backend services: the core API and the portal sync service. Teammates had built the original versions of both before I joined.',
+      'Running a Hajj season means working with two sets of records. The government portal holds the official registrations; the agency holds everything else: packages, hotels, flights, payments, and documents. Staff often take a payment before the pilgrim appears on the portal, so the two sets of records have to be joined later without mixing up people or money.',
+    role: 'Backend developer on the team building the platform for Amin Travels & Tours, now maintaining both backend services: the core API and the portal sync service. Teammates had built the original versions of both before I joined.',
     approach:
       'On the core API, I built agency billing, vouchers, seat and room allotments, vendor and partner features, and the pilgrim portal, along with the role model, file access rules, and audit log. On the sync service, I rebuilt the portal login and added complete list fetching, record matching, and payment linking. I also maintain the production Linux VM that hosts both services and the database.',
     stack: [

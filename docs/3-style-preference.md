@@ -603,10 +603,11 @@ detail, and a claim repeated across three sections reads worse than one made onc
 In this order:
 
 1. Role title and employer as `h3`, with the **employer's** date range beside it.
-2. **One** sentence of current scope in `fg-muted`, at `max-w-content`. Not a bullet list.
-3. The stack in active use, as plain text.
-4. A sentence linking to the projects in progress. Titles and paths come from `PROJECTS`;
-   an unresolvable slug renders nothing rather than a dead link.
+2. One line in `fg-muted` introducing the projects.
+3. The projects in progress, each with its name as plain text, **its own** date range,
+   and the author's role. No links: the case studies are linked from Projects. Titles
+   come from `PROJECTS`; an unresolvable slug renders nothing.
+4. The stack in active use, as plain text.
 5. After a rule, the finished placement as a smaller `h3` with **its own** date range and
    a past-tense summary. The Yaana placement ended in September 2026.
 
