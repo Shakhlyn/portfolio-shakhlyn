@@ -11,8 +11,8 @@ import type { ProjectCategory, ProjectType } from '@/types/project.types';
  * Link policy: only links that genuinely exist are present. Client work has no
  * public repository or demo, so `githubUrl` and `liveUrl` are omitted rather
  * than pointed at a placeholder — an empty or dead link is worse than no button
- * (docs/2-architecture.md §11). Every project carries a `caseStudySlug`, so
- * each row has one real destination.
+ * (docs/2-architecture.md §11). A project carries a `caseStudySlug` only
+ * when it has enough material for a case study; without one its row is text.
  *
  * TODO(content): real screenshots. No entry has an `image` yet, so the case
  * study hero renders with no image frame at all — no grey placeholder box
@@ -147,6 +147,33 @@ export const PROJECTS: readonly ProjectType[] = [
       'Shipped as the product’s API and auth layer — 40+ endpoints serving at a p95 under 150ms, with five roles enforced consistently on both sides.',
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'Keycloak'],
     caseStudySlug: 'bhoganti-web-app',
+  },
+
+  {
+    id: 'birth-death-registration',
+    slug: 'birth-death-registration',
+    title: 'Birth and Death Registration Information System',
+    summary:
+      'A registration system for births and deaths, and my first project at Penta, from March to July 2024.',
+    category: 'professional',
+    problem:
+      'Registering a birth or death runs through multi-step forms and ends in an official document that has to be ready to print.',
+    role: 'Software engineer, on-site in Dhaka, March to July 2024.',
+    approach:
+      'Built the frontend workflows with React, TypeScript, RTK Query, and Tailwind CSS, with Yup for validation. Developed a separate Node.js service that uses Puppeteer to render the official documents as PDFs.',
+    stack: [
+      'React',
+      'TypeScript',
+      'RTK Query',
+      'Tailwind CSS',
+      'Yup',
+      'Node.js',
+      'Puppeteer',
+    ],
+    outcome:
+      'Built the frontend workflows for its multi-step registration forms, and a Node.js service that renders official registration documents as print-ready PDFs.',
+    tags: ['React', 'TypeScript', 'RTK Query', 'Node.js', 'Puppeteer'],
+    // No caseStudySlug: there is not enough written material for a case study yet.
   },
 
   //   Personal projects

@@ -43,7 +43,7 @@ export const CURRENT_ROLE: CurrentRoleType = {
     },
     {
       slug: 'hajj-umrah-platform',
-      role: 'Backend developer on a multi-tenant Hajj and Umrah platform. I build its core service, maintain the government-portal sync, and manage the production Linux VM that hosts both services and PostgreSQL.',
+      role: 'Backend developer on a multi-tenant platform. I own features end to end: I work out the requirements with stakeholders, then plan, build, and ship new features across the core service, while improving its business logic, security, and performance. I also maintain the government-portal sync and manage the Linux VM that hosts it all.',
       dateRange: 'Oct 2026 — Present',
     },
   ],
