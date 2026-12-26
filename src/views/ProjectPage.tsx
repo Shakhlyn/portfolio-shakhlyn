@@ -6,6 +6,7 @@ import { ProjectHero } from '@/components/sections/ProjectHero';
 import { ProjectLinks } from '@/components/sections/ProjectLinks';
 import { ProjectNextSteps } from '@/components/sections/ProjectNextSteps';
 import { Container } from '@/components/ui/Container';
+import { getCaseStudyDetail } from '@/data/caseStudyDetails';
 import type { ProjectType } from '@/types/project.types';
 
 interface ProjectPageProps {
@@ -26,7 +27,7 @@ export const ProjectPage = ({ project }: ProjectPageProps): ReactElement => (
       <ProjectBackLink />
       <ProjectHero project={project} />
     </div>
-    <ProjectCaseStudy project={project} />
+    <ProjectCaseStudy project={project} detail={getCaseStudyDetail(project.slug)} />
     <ProjectLinks project={project} />
     <ProjectNextSteps project={project} />
   </Container>

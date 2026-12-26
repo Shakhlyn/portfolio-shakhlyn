@@ -600,33 +600,18 @@ else answers where a scanner will find them: where the author is now, and whethe
 are available. It carries **no achievement claims** — Projects makes those, with more
 detail, and a claim repeated across three sections reads worse than one made once.
 
-A single level-1 card, in this order:
+In this order:
 
-1. Role title, employer, and the **employer's** date range as `h3` — employer in
-   `fg-muted` after a `·`, then the range after a second `·` as a `fg-subtle` mono
-   `body-sm` span. The range is inside the heading but not at heading size, so it wraps
-   under the employer at 320px rather than making the `h3` three lines tall.
-2. The placement and the **placement's** date range on one `fg-subtle` mono line.
-
-   Each range sits beside its own organisation. The employer and the client are two
-   facts and are never collapsed into one — and neither are their tenures. Employment
-   starts before the placement does, so a single shared range would either backdate the
-   placement or truncate the tenure, and a range rendered beside the wrong organisation
-   states a date that is simply false.
-
-3. **One** present-tense sentence of current scope in `fg-muted`, at `max-w-content`.
-   Not a bullet list.
-4. A `Badge` row of the stack in active use.
-5. A `border-t border-border` divider with `pt-6`.
-6. The availability line: `fg`, `border-l-2 border-accent`, `pl-4`. This is the
-   treatment §6.5 used to specify for the About closing line, moved here with the
-   sentence.
-7. A mono `eyebrow` label and a `flex-wrap` row of `secondary` `sm` buttons linking to
-   the projects built at the current placement. Titles and paths come from `PROJECTS`;
+1. Role title and employer as `h3`, with the **employer's** date range beside it.
+2. **One** sentence of current scope in `fg-muted`, at `max-w-content`. Not a bullet list.
+3. The stack in active use, as plain text.
+4. A sentence linking to the projects in progress. Titles and paths come from `PROJECTS`;
    an unresolvable slug renders nothing rather than a dead link.
+5. After a rule, the finished placement as a smaller `h3` with **its own** date range and
+   a past-tense summary. The Yaana placement ended in September 2026.
 
-Rows 6 and 7 render only when their data is present — an accent rule beside nothing, or
-a label above an empty row, reads as a rendering bug.
+Each range sits beside its own organisation. The employer and the client are two facts and
+are never collapsed into one, and neither are their tenures.
 
 **No eyebrow on the section itself.** `Section`'s eyebrow is optional, and an optional
 prop is an opt-in, not a default. Eyebrows are wayfinding for scannable, repeated sets —
@@ -840,6 +825,10 @@ retained heading would resolve to an apology on the majority of project pages. A
 that introduces nothing is worse than an outline that varies: the visitor pays attention
 to it and gets nothing back. Architecture §8's heading plan lists the maximum set of
 project-page headings, not a guarantee that all five appear on every project.
+
+**A project with longer material gets optional sections, never a different order.** From
+`src/data/caseStudyDetails.ts`: key figures above Problem, How it works and Challenges
+after Approach, and Current limits after Outcome. Projects without an entry are unchanged.
 
 **The page has a way in and a way out.** A muted "All projects" link to `/#projects` sits
 above the `h1` — a visitor from a shared link has no history to go back to. After Links, a

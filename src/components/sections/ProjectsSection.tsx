@@ -23,7 +23,7 @@ const GROUP_LABEL_CLASSES = 'border-t-2 border-fg pt-4 text-h3 text-fg md:text-h
  * One `h2`, one `h3` per group, one `h4` per project.
  *
  * **One project per screen** (docs/4-interaction-design.md §4, decision 27):
- * five projects as rows were ~2000px. `PagedSection` pins the title and owns
+ * as rows, the list ran to thousands of pixels. `PagedSection` pins the title and owns
  * the screens; this component only decides what goes on each.
  *
  * **The group is on every screen.** Each project screen opens with a heavy rule

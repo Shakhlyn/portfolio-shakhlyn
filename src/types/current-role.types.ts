@@ -3,22 +3,24 @@ export interface CurrentRoleType {
   /**
    * The **employer**. Not the client — see `client`. Keeping the two apart is
    * the reason this is not a single "organisation" field: collapsing them
-   * either drops the client the work actually happens at, or implies the client
+   * either drops the client the work happened at, or implies the client
    * employs the author (docs/tickets/RV-tickets.md § RV-T01).
    */
   company: string;
-  /** The current **placement** — the client team the author is embedded with. */
+  /** The most recent, finished **placement** — the client team the author was embedded with. */
   client: string;
   /**
    * Human-readable range at the **employer**, e.g. "Jan 2024 — Present".
    *
-   * Separate from `clientDateRange` because the two genuinely differ: employment
+   * Separate from `yannaClientDateRange` because the two genuinely differ: employment
    * starts before the placement does, and rendering one range against both
    * organisations either backdates the placement or truncates the tenure.
    */
   companyDateRange: string;
   /** Human-readable range at the **placement**. Starts on or after `companyDateRange`. */
-  clientDateRange: string;
+  yannaClientDateRange: string;
+  /** What the placement was, in the past tense. */
+  clientSummary: string;
   /**
    * One present-tense sentence of what the role currently involves
    * (docs/3-style-preference.md §6.3).
@@ -29,7 +31,7 @@ export interface CurrentRoleType {
   /** The one sentence naming the roles being targeted. Rendered with an accent rule. */
   availability: string;
   /**
-   * Slugs of the projects built at the **current placement**, resolved against
+   * Slugs of the projects **in progress now**, resolved against
    * `PROJECTS` at render.
    *
    * Not "the professional projects": earlier work for the same employer is

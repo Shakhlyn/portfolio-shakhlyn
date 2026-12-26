@@ -14,27 +14,26 @@ import type { CurrentRoleType } from '@/types/current-role.types';
  * across `src/` is the E18 deploy gate, and a mention in a comment would report
  * this file as still carrying one.
  *
- * `company` is the employer and `client` is the placement. They are two facts —
- * Penta employs the author, Yaana is the team the current work happens with.
+ * `company` is the employer and `client` is the last placement. They are two
+ * facts: Penta employs the author, and the Yaana placement ended in September
+ * 2026, so it is written in the past tense under its own dates.
  */
 export const CURRENT_ROLE: CurrentRoleType = {
   role: 'Software Engineer',
   company: 'Penta Global Limited',
   client: 'Yaana Solutions',
   companyDateRange: 'Mar 2024 — Present',
-  clientDateRange: 'Oct 2024 — Present',
+  yannaClientDateRange: 'Oct 2024 — Sept 2026',
+  clientSummary:
+    'Worked inside the telecom product team with engineers, technical leads, BAs, product managers, UX designers, and QA across Asia, Europe, and North America. I built and owned two large modules, and fixed bugs across others I inherited.',
   summary:
-    "Embedded with Yaana Solutions' telecom product team, collaborating with engineers, technical leads, BAs, product managers, UX designers, and QA across Asia, Europe, and North America. I built two large modules and still own both — shipping customer-requested features and improvements to them — while fixing bugs across modules I inherited from others.",
-  stack: ['TypeScript', 'React', 'jQuery', 'Python', 'Django', 'Jinja', 'SCSS'],
+    'Since October 2026 I have been working mainly on the backend: as sole developer of a human-rights news scraper, and as a backend developer maintaining both services of a multi-tenant Hajj and Umrah platform.',
+  stack: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker'],
   availability:
     'I am looking for full-stack engineering roles where I can own features end to end and work close to the people deciding what gets built.',
   /**
-   * The two modules built at the Yaana placement and still owned.
-   *
-   * `bhoganti-web-app` is deliberately absent. It is earlier Penta work,
-   * finished before the embedding began — naming it under "Currently" would
-   * present completed work as ongoing. It keeps its card in Projects, which is
-   * where finished work belongs. Do not "fix" this omission.
+   * Work in progress now. Finished projects are deliberately absent: naming
+   * them under "Currently" would present completed work as ongoing.
    */
-  projectSlugs: ['deal-summary-comparison', 'data-slicing'],
+  projectSlugs: ['avn-news-scraper', 'hajj-umrah-platform'],
 };

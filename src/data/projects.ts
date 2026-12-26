@@ -1,7 +1,9 @@
 import type { ProjectCategory, ProjectType } from '@/types/project.types';
 
 /**
- * Five real projects from the CV — three professional, two personal.
+ * Real projects: professional work first, then personal. The two October 2026
+ * entries come from the author's write-ups in `docs/showcase/`; the rest from
+ * the CV. Longer case study material lives in `caseStudyDetails.ts`.
  *
  * Ordered by relevance to full-stack roles — array order is render order, there
  * is no sort at render time.
@@ -27,6 +29,67 @@ import type { ProjectCategory, ProjectType } from '@/types/project.types';
  * The marker is a hard deploy gate in `5-epic-list.md` E18.
  */
 export const PROJECTS: readonly ProjectType[] = [
+  {
+    id: 'avn-news-scraper',
+    slug: 'avn-news-scraper',
+    title: 'AVN News Scraper',
+    summary:
+      'An async pipeline that reads 211 Bangladeshi news outlets every day and surfaces reports of human-rights violations for human review.',
+    category: 'professional',
+    problem:
+      'AVN documents human-rights violations in Bangladesh. The evidence often appears first in the news, but it is spread across national dailies, TV sites, and more than 160 regional outlets, in Bangla, English, or both. A missed story can mean a missed record, and the system had to read widely without overloading the sites it depends on.',
+    role: 'Sole developer of the scraper and API.',
+    approach:
+      'Built one FastAPI service that holds the API, the nightly scheduler, and the scraping engine on a single async event loop, with PostgreSQL for articles, reviews, and scraper state. It reads new articles in full and keeps those matching one of eight categories, such as enforced disappearance or custodial death. I chose keyword rules over machine learning because they are easy to explain, correct, and test. The software suggests; people decide.',
+    stack: [
+      'Python',
+      'asyncio',
+      'FastAPI',
+      'PostgreSQL',
+      'httpx',
+      'trafilatura',
+      'selectolax',
+      'Docker',
+      'pytest',
+      'Claude Code',
+    ],
+    outcome:
+      'Processed about 43,000 downloads in one test run with memory flat at about 1.4 GB. Another full test drew only 16 block responses in 11,565 requests.',
+    tags: ['Python', 'asyncio', 'FastAPI', 'PostgreSQL', 'Docker'],
+    caseStudySlug: 'avn-news-scraper',
+  },
+  {
+    id: 'hajj-umrah-platform',
+    slug: 'hajj-umrah-platform',
+    title: 'Hajj & Umrah Management Platform',
+    summary:
+      'A multi-tenant B2B platform that manages pilgrims, travel services, and payments across many agencies, in step with the government’s registration portal.',
+    category: 'professional',
+    problem:
+      'The government portal holds the official registrations; the agency holds everything else: packages, hotels, flights, payments, and documents. Staff often take a payment before the pilgrim appears on the portal, so the two sets of records have to be joined later without mixing up people or money.',
+    role: 'Backend developer on a team project, now maintaining both backend services: the core API and the portal sync service. Teammates had built the original versions of both before I joined.',
+    approach:
+      'On the core API, I built agency billing, vouchers, seat and room allotments, vendor and partner features, and the pilgrim portal, along with the role model, file access rules, and audit log. On the sync service, I rebuilt the portal login and added complete list fetching, record matching, and payment linking. I also maintain the production Linux VM that hosts both services and the database.',
+    stack: [
+      'Python',
+      'FastAPI',
+      'PostgreSQL',
+      'SQLAlchemy',
+      'Pydantic',
+      'Alembic',
+      'JWT',
+      'pandas',
+      'Beautiful Soup',
+      'Cloudflare R2',
+      'Docker',
+      'Linux',
+      'GitHub Actions',
+    ],
+    outcome:
+      'Restored the portal sync after its login changed, with every list matching the portal’s own total. Payments attach only to a single matching pilgrim, and seats and rooms can’t be allotted twice.',
+    tags: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker'],
+    caseStudySlug: 'hajj-umrah-platform',
+  },
   {
     id: 'deal-summary-comparison',
     slug: 'deal-summary-comparison',

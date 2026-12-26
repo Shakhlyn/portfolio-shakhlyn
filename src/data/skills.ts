@@ -1,16 +1,14 @@
 import type { SkillGroupType } from '@/types/skill.types';
 
 /**
- * Sourced from the CV. Every entry is backed by the experience or projects
+ * Sourced from the CV and the write-ups in `docs/showcase/`. Every entry is backed by the experience or projects
  * described there — 1-prd.md §3 requires skills reflect actual experience with
  * no overclaiming, because a hiring manager who probes an overclaimed skill in
  * an interview has learned something worse than a shorter list.
  *
- * NOTE — the AI/LLM group from 1-prd.md §3 is deliberately absent. There is no
- * AI or LLM work on the CV, so there is nothing honest to put in it. See the
- * positioning note in docs/tickets/E04-status.md: either that experience needs
- * adding here once it exists, or the PRD's "full-stack and AI engineering"
- * framing needs revisiting.
+ * NOTE — "AI-assisted development" covers how the AVN scraper was built. It is
+ * not the AI/LLM group from 1-prd.md §3, which stays absent until there is
+ * shipped AI or LLM work to back it.
  *
  * Deliberately absent everywhere: any proficiency, level, or rating field.
  */
@@ -38,16 +36,29 @@ export const SKILL_GROUPS: readonly SkillGroupType[] = [
   {
     id: 'backend',
     label: 'Backend',
-    skills: ['FastAPI', 'Express.js', 'Node.js', 'Jinja'],
+    skills: [
+      'FastAPI',
+      'asyncio',
+      'SQLAlchemy',
+      'pytest',
+      'Express.js',
+      'Node.js',
+      'Jinja',
+    ],
   },
   {
     id: 'data',
     label: 'Data',
-    skills: ['PostgreSQL', 'MongoDB'],
+    skills: ['PostgreSQL', 'Alembic', 'MongoDB', 'Web scraping'],
   },
   {
     id: 'tools & infrastructure',
     label: 'Tools & Infrastructure',
-    skills: ['Git', 'Linux', 'Keycloak', 'Vim motions'],
+    skills: ['Git', 'Linux', 'Docker', 'GitHub Actions', 'Keycloak', 'Vim motions'],
+  },
+  {
+    id: 'ai-assisted-development',
+    label: 'AI-assisted development',
+    skills: ['Claude Code', 'Spec-driven development', 'Context engineering'],
   },
 ];
