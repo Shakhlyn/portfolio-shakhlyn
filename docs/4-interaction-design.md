@@ -229,6 +229,11 @@ centred, and the page settles onto them one at a time with native CSS scroll sna
 (`scroll-snap-type: y mandatory`, `scroll-snap-stop: always`). The footer is a `snap-end`
 point so the page can still reach it.
 
+A section that needs more than one screen uses `PagedSection` instead of `Section`;
+Projects is the only one today. From `lg`, its title is pinned in the left column while
+its screens move past in the right (decision 28). Those screens start at a shared offset
+rather than centring, so the title lines up with every one of them.
+
 This is snapping, not scroll-jacking: no script intercepts a wheel, key, or touch, and
 the browser's own scrolling, keyboard paging, and find-in-page keep working. The limits
 that keep it from trapping anyone:
@@ -265,7 +270,7 @@ Only two, both cheap:
    outlier against three other statements and is corrected here.
 2. Scroll spy (§3).
 
-No parallax, no pinned sections (snap points are not pins: nothing is held in place while the page moves), no scroll progress bar, and no element whose _size_
+No parallax, no scroll-driven pinning (the one thing held in place is a multi-screen section's title, with CSS `position: sticky`), no scroll progress bar, and no element whose _size_
 changes with scroll position — content must never reflow mid-scroll, because that is what
 destroys CLS.
 
@@ -838,6 +843,7 @@ All four documents now describe the same flow.
 | 25  | The Currently panel rendered one date range against two organisations                                            | **Employer and placement each carry their own range, rendered beside themselves (RV-T05).** The employer's sits in the `h3` as a mono `body-sm` span, the placement's on the line below. A range on an unlabelled line of its own is attributed to whatever is nearest — the failure mode that let a seven-month backdating read as correct. Field renamed, not supplemented, so the fix is compile-checked                                                                                                                                                                                                                                                                                        | `3-style-preference.md` §6.3 · this doc §5.2 · `docs/tickets/RV-tickets.md` RV-T05                                                |
 | 26  | Row 10 left project titles inert once the carousel cards became list rows                                        | **The title links to the case study; buttons move under the text at every width.** Row 10 avoided a title link so nothing nested inside a clickable card; rows are not clickable, so a linked `h4` nests nothing, and a title is what a reader clicks. The named buttons stay — touch has no hover to reveal the title link, and they are the only route to GitHub and Live. Off to the right they sat ~270px from their copy on desktop.                                                                                                                                                                                                                                                          | `src/components/sections/ProjectRow.tsx`                                                                                          |
 | 27  | The home page read as one long document; the owner asked for one section per screen, gliding between them        | **Full-screen sections with native CSS scroll snapping (§4).** One screen per section, and one per project so Projects fits; Contact goes two-column from `lg`. Mandatory snapping, but off under reduced motion, below 600px of viewport height, and inside any section taller than the screen, so zoom and short laptops are never trapped. Native snapping rather than a JS scroll library: no dependency, and keyboard, find-in-page and assistive tech keep the browser's own scrolling.                                                                                                                                                                                                      | §4 · `src/styles/index.css` · `src/constants/styles.ts` `SCREEN_SECTION`                                                          |
+| 28  | One screen per project repeated the "Projects" title on each, so it scrolled away and back with every project    | **One title, pinned from `lg` with `position: sticky`; only the screens move.** A rule for every multi-screen section, built once as `PagedSection`. The sticky box is a full screen tall, so it leaves together with the last screen. Screens are top-aligned at a shared offset instead of centred. Below `lg` the layout is one column and each screen keeps a small title line.                                                                                                                                                                                                                                                                                                                | §4 · `src/components/ui/PagedSection.tsx`                                                                                         |
 
 Four further inconsistencies were found and fixed while propagating:
 

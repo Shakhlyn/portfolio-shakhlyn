@@ -23,12 +23,13 @@ interface SectionProps {
  * every paragraph. Below `lg` it stacks. The rule above each section is the
  * only separator — sections are not boxed.
  *
- * The heading is sticky inside its column on `lg`, so on a long section (the
- * project list) the reader keeps the label in view while scanning rows.
+ * The heading is sticky inside its column on `lg`, so if the content outgrows
+ * the screen the reader keeps the label in view.
  *
  * **Each section is one screen** (`SCREEN_SECTION`): a viewport tall, content
  * centred, and a snap point. The header offset comes from `scroll-padding-top`
- * on the page (src/styles/index.css), not a per-section scroll margin.
+ * on the page (src/styles/index.css), not a per-section scroll margin. Content
+ * that needs several screens belongs in `PagedSection`, which pins the title.
  *
  * Section renders its own Container; callers must not wrap children in a second
  * one.

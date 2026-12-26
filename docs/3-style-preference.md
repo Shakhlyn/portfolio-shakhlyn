@@ -450,6 +450,9 @@ from §4.2, an optional mono `eyebrow` label in `accent`, an `h2` title, and an
 optional `fg-muted` description. `scroll-mt-20` so anchored jumps clear the sticky
 header.
 
+Content that needs several screens uses `PagedSection` (`id`, `title`, `screens`), which
+pins the title while the screens scroll (`4-interaction-design.md` §4, decision 28).
+
 ### 5.5 IconLink / SocialLinks
 
 40×40px `rounded-full` hit area, 20px icon, `text-fg-muted` → `text-fg` on hover,
