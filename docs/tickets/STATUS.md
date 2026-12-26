@@ -303,16 +303,15 @@ placeholder with a hard removal gate: every marker must be replaced with a real
 figure or have its clause deleted before E18 deploys. A bullet with no number is
 honest; a bullet with an invented one fails in the interview it was meant to win.
 
-| Item                  | State today                                        | Needed by | Launch blocker? |
-| --------------------- | -------------------------------------------------- | --------- | --------------- |
-| **Invented metrics**  | 11 placeholder figures, each marked in `src/data/` | E09–E11   | **Yes — hard**  |
-| Resume PDF            | Real 2-page PDF from your CV, stamped **"Draft"**  | E12       | **Yes**         |
-| OG image              | 1200×630, generated from the design tokens         | E15       | **Yes**         |
-| `SITE_URL`            | `https://shakhlyn.dev` — a guess, not registered   | E15, E18  | **Yes**         |
-| About copy            | 3 draft paragraphs, CV facts, my wording           | E11       | **Yes — voice** |
-| Portrait photograph   | **Done** — 720×960 WebP, cropped 3:4, `split` live | —         | No              |
-| Project screenshots   | Absent; cards omit the frame cleanly               | E10       | No              |
-| Meal Mgmt `githubUrl` | Absent; button does not render                     | E10       | No              |
+| Item                 | State today                                        | Needed by | Launch blocker? |
+| -------------------- | -------------------------------------------------- | --------- | --------------- |
+| **Invented metrics** | 11 placeholder figures, each marked in `src/data/` | E09–E11   | **Yes — hard**  |
+| Resume PDF           | Real 2-page PDF from your CV, stamped **"Draft"**  | E12       | **Yes**         |
+| OG image             | 1200×630, generated from the design tokens         | E15       | **Yes**         |
+| `SITE_URL`           | `https://shakhlyn.dev` — a guess, not registered   | E15, E18  | **Yes**         |
+| About copy           | 3 draft paragraphs, CV facts, my wording           | E11       | **Yes — voice** |
+| Portrait photograph  | **Done** — 720×960 WebP, cropped 3:4, `split` live | —         | No              |
+| Project screenshots  | Absent; cards omit the frame cleanly               | E10       | No              |
 
 ## Open decision — positioning
 

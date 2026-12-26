@@ -774,7 +774,7 @@ consecutive headings. A jump _down_ by more than one (`h2` → `h4`) is the fail
 returning from `h4` to `h2` is not.
 
 Run it against a **production build** (`yarn preview`), not the dev server, and on each of
-`/`, `/projects/data-slicing`, `/projects/meal-management-system` (which has no `liveUrl`
+`/`, `/projects/data-slicing` (which has no `liveUrl`
 and so may omit the `Links` `h2` — §8 says that variance is intended, not a defect),
 `/resume`, `/writing`, `/writing/some-slug`, and `/nope`.
 

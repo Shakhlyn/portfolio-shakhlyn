@@ -19,11 +19,15 @@ export const dynamicParams = false;
  * Runs at build time, which makes this the slug gate E15 could not place:
  * a duplicate or malformed slug now fails `yarn build` instead of rendering a
  * case study that quietly 404s.
+ *
+ * Only projects with a `caseStudySlug` get a page; the rest live in their row.
  */
 export const generateStaticParams = (): { slug: string }[] => {
   assertValidProjectSlugs(PROJECTS);
 
-  return PROJECTS.map((project) => ({ slug: project.slug }));
+  return PROJECTS.filter((project) => project.caseStudySlug).map((project) => ({
+    slug: project.slug,
+  }));
 };
 
 export const generateMetadata = async ({

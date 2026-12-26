@@ -1,4 +1,8 @@
-import type { ProjectCategory, ProjectType } from '@/types/project.types';
+import type {
+  ProjectCategory,
+  ProjectPlatformType,
+  ProjectType,
+} from '@/types/project.types';
 
 /**
  * Real projects: professional work first, then personal. The two October 2026
@@ -97,6 +101,7 @@ export const PROJECTS: readonly ProjectType[] = [
     summary:
       'The telecom platform’s first deal summary and comparison view, collapsing data previously spread across multiple tabs into one screen.',
     category: 'professional',
+    platformId: 'neustring',
     problem:
       'Deal data was spread across multiple tabs, and comparing two deals meant opening them side by side on two screens and reading them against each other by hand. The work was slow, error-prone, and impossible to do at volume.',
     role: 'Primary frontend contact, owning delivery from requirements clarification through release — the direct interface to BA, product, UX, and QA on feature behaviour, technical decisions, and defect resolution.',
@@ -115,6 +120,7 @@ export const PROJECTS: readonly ProjectType[] = [
     summary:
       'A config-driven form validation engine and a set of create/edit workflows for a telecom data platform.',
     category: 'professional',
+    platformId: 'neustring',
     problem:
       'Form validation was being rewritten per form, and the product needed create/edit workflows complex enough — conditional fields, dynamic multi-row inputs, uploads — that duplicating validation logic each time would not hold.',
     role: 'Frontend engineer, owning the validation engine and the create/edit workflows built on it.',
@@ -141,12 +147,10 @@ export const PROJECTS: readonly ProjectType[] = [
     approach:
       'Built REST APIs with FastAPI and PostgreSQL, defining schemas and request/response models. Implemented Keycloak-based authentication and role-based authorization across backend endpoints and the React client, so permissions were enforced server-side rather than merely hidden in the UI.',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Keycloak', 'React'],
-    // TODO(content): INVENTED FIGURE — "40+ endpoints", "p95 under 150ms",
-    // "five roles". Shipping as the API and auth layer is real.
     outcome:
-      'Shipped as the product’s API and auth layer — 40+ endpoints serving at a p95 under 150ms, with five roles enforced consistently on both sides.',
+      'Shipped as the product’s API and auth layer, with roles enforced consistently on both sides.',
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'Keycloak'],
-    caseStudySlug: 'bhoganti-web-app',
+    // No caseStudySlug: the author wants this one kept to its row.
   },
 
   {
@@ -199,38 +203,18 @@ export const PROJECTS: readonly ProjectType[] = [
     githubUrl: 'https://github.com/Shakhlyn/linux-setup-script',
     caseStudySlug: 'linux-setup-tooling',
   },
+];
+
+const PROJECT_PLATFORMS: readonly ProjectPlatformType[] = [
   {
-    id: 'meal-management-system',
-    slug: 'meal-management-system',
-    title: 'Meal Management System',
-    summary:
-      'Full-stack meal booking system with day-wise scheduling, server-side cancellation cutoffs, and an automated nightly booking cycle.',
-    category: 'personal',
-    problem:
-      'Meal booking needed day-wise scheduling with a hard cancellation cutoff. Enforcing the cutoff in the UI alone would have left it trivially bypassable, and the daily reset was manual work nobody should be doing.',
-    role: 'Sole engineer — full stack, from schema to UI.',
-    approach:
-      'Built the booking flow with React, TypeScript, and RTK Query against an Express and MongoDB backend, with JWT authentication and bcrypt-hashed credentials. Cancellation cutoffs are enforced server-side. A scheduled job automates the nightly cycle, locking submissions past the cutoff and resetting the dashboard for the next day.',
-    stack: [
-      'React',
-      'TypeScript',
-      'RTK Query',
-      'Tailwind CSS',
-      'Node.js',
-      'Express',
-      'MongoDB',
-      'Mongoose',
-      'JWT',
-    ],
-    // TODO(content): INVENTED FIGURE — "~250 bookings a week", "six months",
-    // "zero missed resets". The unattended cycle and server-side cutoff are real.
-    outcome:
-      'The nightly cycle has run unattended for six months across roughly 250 bookings a week with zero missed resets, and the cutoff cannot be bypassed from the client because it is enforced on the server.',
-    tags: ['React', 'TypeScript', 'Express', 'MongoDB', 'JWT'],
-    caseStudySlug: 'meal-management-system',
-    // TODO(content): add githubUrl once the repository is public.
+    id: 'neustring',
+    name: 'Neustring',
+    summary: 'Yaana Solutions’ telecom platform, where I built two large modules.',
   },
 ];
+
+export const getProjectPlatform = (id: string): ProjectPlatformType | undefined =>
+  PROJECT_PLATFORMS.find((platform) => platform.id === id);
 
 export const getProjectsByCategory = (category: ProjectCategory): ProjectType[] =>
   PROJECTS.filter((project) => project.category === category);

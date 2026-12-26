@@ -168,7 +168,6 @@ It flips to a pass in E14, when `getPublishedPosts()` returns a real post and th
                                h2 About · h2 Skills
                                h2 Contact · h3 Or reach me directly
 /projects/data-slicing         h1 Data Slicing · h2 Problem, Approach, Stack, Outcome
-/projects/meal-management-system  h1 Meal Management System · h2 Problem, Approach, Stack, Outcome
                                (no `Links` h2 — it has neither URL; §8 says that variance is intended)
 /resume                        h1 Resume            (viewer: aria-label="Resume preview", 0 headings)
 /writing                       h1 Writing           TODO(E14) — a stub, not coverage of a real page

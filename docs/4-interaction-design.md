@@ -223,8 +223,8 @@ A direct external hit on `https://site/#contact` must behave identically.
 
 ### Full-screen sections (decision 27)
 
-The home page is a stack of screens: hero, Currently, one screen per project, Skills,
-Contact. Each is at least one viewport tall minus the header (`SCREEN_SECTION`), content
+The home page is a stack of screens: hero, Currently, one screen per project (modules of
+one platform share a screen), Skills, Contact. Each is at least one viewport tall minus the header (`SCREEN_SECTION`), content
 centred, and the page settles onto them one at a time with native CSS scroll snapping
 (`scroll-snap-type: y mandatory`, `scroll-snap-stop: always`). The footer is a `snap-end`
 point so the page can still reach it.

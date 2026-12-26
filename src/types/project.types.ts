@@ -16,6 +16,13 @@ export interface ProjectImageType {
   srcSet?: string;
 }
 
+/** A product that several projects are modules of. */
+export interface ProjectPlatformType {
+  id: string;
+  name: string;
+  summary: string;
+}
+
 export interface ProjectType {
   /** Stable identity. Slugs are validated against this, never derived at runtime. */
   id: string;
@@ -24,6 +31,8 @@ export interface ProjectType {
   title: string;
   summary: string;
   category: ProjectCategory;
+  /** Set when this is a module of a larger platform; its modules share a screen. */
+  platformId?: string;
   problem: string;
   /** The candidate's own role on the project (1-prd.md §6). */
   role: string;

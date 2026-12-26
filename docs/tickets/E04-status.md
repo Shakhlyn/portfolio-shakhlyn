@@ -17,13 +17,13 @@ Legend in [STATUS.md](STATUS.md).
 
 All sourced from the CV. Nothing invented.
 
-| File                | Content                                                                                                               |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `profile.ts`        | Shaokh Al Mahmud Shakhlyn · Software Engineer · Dhaka · Penta Global Limited · email, LinkedIn, GitHub                |
-| `currentRole.ts`    | Penta Global Limited, Mar 2024 – Present, 4 scope lines, 8 stack items                                                |
-| `projects.ts`       | Deal Summary & Comparison · Data Slicing · Bhoganti Web App · Meal Management System · Developer Tooling & Automation |
-| `skills.ts`         | Languages · Frontend · Backend · Data · Infrastructure · Practices                                                    |
-| `constants/site.ts` | Real page title and meta description                                                                                  |
+| File                | Content                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------ |
+| `profile.ts`        | Shaokh Al Mahmud Shakhlyn · Software Engineer · Dhaka · Penta Global Limited · email, LinkedIn, GitHub |
+| `currentRole.ts`    | Penta Global Limited, Mar 2024 – Present, 4 scope lines, 8 stack items                                 |
+| `projects.ts`       | Deal Summary & Comparison · Data Slicing · Bhoganti Web App · Developer Tooling & Automation           |
+| `skills.ts`         | Languages · Frontend · Backend · Data · Infrastructure · Practices                                     |
+| `constants/site.ts` | Real page title and meta description                                                                   |
 
 ## Positioning mismatch — needs your decision
 
@@ -71,13 +71,12 @@ Five markers, none blocking Phase 2:
 grep -rn "TODO(content)" src/
 ```
 
-| Marker                                | Effect if left                                  | Launch blocker? |
-| ------------------------------------- | ----------------------------------------------- | --------------- |
-| `resume.ts` — draft PDF               | Recruiters download a draft-stamped resume      | **Yes**         |
-| `site.ts` — `SITE_URL` guess          | Link previews fetch a domain that may not exist | **Yes**         |
-| `about.ts` — draft voice              | Bio reads as written-about-you, not by you      | **Yes**         |
-| `projects.ts` — screenshots           | Cards omit the image frame; layout is text-only | No              |
-| `projects.ts` — Meal Mgmt `githubUrl` | GitHub button does not render on that card      | No              |
+| Marker                       | Effect if left                                  | Launch blocker? |
+| ---------------------------- | ----------------------------------------------- | --------------- |
+| `resume.ts` — draft PDF      | Recruiters download a draft-stamped resume      | **Yes**         |
+| `site.ts` — `SITE_URL` guess | Link previews fetch a domain that may not exist | **Yes**         |
+| `about.ts` — draft voice     | Bio reads as written-about-you, not by you      | **Yes**         |
+| `projects.ts` — screenshots  | Cards omit the image frame; layout is text-only | No              |
 
 `1-prd.md` §6 permits all five as development placeholders.
 
